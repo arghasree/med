@@ -1,0 +1,79 @@
+{
+  "data_dir": "../data/FinnBrain_data",
+  "out": "results",
+  "landmarks": [
+    14,
+    24,
+    34
+  ],
+  "n_configs": 20,
+  "cv_repeats": 3,
+  "test_size": 0.2,
+  "n_boot": 2000,
+  "top_k": 20,
+  "seed": 0,
+  "n_jobs": 8,
+  "include_uncertain": false,
+  "baseline": [
+    "per5_rp1mo",
+    "per19_8_rp1mo",
+    "ABMI"
+  ],
+  "nominal": [
+    "tupakointi_ra_mo"
+  ],
+  "uncertain_excluded": [
+    "PE",
+    "rdiago244"
+  ],
+  "wave_answered_min": 0.5,
+  "max_missing_train": 0.5,
+  "xgb_fixed": {
+    "n_estimators": 3000,
+    "objective": "reg:squarederror",
+    "eval_metric": "mae",
+    "tree_method": "hist",
+    "early_stopping_rounds": 100
+  },
+  "param_space": {
+    "max_depth": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "min_child_weight": [
+      1,
+      5,
+      10
+    ],
+    "subsample": [
+      0.7,
+      0.85,
+      1.0
+    ],
+    "colsample_bytree": [
+      0.5,
+      0.7,
+      1.0
+    ],
+    "learning_rate": [
+      0.02,
+      0.05
+    ],
+    "reg_lambda": [
+      1.0,
+      5.0,
+      10.0
+    ],
+    "reg_alpha": [
+      0.0,
+      0.1,
+      1.0
+    ]
+  },
+  "xgboost": "3.2.0",
+  "sklearn": "1.8.0",
+  "pandas": "2.2.3",
+  "python": "3.11.5"
+}

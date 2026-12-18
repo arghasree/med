@@ -1,0 +1,376 @@
+device: NVIDIA L40S
+n=135  features=23  preterm share=0.319  tau=259 d
+base: mlp_8x2, plain MAE, 5 folds from partitions.main
+heads: K=4, trunk frozen, delta on weight+bias, lambda=0.5, cap=30 d, wta_eps=0.05, <= 500 epochs
+
+fold 0: SHAP on 27 test rows x 5 outputs, background 64, additivity err 1.25e-05 d, pred drift 0.00e+00 d
+fold 0: 35 hard rows, 3/4 heads win a test row  |  base MAE 15.7 d -> avg 17.2, routed cen 35.3 / logit 17.3 / logit+x 15.2, oracle 8.8  |  miscls test 11 -> 11
+fold 1: SHAP on 27 test rows x 5 outputs, background 64, additivity err 1.29e-05 d, pred drift 0.00e+00 d
+fold 1: 34 hard rows, 3/4 heads win a test row  |  base MAE 19.4 d -> avg 21.9, routed cen 30.6 / logit 17.7 / logit+x 19.3, oracle 6.9  |  miscls test 12 -> 17
+fold 2: SHAP on 27 test rows x 5 outputs, background 64, additivity err 1.22e-05 d, pred drift 0.00e+00 d
+fold 2: 36 hard rows, 4/4 heads win a test row  |  base MAE 20.9 d -> avg 24.3, routed cen 25.7 / logit 16.6 / logit+x 22.2, oracle 5.5  |  miscls test 13 -> 17
+fold 3: SHAP on 27 test rows x 5 outputs, background 64, additivity err 1.15e-05 d, pred drift 0.00e+00 d
+fold 3: 21 hard rows, 3/4 heads win a test row  |  base MAE 16.9 d -> avg 19.5, routed cen 38.1 / logit 17.4 / logit+x 18.2, oracle 6.6  |  miscls test 12 -> 12
+fold 4: SHAP on 27 test rows x 5 outputs, background 64, additivity err 1.26e-05 d, pred drift 0.00e+00 d
+fold 4: 39 hard rows, 3/4 heads win a test row  |  base MAE 19.6 d -> avg 19.9, routed cen 42.6 / logit 17.2 / logit+x 17.5, oracle 7.0  |  miscls test 14 -> 17
+
+Pooled over folds (MAE in days, lower is better):
+  kmedians_oracle    MAE   5.66  acc 0.993
+  heads_oracle       MAE   6.98  acc 0.963
+  bias_only_oracle   MAE   7.56  acc 0.933
+  bias_only_avg      MAE  15.92  acc 0.719
+  global_median      MAE  16.16  acc 0.681
+  routed_constants_logit_scores MAE  16.26  acc 0.696
+  heads_routed_logit_scores MAE  17.25  acc 0.681
+  routed_constants_logit_scores_x MAE  17.32  acc 0.689
+  heads_routed_logit_scores_x MAE  18.47  acc 0.696
+  base               MAE  18.51  acc 0.541
+  heads_avg          MAE  20.58  acc 0.452
+  heads_routed       MAE  34.45  acc 0.556
+  routed_constants   MAE  35.79  acc 0.533
+
+Routers (mean over folds; a router at or below `majority` learned nothing):
+  centroid         train 0.415 (majority 0.699)  test-vs-oracle-winner 0.363  agrees with centroid 1.000
+  logit_scores     train 0.721 (majority 0.699)  test-vs-oracle-winner 0.593  agrees with centroid 0.363
+  logit_scores_x   train 0.826 (majority 0.699)  test-vs-oracle-winner 0.607  agrees with centroid 0.370
+
+heads requested: 4
+heads that actually win a test row: 3.20 mean over folds (min 3, max 4)
+
+wrote results/disagree_frozen  (19.3s)
+device: NVIDIA L40S
+n=135  features=23  preterm share=0.319  tau=259 d
+base: mlp_8x2, plain MAE, 5 folds from partitions.main
+heads: K=4, trunk trainable, delta on weight+bias, lambda=0.5, cap=30 d, wta_eps=0.05, <= 500 epochs
+
+fold 0: SHAP on 27 test rows x 5 outputs, background 64, additivity err 2.13e-05 d, pred drift 0.00e+00 d
+fold 0: 35 hard rows, 4/4 heads win a test row  |  base MAE 15.7 d -> avg 14.7, routed cen 27.6 / logit 20.3 / logit+x 18.0, oracle 11.9  |  miscls test 11 -> 9
+fold 1: SHAP on 27 test rows x 5 outputs, background 64, additivity err 2.60e-05 d, pred drift 0.00e+00 d
+fold 1: 34 hard rows, 3/4 heads win a test row  |  base MAE 19.4 d -> avg 19.7, routed cen 30.8 / logit 14.0 / logit+x 17.7, oracle 6.6  |  miscls test 12 -> 16
+fold 2: SHAP on 27 test rows x 5 outputs, background 64, additivity err 1.27e-05 d, pred drift 0.00e+00 d
+fold 2: 36 hard rows, 4/4 heads win a test row  |  base MAE 20.9 d -> avg 17.6, routed cen 26.7 / logit 20.7 / logit+x 20.0, oracle 10.0  |  miscls test 13 -> 11
+fold 3: SHAP on 27 test rows x 5 outputs, background 64, additivity err 1.27e-05 d, pred drift 0.00e+00 d
+fold 3: 21 hard rows, 4/4 heads win a test row  |  base MAE 16.9 d -> avg 15.7, routed cen 18.1 / logit 18.7 / logit+x 19.9, oracle 7.1  |  miscls test 12 -> 9
+fold 4: SHAP on 27 test rows x 5 outputs, background 64, additivity err 1.99e-05 d, pred drift 0.00e+00 d
+fold 4: 39 hard rows, 3/4 heads win a test row  |  base MAE 19.6 d -> avg 13.8, routed cen 17.4 / logit 13.6 / logit+x 15.0, oracle 6.5  |  miscls test 14 -> 6
+
+Pooled over folds (MAE in days, lower is better):
+  kmedians_oracle    MAE   5.66  acc 0.993
+  bias_only_oracle   MAE   7.56  acc 0.933
+  heads_oracle       MAE   8.41  acc 0.970
+  bias_only_avg      MAE  15.92  acc 0.719
+  global_median      MAE  16.16  acc 0.681
+  heads_avg          MAE  16.30  acc 0.622
+  routed_constants_logit_scores_x MAE  17.06  acc 0.652
+  routed_constants_logit_scores MAE  17.46  acc 0.630
+  heads_routed_logit_scores MAE  17.46  acc 0.711
+  heads_routed_logit_scores_x MAE  18.13  acc 0.733
+  base               MAE  18.51  acc 0.541
+  heads_routed       MAE  24.12  acc 0.637
+  routed_constants   MAE  24.28  acc 0.548
+
+Routers (mean over folds; a router at or below `majority` learned nothing):
+  centroid         train 0.521 (majority 0.574)  test-vs-oracle-winner 0.481  agrees with centroid 1.000
+  logit_scores     train 0.633 (majority 0.574)  test-vs-oracle-winner 0.541  agrees with centroid 0.570
+  logit_scores_x   train 0.798 (majority 0.574)  test-vs-oracle-winner 0.578  agrees with centroid 0.496
+
+heads requested: 4
+heads that actually win a test row: 3.60 mean over folds (min 3, max 4)
+
+wrote results/disagree_trunk  (20.1s)
+device: NVIDIA L40S
+n=135  features=23  preterm share=0.319  tau=259 d
+base: mlp_8x2, plain MAE, 5 folds from partitions.main
+heads: K=4, trunk frozen, delta on weight+bias, lambda=0, cap=30 d, wta_eps=0.05, <= 500 epochs
+
+fold 0: SHAP on 27 test rows x 5 outputs, background 64, additivity err 1.28e-05 d, pred drift 0.00e+00 d
+fold 0: 35 hard rows, 4/4 heads win a test row  |  base MAE 15.7 d -> avg 14.6, routed cen 24.3 / logit 16.1 / logit+x 15.6, oracle 8.0  |  miscls test 11 -> 7
+fold 1: SHAP on 27 test rows x 5 outputs, background 64, additivity err 1.35e-05 d, pred drift 0.00e+00 d
+fold 1: 34 hard rows, 4/4 heads win a test row  |  base MAE 19.4 d -> avg 15.7, routed cen 17.4 / logit 14.5 / logit+x 18.0, oracle 6.0  |  miscls test 12 -> 7
+fold 2: SHAP on 27 test rows x 5 outputs, background 64, additivity err 1.18e-05 d, pred drift 0.00e+00 d
+fold 2: 36 hard rows, 4/4 heads win a test row  |  base MAE 20.9 d -> avg 17.1, routed cen 22.1 / logit 18.3 / logit+x 19.7, oracle 7.4  |  miscls test 13 -> 7
+fold 3: SHAP on 27 test rows x 5 outputs, background 64, additivity err 1.35e-05 d, pred drift 0.00e+00 d
+fold 3: 21 hard rows, 4/4 heads win a test row  |  base MAE 16.9 d -> avg 16.8, routed cen 19.4 / logit 17.8 / logit+x 19.1, oracle 5.4  |  miscls test 12 -> 9
+fold 4: SHAP on 27 test rows x 5 outputs, background 64, additivity err 1.27e-05 d, pred drift 0.00e+00 d
+fold 4: 39 hard rows, 4/4 heads win a test row  |  base MAE 19.6 d -> avg 14.0, routed cen 18.5 / logit 17.9 / logit+x 15.5, oracle 6.0  |  miscls test 14 -> 7
+
+Pooled over folds (MAE in days, lower is better):
+  kmedians_oracle    MAE   5.66  acc 0.993
+  heads_oracle       MAE   6.55  acc 0.948
+  bias_only_oracle   MAE   7.56  acc 0.933
+  heads_avg          MAE  15.64  acc 0.726
+  bias_only_avg      MAE  15.92  acc 0.719
+  global_median      MAE  16.16  acc 0.681
+  heads_routed_logit_scores MAE  16.94  acc 0.704
+  heads_routed_logit_scores_x MAE  17.60  acc 0.704
+  routed_constants_logit_scores MAE  17.76  acc 0.667
+  routed_constants_logit_scores_x MAE  18.12  acc 0.659
+  base               MAE  18.51  acc 0.541
+  heads_routed       MAE  20.33  acc 0.667
+  routed_constants   MAE  20.91  acc 0.644
+
+Routers (mean over folds; a router at or below `majority` learned nothing):
+  centroid         train 0.404 (majority 0.484)  test-vs-oracle-winner 0.363  agrees with centroid 1.000
+  logit_scores     train 0.534 (majority 0.484)  test-vs-oracle-winner 0.489  agrees with centroid 0.481
+  logit_scores_x   train 0.758 (majority 0.484)  test-vs-oracle-winner 0.459  agrees with centroid 0.422
+
+heads requested: 4
+heads that actually win a test row: 4.00 mean over folds (min 4, max 4)
+
+wrote results/disagree_lambda0  (17.1s)
+device: NVIDIA L40S
+n=135  features=23  preterm share=0.319  tau=259 d
+base: mlp_8x2, plain MAE, 5 folds from partitions.main
+heads: K=4, trunk frozen, delta on weight only, lambda=0.5, cap=30 d, wta_eps=0.05, <= 500 epochs
+
+fold 0: SHAP on 27 test rows x 5 outputs, background 64, additivity err 1.18e-05 d, pred drift 0.00e+00 d
+fold 0: 35 hard rows, 3/4 heads win a test row  |  base MAE 15.7 d -> avg 19.3, routed cen 38.4 / logit 16.5 / logit+x 15.6, oracle 8.3  |  miscls test 11 -> 16
+fold 1: SHAP on 27 test rows x 5 outputs, background 64, additivity err 1.08e-05 d, pred drift 0.00e+00 d
+fold 1: 34 hard rows, 3/4 heads win a test row  |  base MAE 19.4 d -> avg 25.8, routed cen 38.3 / logit 17.5 / logit+x 19.5, oracle 6.1  |  miscls test 12 -> 18
+fold 2: SHAP on 27 test rows x 5 outputs, background 64, additivity err 1.24e-05 d, pred drift 0.00e+00 d
+fold 2: 36 hard rows, 4/4 heads win a test row  |  base MAE 20.9 d -> avg 24.4, routed cen 23.6 / logit 16.1 / logit+x 22.3, oracle 5.7  |  miscls test 13 -> 17
+fold 3: SHAP on 27 test rows x 5 outputs, background 64, additivity err 1.23e-05 d, pred drift 0.00e+00 d
+fold 3: 21 hard rows, 3/4 heads win a test row  |  base MAE 16.9 d -> avg 19.2, routed cen 40.8 / logit 19.5 / logit+x 19.0, oracle 7.9  |  miscls test 12 -> 13
+fold 4: SHAP on 27 test rows x 5 outputs, background 64, additivity err 1.29e-05 d, pred drift 0.00e+00 d
+fold 4: 39 hard rows, 4/4 heads win a test row  |  base MAE 19.6 d -> avg 22.4, routed cen 37.3 / logit 12.8 / logit+x 15.6, oracle 6.1  |  miscls test 14 -> 17
+
+Pooled over folds (MAE in days, lower is better):
+  kmedians_oracle    MAE   5.66  acc 0.993
+  heads_oracle       MAE   6.82  acc 0.978
+  bias_only_oracle   MAE   7.56  acc 0.933
+  bias_only_avg      MAE  15.92  acc 0.719
+  global_median      MAE  16.16  acc 0.681
+  routed_constants_logit_scores MAE  16.25  acc 0.681
+  heads_routed_logit_scores MAE  16.46  acc 0.719
+  routed_constants_logit_scores_x MAE  17.61  acc 0.667
+  heads_routed_logit_scores_x MAE  18.43  acc 0.711
+  base               MAE  18.51  acc 0.541
+  heads_avg          MAE  22.22  acc 0.400
+  heads_routed       MAE  35.66  acc 0.489
+  routed_constants   MAE  38.16  acc 0.474
+
+Routers (mean over folds; a router at or below `majority` learned nothing):
+  centroid         train 0.365 (majority 0.662)  test-vs-oracle-winner 0.378  agrees with centroid 1.000
+  logit_scores     train 0.675 (majority 0.662)  test-vs-oracle-winner 0.600  agrees with centroid 0.348
+  logit_scores_x   train 0.804 (majority 0.662)  test-vs-oracle-winner 0.548  agrees with centroid 0.333
+
+heads requested: 4
+heads that actually win a test row: 3.40 mean over folds (min 3, max 4)
+
+wrote results/disagree_weightonly  (16.8s)
+[light] -> results/disagree_frozen/figures
+  wrote dh_all_heads.png / .pdf
+  wrote dh_disagreement_vs_ga.png / .pdf
+  wrote dh_training_dynamics.png / .pdf / .csv
+  wrote dh_ga_by_winner.png / .pdf / .csv
+  wrote dh_ga_centers.png / .pdf / .csv
+  wrote dh_mae_ladder.png / .pdf / .csv
+  wrote dh_mae_ladder_logit_scores.png / .pdf / .csv
+  wrote dh_mae_ladder_logit_scores_x.png / .pdf / .csv
+  wrote dh_pred_distributions.png / .pdf / .csv
+  wrote dh_scatter_per_head.png / .pdf
+  wrote dh_winner_vs_ga.png / .pdf
+  wrote dh_winner_counts.png / .pdf / .csv
+[dark] -> results/disagree_frozen/figures_dark
+  wrote dh_all_heads.png / .pdf
+  wrote dh_disagreement_vs_ga.png / .pdf
+  wrote dh_training_dynamics.png / .pdf / .csv
+  wrote dh_ga_by_winner.png / .pdf / .csv
+  wrote dh_ga_centers.png / .pdf / .csv
+  wrote dh_mae_ladder.png / .pdf / .csv
+  wrote dh_mae_ladder_logit_scores.png / .pdf / .csv
+  wrote dh_mae_ladder_logit_scores_x.png / .pdf / .csv
+  wrote dh_pred_distributions.png / .pdf / .csv
+  wrote dh_scatter_per_head.png / .pdf
+  wrote dh_winner_vs_ga.png / .pdf
+  wrote dh_winner_counts.png / .pdf / .csv
+[light] -> results/disagree_frozen/figures  (routed = centroid)
+  wrote dhs_samples_f0.pdf (27 cards)
+  wrote dhs_samples_f1.pdf (27 cards)
+  wrote dhs_samples_f2.pdf (27 cards)
+  wrote dhs_samples_f3.pdf (27 cards)
+  wrote dhs_samples_f4.pdf (27 cards)
+  wrote dhs_importance.png / .pdf / .csv
+  wrote dhs_importance_delta.png / .pdf / .csv
+  wrote dhs_overview_f0.png / .pdf / .csv
+  wrote dhs_overview_f1.png / .pdf / .csv
+  wrote dhs_overview_f2.png / .pdf / .csv
+  wrote dhs_overview_f3.png / .pdf / .csv
+  wrote dhs_overview_f4.png / .pdf / .csv
+  wrote dhs_head_similarity.png / .pdf / .csv
+[dark] -> results/disagree_frozen/figures_dark  (routed = centroid)
+  wrote dhs_samples_f0.pdf (27 cards)
+  wrote dhs_samples_f1.pdf (27 cards)
+  wrote dhs_samples_f2.pdf (27 cards)
+  wrote dhs_samples_f3.pdf (27 cards)
+  wrote dhs_samples_f4.pdf (27 cards)
+  wrote dhs_importance.png / .pdf / .csv
+  wrote dhs_importance_delta.png / .pdf / .csv
+  wrote dhs_overview_f0.png / .pdf / .csv
+  wrote dhs_overview_f1.png / .pdf / .csv
+  wrote dhs_overview_f2.png / .pdf / .csv
+  wrote dhs_overview_f3.png / .pdf / .csv
+  wrote dhs_overview_f4.png / .pdf / .csv
+  wrote dhs_head_similarity.png / .pdf / .csv
+[light] -> results/disagree_trunk/figures
+  wrote dh_all_heads.png / .pdf
+  wrote dh_disagreement_vs_ga.png / .pdf
+  wrote dh_training_dynamics.png / .pdf / .csv
+  wrote dh_ga_by_winner.png / .pdf / .csv
+  wrote dh_ga_centers.png / .pdf / .csv
+  wrote dh_mae_ladder.png / .pdf / .csv
+  wrote dh_mae_ladder_logit_scores.png / .pdf / .csv
+  wrote dh_mae_ladder_logit_scores_x.png / .pdf / .csv
+  wrote dh_pred_distributions.png / .pdf / .csv
+  wrote dh_scatter_per_head.png / .pdf
+  wrote dh_winner_vs_ga.png / .pdf
+  wrote dh_winner_counts.png / .pdf / .csv
+[dark] -> results/disagree_trunk/figures_dark
+  wrote dh_all_heads.png / .pdf
+  wrote dh_disagreement_vs_ga.png / .pdf
+  wrote dh_training_dynamics.png / .pdf / .csv
+  wrote dh_ga_by_winner.png / .pdf / .csv
+  wrote dh_ga_centers.png / .pdf / .csv
+  wrote dh_mae_ladder.png / .pdf / .csv
+  wrote dh_mae_ladder_logit_scores.png / .pdf / .csv
+  wrote dh_mae_ladder_logit_scores_x.png / .pdf / .csv
+  wrote dh_pred_distributions.png / .pdf / .csv
+  wrote dh_scatter_per_head.png / .pdf
+  wrote dh_winner_vs_ga.png / .pdf
+  wrote dh_winner_counts.png / .pdf / .csv
+[light] -> results/disagree_trunk/figures  (routed = centroid)
+  wrote dhs_samples_f0.pdf (27 cards)
+  wrote dhs_samples_f1.pdf (27 cards)
+  wrote dhs_samples_f2.pdf (27 cards)
+  wrote dhs_samples_f3.pdf (27 cards)
+  wrote dhs_samples_f4.pdf (27 cards)
+  wrote dhs_importance.png / .pdf / .csv
+  wrote dhs_importance_delta.png / .pdf / .csv
+  wrote dhs_overview_f0.png / .pdf / .csv
+  wrote dhs_overview_f1.png / .pdf / .csv
+  wrote dhs_overview_f2.png / .pdf / .csv
+  wrote dhs_overview_f3.png / .pdf / .csv
+  wrote dhs_overview_f4.png / .pdf / .csv
+  wrote dhs_head_similarity.png / .pdf / .csv
+[dark] -> results/disagree_trunk/figures_dark  (routed = centroid)
+  wrote dhs_samples_f0.pdf (27 cards)
+  wrote dhs_samples_f1.pdf (27 cards)
+  wrote dhs_samples_f2.pdf (27 cards)
+  wrote dhs_samples_f3.pdf (27 cards)
+  wrote dhs_samples_f4.pdf (27 cards)
+  wrote dhs_importance.png / .pdf / .csv
+  wrote dhs_importance_delta.png / .pdf / .csv
+  wrote dhs_overview_f0.png / .pdf / .csv
+  wrote dhs_overview_f1.png / .pdf / .csv
+  wrote dhs_overview_f2.png / .pdf / .csv
+  wrote dhs_overview_f3.png / .pdf / .csv
+  wrote dhs_overview_f4.png / .pdf / .csv
+  wrote dhs_head_similarity.png / .pdf / .csv
+[light] -> results/disagree_lambda0/figures
+  wrote dh_all_heads.png / .pdf
+  wrote dh_disagreement_vs_ga.png / .pdf
+  wrote dh_training_dynamics.png / .pdf / .csv
+  wrote dh_ga_by_winner.png / .pdf / .csv
+  wrote dh_ga_centers.png / .pdf / .csv
+  wrote dh_mae_ladder.png / .pdf / .csv
+  wrote dh_mae_ladder_logit_scores.png / .pdf / .csv
+  wrote dh_mae_ladder_logit_scores_x.png / .pdf / .csv
+  wrote dh_pred_distributions.png / .pdf / .csv
+  wrote dh_scatter_per_head.png / .pdf
+  wrote dh_winner_vs_ga.png / .pdf
+  wrote dh_winner_counts.png / .pdf / .csv
+[dark] -> results/disagree_lambda0/figures_dark
+  wrote dh_all_heads.png / .pdf
+  wrote dh_disagreement_vs_ga.png / .pdf
+  wrote dh_training_dynamics.png / .pdf / .csv
+  wrote dh_ga_by_winner.png / .pdf / .csv
+  wrote dh_ga_centers.png / .pdf / .csv
+  wrote dh_mae_ladder.png / .pdf / .csv
+  wrote dh_mae_ladder_logit_scores.png / .pdf / .csv
+  wrote dh_mae_ladder_logit_scores_x.png / .pdf / .csv
+  wrote dh_pred_distributions.png / .pdf / .csv
+  wrote dh_scatter_per_head.png / .pdf
+  wrote dh_winner_vs_ga.png / .pdf
+  wrote dh_winner_counts.png / .pdf / .csv
+[light] -> results/disagree_lambda0/figures  (routed = centroid)
+  wrote dhs_samples_f0.pdf (27 cards)
+  wrote dhs_samples_f1.pdf (27 cards)
+  wrote dhs_samples_f2.pdf (27 cards)
+  wrote dhs_samples_f3.pdf (27 cards)
+  wrote dhs_samples_f4.pdf (27 cards)
+  wrote dhs_importance.png / .pdf / .csv
+  wrote dhs_importance_delta.png / .pdf / .csv
+  wrote dhs_overview_f0.png / .pdf / .csv
+  wrote dhs_overview_f1.png / .pdf / .csv
+  wrote dhs_overview_f2.png / .pdf / .csv
+  wrote dhs_overview_f3.png / .pdf / .csv
+  wrote dhs_overview_f4.png / .pdf / .csv
+  wrote dhs_head_similarity.png / .pdf / .csv
+[dark] -> results/disagree_lambda0/figures_dark  (routed = centroid)
+  wrote dhs_samples_f0.pdf (27 cards)
+  wrote dhs_samples_f1.pdf (27 cards)
+  wrote dhs_samples_f2.pdf (27 cards)
+  wrote dhs_samples_f3.pdf (27 cards)
+  wrote dhs_samples_f4.pdf (27 cards)
+  wrote dhs_importance.png / .pdf / .csv
+  wrote dhs_importance_delta.png / .pdf / .csv
+  wrote dhs_overview_f0.png / .pdf / .csv
+  wrote dhs_overview_f1.png / .pdf / .csv
+  wrote dhs_overview_f2.png / .pdf / .csv
+  wrote dhs_overview_f3.png / .pdf / .csv
+  wrote dhs_overview_f4.png / .pdf / .csv
+  wrote dhs_head_similarity.png / .pdf / .csv
+[light] -> results/disagree_weightonly/figures
+  wrote dh_all_heads.png / .pdf
+  wrote dh_disagreement_vs_ga.png / .pdf
+  wrote dh_training_dynamics.png / .pdf / .csv
+  wrote dh_ga_by_winner.png / .pdf / .csv
+  wrote dh_ga_centers.png / .pdf / .csv
+  wrote dh_mae_ladder.png / .pdf / .csv
+  wrote dh_mae_ladder_logit_scores.png / .pdf / .csv
+  wrote dh_mae_ladder_logit_scores_x.png / .pdf / .csv
+  wrote dh_pred_distributions.png / .pdf / .csv
+  wrote dh_scatter_per_head.png / .pdf
+  wrote dh_winner_vs_ga.png / .pdf
+  wrote dh_winner_counts.png / .pdf / .csv
+[dark] -> results/disagree_weightonly/figures_dark
+  wrote dh_all_heads.png / .pdf
+  wrote dh_disagreement_vs_ga.png / .pdf
+  wrote dh_training_dynamics.png / .pdf / .csv
+  wrote dh_ga_by_winner.png / .pdf / .csv
+  wrote dh_ga_centers.png / .pdf / .csv
+  wrote dh_mae_ladder.png / .pdf / .csv
+  wrote dh_mae_ladder_logit_scores.png / .pdf / .csv
+  wrote dh_mae_ladder_logit_scores_x.png / .pdf / .csv
+  wrote dh_pred_distributions.png / .pdf / .csv
+  wrote dh_scatter_per_head.png / .pdf
+  wrote dh_winner_vs_ga.png / .pdf
+  wrote dh_winner_counts.png / .pdf / .csv
+[light] -> results/disagree_weightonly/figures  (routed = centroid)
+  wrote dhs_samples_f0.pdf (27 cards)
+  wrote dhs_samples_f1.pdf (27 cards)
+  wrote dhs_samples_f2.pdf (27 cards)
+  wrote dhs_samples_f3.pdf (27 cards)
+  wrote dhs_samples_f4.pdf (27 cards)
+  wrote dhs_importance.png / .pdf / .csv
+  wrote dhs_importance_delta.png / .pdf / .csv
+  wrote dhs_overview_f0.png / .pdf / .csv
+  wrote dhs_overview_f1.png / .pdf / .csv
+  wrote dhs_overview_f2.png / .pdf / .csv
+  wrote dhs_overview_f3.png / .pdf / .csv
+  wrote dhs_overview_f4.png / .pdf / .csv
+  wrote dhs_head_similarity.png / .pdf / .csv
+[dark] -> results/disagree_weightonly/figures_dark  (routed = centroid)
+  wrote dhs_samples_f0.pdf (27 cards)
+  wrote dhs_samples_f1.pdf (27 cards)
+  wrote dhs_samples_f2.pdf (27 cards)
+  wrote dhs_samples_f3.pdf (27 cards)
+  wrote dhs_samples_f4.pdf (27 cards)
+  wrote dhs_importance.png / .pdf / .csv
+  wrote dhs_importance_delta.png / .pdf / .csv
+  wrote dhs_overview_f0.png / .pdf / .csv
+  wrote dhs_overview_f1.png / .pdf / .csv
+  wrote dhs_overview_f2.png / .pdf / .csv
+  wrote dhs_overview_f3.png / .pdf / .csv
+  wrote dhs_overview_f4.png / .pdf / .csv
+  wrote dhs_head_similarity.png / .pdf / .csv

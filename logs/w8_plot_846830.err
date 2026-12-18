@@ -1,0 +1,5 @@
+/var/spool/slurmd/job846830/slurm_script: 4: source: not found
+Traceback (most recent call last):
+  File "/scratch/arghasre/olson/plot_w8_cell.py", line 11, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'

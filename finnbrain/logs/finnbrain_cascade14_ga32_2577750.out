@@ -1,0 +1,148 @@
+name, memory.total [MiB]
+NVIDIA L40S, 11517 MiB
+python 3.10.13 | torch 2.6.0 | cuda True
+--min-ga 32: dropping 19 eligible women with GA < 32 wk
+{
+  "flow": {
+    "train": {
+      "n": 1900,
+      "preterm": 70
+    },
+    "val": {
+      "n": 476,
+      "preterm": 18
+    },
+    "test": {
+      "n": 581,
+      "preterm": 27
+    }
+  },
+  "n_features": 112,
+  "dropped": [
+    "PRAQ10_YHD_rp1mo",
+    "PRAQ11_YHD_rp1mo",
+    "PRAQ1_YHD_rp1mo",
+    "PRAQ2_YHD_rp1mo",
+    "PRAQ3_YHD_rp1mo",
+    "PRAQ4_YHD_rp1mo",
+    "PRAQ5_YHD_rp1mo",
+    "PRAQ6_YHD_rp1mo",
+    "PRAQ7_YHD_rp1mo",
+    "PRAQ8_YHD_rp1mo",
+    "PRAQ9_YHD_rp1mo"
+  ],
+  "missing_indicator": [
+    "hassle3b_rp1mo",
+    "BNSQ22_rp1mo",
+    "BNSQ23_rp1mo",
+    "AIS4_rp1mo",
+    "AIS6_rp1mo",
+    "AIS7_rp1mo"
+  ],
+  "tau_days": 259.0,
+  "data_dir": "../data/FinnBrain_data",
+  "out": "/scratch/arghasre/olson/finnbrain/cascade_data/week14_ga32plus_splits.npz",
+  "val_size": 0.2,
+  "test_size": 0.2,
+  "max_missing": 0.6,
+  "indicator_min": 0.05,
+  "seed": 0,
+  "min_ga": 32.0
+}
+wrote /scratch/arghasre/olson/finnbrain/cascade_data/week14_ga32plus_splits.npz
+device: cuda (NVIDIA L40S)
+[seed 0] fold 0: stage A 74 ep, stage B 131 ep, final win frac [0.168, 0.033, 0.799]
+[seed 0] fold 1: stage A 71 ep, stage B 101 ep, final win frac [0.141, 0.016, 0.843]
+[seed 0] fold 2: stage A 66 ep, stage B 107 ep, final win frac [0.144, 0.031, 0.825]
+[seed 0] fold 3: stage A 64 ep, stage B 500 ep, final win frac [0.087, 0.257, 0.655]
+[seed 0] fold 4: stage A 67 ep, stage B 153 ep, final win frac [0.168, 0.026, 0.806]
+[seed 0] full train: stage A 70 ep, stage B 114 ep
+[gradcheck seed 0 init] PASS slope -0.55 M=8:cos=0.9995 M=64:cos=0.9999 M=512:cos=1.0000 M=4096:cos=1.0000
+[gradcheck seed 0 init IS eps=0.5] PASS slope -0.54 M=8:cos=0.9993 M=64:cos=0.9999 M=512:cos=1.0000 M=4096:cos=1.0000
+[gradcheck seed 0 init IS eps=1.0] PASS slope -0.51 M=8:cos=0.9989 M=64:cos=0.9999 M=512:cos=1.0000 M=4096:cos=1.0000
+[gradcheck seed 0 trained] FAIL slope -0.76 M=8:cos=0.8257 M=64:cos=0.0552 M=512:cos=0.8268 M=4096:cos=0.9802
+[T8 rloo seed 0] oracle 5007.97 <= router 5010.46 <= worst head 17708.27: ok
+[seed 0 rloo] 113 epochs, best val greedy MAE (after exploration) 8.11
+[T8 exact seed 0] oracle 5007.97 <= router 5010.37 <= worst head 17708.27: ok
+[seed 0 exact] 96 epochs, best val greedy MAE (after exploration) 8.08
+[T8 supervised seed 0] oracle 5007.97 <= router 5010.46 <= worst head 17708.27: ok
+[seed 0 supervised] 31 epochs, best val greedy MAE (after exploration) 8.11
+[T8 rloo_explore seed 0] oracle 5007.97 <= router 5010.24 <= worst head 17708.27: ok
+[seed 0 rloo_explore] 209 epochs, best val greedy MAE (after exploration) 8.19
+[T8 exact_entropy seed 0] oracle 5007.97 <= router 5009.93 <= worst head 17708.27: ok
+[seed 0 exact_entropy] 184 epochs, best val greedy MAE (after exploration) 8.49
+[seed 1] fold 0: stage A 63 ep, stage B 100 ep, final win frac [0.126, 0.03, 0.845]
+[seed 1] fold 1: stage A 71 ep, stage B 97 ep, final win frac [0.172, 0.034, 0.793]
+[seed 1] fold 2: stage A 162 ep, stage B 184 ep, final win frac [0.155, 0.027, 0.818]
+[seed 1] fold 3: stage A 66 ep, stage B 159 ep, final win frac [0.143, 0.014, 0.843]
+[seed 1] fold 4: stage A 67 ep, stage B 107 ep, final win frac [0.162, 0.039, 0.799]
+[seed 1] full train: stage A 67 ep, stage B 61 ep
+[T8 rloo seed 1] oracle 2268.60 <= router 2270.85 <= worst head 15265.71: ok
+[seed 1 rloo] 55 epochs, best val greedy MAE (after exploration) 8.26
+[T8 exact seed 1] oracle 2268.60 <= router 2270.85 <= worst head 15265.71: ok
+[seed 1 exact] 156 epochs, best val greedy MAE (after exploration) 8.26
+[T8 supervised seed 1] oracle 2268.60 <= router 2270.85 <= worst head 15265.71: ok
+[seed 1 supervised] 31 epochs, best val greedy MAE (after exploration) 8.26
+[T8 rloo_explore seed 1] oracle 2268.60 <= router 2270.80 <= worst head 15265.71: ok
+[seed 1 rloo_explore] 185 epochs, best val greedy MAE (after exploration) 8.29
+[T8 exact_entropy seed 1] oracle 2268.60 <= router 2270.45 <= worst head 15265.71: ok
+[seed 1 exact_entropy] 199 epochs, best val greedy MAE (after exploration) 8.40
+[seed 2] fold 0: stage A 65 ep, stage B 68 ep, final win frac [0.101, 0.022, 0.877]
+[seed 2] fold 1: stage A 70 ep, stage B 95 ep, final win frac [0.143, 0.024, 0.833]
+[seed 2] fold 2: stage A 71 ep, stage B 125 ep, final win frac [0.161, 0.036, 0.804]
+[seed 2] fold 3: stage A 75 ep, stage B 131 ep, final win frac [0.17, 0.022, 0.808]
+[seed 2] fold 4: stage A 71 ep, stage B 218 ep, final win frac [0.157, 0.041, 0.802]
+[seed 2] full train: stage A 68 ep, stage B 85 ep
+[T8 rloo seed 2] oracle 4965.59 <= router 4967.82 <= worst head 17667.85: ok
+[seed 2 rloo] 86 epochs, best val greedy MAE (after exploration) 8.23
+[T8 exact seed 2] oracle 4965.59 <= router 4967.68 <= worst head 17667.85: ok
+[seed 2 exact] 124 epochs, best val greedy MAE (after exploration) 8.15
+[T8 supervised seed 2] oracle 4965.59 <= router 4967.80 <= worst head 17667.85: ok
+[seed 2 supervised] 33 epochs, best val greedy MAE (after exploration) 8.21
+[T8 rloo_explore seed 2] oracle 4965.59 <= router 4967.77 <= worst head 17667.85: ok
+[seed 2 rloo_explore] 184 epochs, best val greedy MAE (after exploration) 8.23
+[T8 exact_entropy seed 2] oracle 4965.59 <= router 4967.45 <= worst head 17667.85: ok
+[seed 2 exact_entropy] 184 epochs, best val greedy MAE (after exploration) 8.40
+[seed 3] fold 0: stage A 67 ep, stage B 125 ep, final win frac [0.183, 0.038, 0.779]
+[seed 3] fold 1: stage A 68 ep, stage B 75 ep, final win frac [0.139, 0.018, 0.843]
+[seed 3] fold 2: stage A 68 ep, stage B 151 ep, final win frac [0.128, 0.023, 0.849]
+[seed 3] fold 3: stage A 77 ep, stage B 276 ep, final win frac [0.213, 0.043, 0.744]
+[seed 3] fold 4: stage A 62 ep, stage B 124 ep, final win frac [0.186, 0.028, 0.787]
+[seed 3] full train: stage A 66 ep, stage B 108 ep
+[T8 rloo seed 3] oracle 2046.77 <= router 2049.11 <= worst head 9610.80: ok
+[seed 3 rloo] 65 epochs, best val greedy MAE (after exploration) 8.17
+[T8 exact seed 3] oracle 2046.77 <= router 2049.17 <= worst head 9610.80: ok
+[seed 3 exact] 40 epochs, best val greedy MAE (after exploration) 8.19
+[T8 supervised seed 3] oracle 2046.77 <= router 2049.15 <= worst head 9610.80: ok
+[seed 3 supervised] 32 epochs, best val greedy MAE (after exploration) 8.19
+[T8 rloo_explore seed 3] oracle 2046.77 <= router 2049.00 <= worst head 9610.80: ok
+[seed 3 rloo_explore] 184 epochs, best val greedy MAE (after exploration) 8.20
+[T8 exact_entropy seed 3] oracle 2046.77 <= router 2048.51 <= worst head 9610.80: ok
+[seed 3 exact_entropy] 192 epochs, best val greedy MAE (after exploration) 8.48
+[seed 4] fold 0: stage A 66 ep, stage B 113 ep, final win frac [0.136, 0.024, 0.84]
+[seed 4] fold 1: stage A 64 ep, stage B 297 ep, final win frac [0.155, 0.045, 0.799]
+[seed 4] fold 2: stage A 73 ep, stage B 145 ep, final win frac [0.143, 0.019, 0.837]
+[seed 4] fold 3: stage A 74 ep, stage B 139 ep, final win frac [0.196, 0.051, 0.753]
+[seed 4] fold 4: stage A 71 ep, stage B 262 ep, final win frac [0.168, 0.026, 0.806]
+[seed 4] full train: stage A 70 ep, stage B 75 ep
+[T8 rloo seed 4] oracle 8671.45 <= router 8673.83 <= worst head 24892.04: ok
+[seed 4 rloo] 60 epochs, best val greedy MAE (after exploration) 8.25
+[T8 exact seed 4] oracle 8671.45 <= router 8673.79 <= worst head 24892.04: ok
+[seed 4 exact] 77 epochs, best val greedy MAE (after exploration) 8.23
+[T8 supervised seed 4] oracle 8671.45 <= router 8673.79 <= worst head 24892.04: ok
+[seed 4 supervised] 36 epochs, best val greedy MAE (after exploration) 8.19
+[T8 rloo_explore seed 4] oracle 8671.45 <= router 8673.45 <= worst head 24892.04: ok
+[seed 4 rloo_explore] 190 epochs, best val greedy MAE (after exploration) 8.31
+[T8 exact_entropy seed 4] oracle 8671.45 <= router 8673.20 <= worst head 24892.04: ok
+[seed 4 exact_entropy] 219 epochs, best val greedy MAE (after exploration) 8.39
+split        method  mae_all_mean  mae_all_std  mae_pre_mean  mae_pre_std  mae_term_mean  mae_term_std
+ test          base         19.11         1.10         12.95         1.11          19.41          1.21
+ test         exact          8.33         0.04         31.91         0.12           7.18          0.05
+ test exact_entropy          8.59         0.11         31.39         0.66           7.47          0.12
+ test         head1         27.36         2.01         10.47         1.66          28.18          2.16
+ test         head2          8.33         0.06         31.99         0.08           7.17          0.06
+ test        oracle          5.64         0.14          8.38         1.39           5.51          0.18
+ test          rloo          8.33         0.06         31.99         0.08           7.18          0.06
+ test  rloo_explore          8.36         0.07         31.71         0.36           7.23          0.08
+ test    supervised          8.33         0.07         31.99         0.08           7.18          0.07
+wrote 48 plot files to /scratch/arghasre/olson/finnbrain/results_cascade/plots/week14_ga32plus_mlp8x6

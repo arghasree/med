@@ -1,0 +1,161 @@
+{
+  "archs": [
+    "16x1",
+    "64x1",
+    "128x1"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "split_seed": 2,
+  "val_size": 0.15,
+  "test_size": 0.2,
+  "epochs": 100,
+  "select_on": "val_mae_days",
+  "runs": {
+    "16x1": {
+      "0": {
+        "val_mae_days": 15.64822620295343,
+        "val_medae_days": 18.75359535217285,
+        "val_rmse_days": 17.931006264404715,
+        "val_r2": 0.2601886971925649,
+        "train_mae_days": 14.249458161921337,
+        "test_mae_days": 14.491029292345047,
+        "best_epoch": 42,
+        "epochs_run": 100,
+        "n_parameters": 401,
+        "seconds": 0.7601778507232666
+      },
+      "1": {
+        "val_mae_days": 17.3823973210085,
+        "val_medae_days": 16.037156343460083,
+        "val_rmse_days": 20.464695817004916,
+        "val_r2": 0.036343566544577044,
+        "train_mae_days": 13.32576009631157,
+        "test_mae_days": 17.903416535368674,
+        "best_epoch": 83,
+        "epochs_run": 100,
+        "n_parameters": 401,
+        "seconds": 0.7614021301269531
+      },
+      "2": {
+        "val_mae_days": 17.092597180888767,
+        "val_medae_days": 18.332204043865204,
+        "val_rmse_days": 19.029499795344275,
+        "val_r2": 0.16676715114785468,
+        "train_mae_days": 13.441264601617023,
+        "test_mae_days": 17.955584534892328,
+        "best_epoch": 89,
+        "epochs_run": 100,
+        "n_parameters": 401,
+        "seconds": 0.7578334808349609
+      }
+    },
+    "64x1": {
+      "0": {
+        "val_mae_days": 16.687916474682943,
+        "val_medae_days": 14.818777918815613,
+        "val_rmse_days": 19.625745610265017,
+        "val_r2": 0.11373424628950046,
+        "train_mae_days": 9.605723741410793,
+        "test_mae_days": 16.76732837712323,
+        "best_epoch": 79,
+        "epochs_run": 100,
+        "n_parameters": 1601,
+        "seconds": 0.7650566101074219
+      },
+      "1": {
+        "val_mae_days": 16.24833110968272,
+        "val_medae_days": 13.556042730808258,
+        "val_rmse_days": 19.794753960074953,
+        "val_r2": 0.09840425448508694,
+        "train_mae_days": 8.516148493892844,
+        "test_mae_days": 16.33921542874089,
+        "best_epoch": 84,
+        "epochs_run": 100,
+        "n_parameters": 1601,
+        "seconds": 0.7643413543701172
+      },
+      "2": {
+        "val_mae_days": 15.958490962073917,
+        "val_medae_days": 14.362172424793243,
+        "val_rmse_days": 19.315574172197078,
+        "val_r2": 0.14152652187580872,
+        "train_mae_days": 11.06579172268681,
+        "test_mae_days": 17.961648106575012,
+        "best_epoch": 52,
+        "epochs_run": 100,
+        "n_parameters": 1601,
+        "seconds": 0.7597644329071045
+      }
+    },
+    "128x1": {
+      "0": {
+        "val_mae_days": 15.717500252383095,
+        "val_medae_days": 14.077217698097229,
+        "val_rmse_days": 18.924012090707055,
+        "val_r2": 0.17597939547700048,
+        "train_mae_days": 8.59604517927115,
+        "test_mae_days": 16.43733893058918,
+        "best_epoch": 69,
+        "epochs_run": 100,
+        "n_parameters": 3201,
+        "seconds": 0.7657167911529541
+      },
+      "1": {
+        "val_mae_days": 16.39861918631054,
+        "val_medae_days": 16.627001404762268,
+        "val_rmse_days": 20.182387211136998,
+        "val_r2": 0.06274728781862804,
+        "train_mae_days": 7.458200165252576,
+        "test_mae_days": 16.685856609432786,
+        "best_epoch": 82,
+        "epochs_run": 100,
+        "n_parameters": 3201,
+        "seconds": 0.7662351131439209
+      },
+      "2": {
+        "val_mae_days": 14.575438672587985,
+        "val_medae_days": 14.858903169631958,
+        "val_rmse_days": 18.517700231399374,
+        "val_r2": 0.21098413402912441,
+        "train_mae_days": 6.705892068558726,
+        "test_mae_days": 15.889095529362008,
+        "best_epoch": 93,
+        "epochs_run": 100,
+        "n_parameters": 3201,
+        "seconds": 0.767012357711792
+      }
+    }
+  },
+  "winners": {
+    "16x1": {
+      "seed": 0,
+      "score": 15.64822620295343,
+      "dir": "/scratch/arghasre/olson/sweep/best/mlp_16x1"
+    },
+    "64x1": {
+      "seed": 2,
+      "score": 15.958490962073917,
+      "dir": "/scratch/arghasre/olson/sweep/best/mlp_64x1"
+    },
+    "128x1": {
+      "seed": 2,
+      "score": 14.575438672587985,
+      "dir": "/scratch/arghasre/olson/sweep/best/mlp_128x1"
+    }
+  },
+  "commands": [
+    "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v4/Compiler/gcccore/python/3.11.5/bin/python /scratch/arghasre/olson/train.py --hidden 16 --layers 1 --seed 0 --split-seed 2 --val-size 0.15 --test-size 0.2 --epochs 100 --outdir /scratch/arghasre/olson/sweep/runs/16x1/seed0 --figdir /scratch/arghasre/olson/sweep/runs/16x1/seed0/figures --no-figures",
+    "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v4/Compiler/gcccore/python/3.11.5/bin/python /scratch/arghasre/olson/train.py --hidden 16 --layers 1 --seed 1 --split-seed 2 --val-size 0.15 --test-size 0.2 --epochs 100 --outdir /scratch/arghasre/olson/sweep/runs/16x1/seed1 --figdir /scratch/arghasre/olson/sweep/runs/16x1/seed1/figures --no-figures",
+    "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v4/Compiler/gcccore/python/3.11.5/bin/python /scratch/arghasre/olson/train.py --hidden 16 --layers 1 --seed 2 --split-seed 2 --val-size 0.15 --test-size 0.2 --epochs 100 --outdir /scratch/arghasre/olson/sweep/runs/16x1/seed2 --figdir /scratch/arghasre/olson/sweep/runs/16x1/seed2/figures --no-figures",
+    "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v4/Compiler/gcccore/python/3.11.5/bin/python /scratch/arghasre/olson/train.py --hidden 64 --layers 1 --seed 0 --split-seed 2 --val-size 0.15 --test-size 0.2 --epochs 100 --outdir /scratch/arghasre/olson/sweep/runs/64x1/seed0 --figdir /scratch/arghasre/olson/sweep/runs/64x1/seed0/figures --no-figures",
+    "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v4/Compiler/gcccore/python/3.11.5/bin/python /scratch/arghasre/olson/train.py --hidden 64 --layers 1 --seed 1 --split-seed 2 --val-size 0.15 --test-size 0.2 --epochs 100 --outdir /scratch/arghasre/olson/sweep/runs/64x1/seed1 --figdir /scratch/arghasre/olson/sweep/runs/64x1/seed1/figures --no-figures",
+    "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v4/Compiler/gcccore/python/3.11.5/bin/python /scratch/arghasre/olson/train.py --hidden 64 --layers 1 --seed 2 --split-seed 2 --val-size 0.15 --test-size 0.2 --epochs 100 --outdir /scratch/arghasre/olson/sweep/runs/64x1/seed2 --figdir /scratch/arghasre/olson/sweep/runs/64x1/seed2/figures --no-figures",
+    "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v4/Compiler/gcccore/python/3.11.5/bin/python /scratch/arghasre/olson/train.py --hidden 128 --layers 1 --seed 0 --split-seed 2 --val-size 0.15 --test-size 0.2 --epochs 100 --outdir /scratch/arghasre/olson/sweep/runs/128x1/seed0 --figdir /scratch/arghasre/olson/sweep/runs/128x1/seed0/figures --no-figures",
+    "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v4/Compiler/gcccore/python/3.11.5/bin/python /scratch/arghasre/olson/train.py --hidden 128 --layers 1 --seed 1 --split-seed 2 --val-size 0.15 --test-size 0.2 --epochs 100 --outdir /scratch/arghasre/olson/sweep/runs/128x1/seed1 --figdir /scratch/arghasre/olson/sweep/runs/128x1/seed1/figures --no-figures",
+    "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v4/Compiler/gcccore/python/3.11.5/bin/python /scratch/arghasre/olson/train.py --hidden 128 --layers 1 --seed 2 --split-seed 2 --val-size 0.15 --test-size 0.2 --epochs 100 --outdir /scratch/arghasre/olson/sweep/runs/128x1/seed2 --figdir /scratch/arghasre/olson/sweep/runs/128x1/seed2/figures --no-figures"
+  ]
+}

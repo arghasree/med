@@ -1,0 +1,61 @@
+panel,i,j,value
+empirical P(L_i < L_j),0,1,0.022222222222222223
+empirical P(L_i < L_j),0,2,0.1259259259259259
+empirical P(L_i < L_j),0,3,0.2074074074074074
+empirical P(L_i < L_j),1,0,0.9777777777777777
+empirical P(L_i < L_j),1,2,0.25925925925925924
+empirical P(L_i < L_j),1,3,0.4666666666666667
+empirical P(L_i < L_j),2,0,0.8740740740740741
+empirical P(L_i < L_j),2,1,0.7407407407407407
+empirical P(L_i < L_j),2,3,0.8814814814814815
+empirical P(L_i < L_j),3,0,0.7925925925925926
+empirical P(L_i < L_j),3,1,0.5333333333333333
+empirical P(L_i < L_j),3,2,0.11851851851851852
+"A  hard, no emb mean p_ij",0,1,0.17706045565925926
+"A  hard, no emb mean p_ij",0,2,0.1381723095851852
+"A  hard, no emb mean p_ij",0,3,0.17229833564444444
+"A  hard, no emb mean p_ij",1,0,0.8178725308148148
+"A  hard, no emb mean p_ij",1,2,0.33453149244444447
+"A  hard, no emb mean p_ij",1,3,0.40120841577777777
+"A  hard, no emb mean p_ij",2,0,0.8479790092592593
+"A  hard, no emb mean p_ij",2,1,0.6804035695555556
+"A  hard, no emb mean p_ij",2,3,0.6385902646666666
+"A  hard, no emb mean p_ij",3,0,0.8083649262222222
+"A  hard, no emb mean p_ij",3,1,0.5966961087407409
+"A  hard, no emb mean p_ij",3,2,0.3609235452740741
+"B  hard, emb mean p_ij",0,1,0.38911835233333336
+"B  hard, emb mean p_ij",0,2,0.4110549594444444
+"B  hard, emb mean p_ij",0,3,0.4341337742222223
+"B  hard, emb mean p_ij",1,0,0.5969183808888888
+"B  hard, emb mean p_ij",1,2,0.4617123904444444
+"B  hard, emb mean p_ij",1,3,0.516016155111111
+"B  hard, emb mean p_ij",2,0,0.5907111088888889
+"B  hard, emb mean p_ij",2,1,0.5735654635555555
+"B  hard, emb mean p_ij",2,3,0.6055370838518519
+"B  hard, emb mean p_ij",3,0,0.5574554258518518
+"B  hard, emb mean p_ij",3,1,0.4936828713333333
+"B  hard, emb mean p_ij",3,2,0.38679820666666676
+"C  soft, no emb mean p_ij",0,1,0.19639298677037037
+"C  soft, no emb mean p_ij",0,2,0.18004298226666668
+"C  soft, no emb mean p_ij",0,3,0.21621172543703707
+"C  soft, no emb mean p_ij",1,0,0.8039132759259259
+"C  soft, no emb mean p_ij",1,2,0.35126088189629623
+"C  soft, no emb mean p_ij",1,3,0.42775646562962966
+"C  soft, no emb mean p_ij",2,0,0.8112697220740739
+"C  soft, no emb mean p_ij",2,1,0.662309298074074
+"C  soft, no emb mean p_ij",2,3,0.6536664047407408
+"C  soft, no emb mean p_ij",3,0,0.7694274637037039
+"C  soft, no emb mean p_ij",3,1,0.5654125873333334
+"C  soft, no emb mean p_ij",3,2,0.3351107116
+"D  soft, emb mean p_ij",0,1,0.3032165866888889
+"D  soft, emb mean p_ij",0,2,0.34083939085925924
+"D  soft, emb mean p_ij",0,3,0.37849869496296296
+"D  soft, emb mean p_ij",1,0,0.686169725925926
+"D  soft, emb mean p_ij",1,2,0.424528982962963
+"D  soft, emb mean p_ij",1,3,0.5247955162962963
+"D  soft, emb mean p_ij",2,0,0.6654823456296297
+"D  soft, emb mean p_ij",2,1,0.6284957357037037
+"D  soft, emb mean p_ij",2,3,0.6770356108148148
+"D  soft, emb mean p_ij",3,0,0.6278444671851852
+"D  soft, emb mean p_ij",3,1,0.515585506
+"D  soft, emb mean p_ij",3,2,0.32152727118518515

@@ -1,0 +1,88 @@
+n=135  features=23  tau=259 d  5 folds from partitions.main
+mixture: K=4, mix=wta, gate on x (hidden 0), balance=0.1, trunk frozen
+
+fold 0: base 15.7  wta+logit_x 15.2  | soft: gate_only 15.2  joint_warm 16.1  joint_cold 15.8
+fold 1: base 19.4  wta+logit_x 19.3  | soft: gate_only 15.3  joint_warm 15.0  joint_cold 17.0
+fold 2: base 20.9  wta+logit_x 22.2  | soft: gate_only 18.9  joint_warm 19.6  joint_cold 19.2
+fold 3: base 16.9  wta+logit_x 18.2  | soft: gate_only 16.1  joint_warm 15.1  joint_cold 16.4
+fold 4: base 19.6  wta+logit_x 17.5  | soft: gate_only 18.1  joint_warm 14.2  joint_cold 14.1
+
+Pooled over folds (MAE in days):
+  joint_cold_oracle                MAE   5.75 ±  1.23  acc 0.993  (5 folds)
+  joint_warm_oracle                MAE   6.60 ±  1.27  acc 0.993  (5 folds)
+  wta_oracle                       MAE   6.98 ±  1.20  acc 0.963  (5 folds)
+  gate_only_oracle                 MAE   6.98 ±  1.20  acc 0.963  (5 folds)
+  joint_warm_soft                  MAE  15.99 ±  2.13  acc 0.689  (5 folds)
+  joint_warm_hard                  MAE  16.11 ±  2.76  acc 0.748  (5 folds)
+  global_median                    MAE  16.16 ±  1.40  acc 0.681  (5 folds)
+  joint_cold_hard                  MAE  16.47 ±  2.31  acc 0.719  (5 folds)
+  joint_cold_soft                  MAE  16.49 ±  1.85  acc 0.696  (5 folds)
+  gate_only_soft                   MAE  16.73 ±  1.66  acc 0.667  (5 folds)
+  wta_routed_logit_scores          MAE  17.25 ±  0.40  acc 0.681  (5 folds)
+  gate_only_hard                   MAE  17.66 ±  1.26  acc 0.689  (5 folds)
+  wta_routed_logit_scores_x        MAE  18.47 ±  2.56  acc 0.696  (5 folds)
+  base                             MAE  18.51 ±  2.13  acc 0.541  (5 folds)
+  wta_heads_avg                    MAE  20.58 ±  2.67  acc 0.452  (5 folds)
+
+wrote results/joint_wta  (46.5s)
+n=135  features=23  tau=259 d  5 folds from partitions.main
+mixture: K=4, mix=all, gate on x (hidden 0), balance=0.1, trunk frozen
+
+fold 0: base 15.7  wta+logit_x 15.2  | soft: gate_only 15.2  joint_warm 14.3  joint_cold 15.4
+fold 1: base 19.4  wta+logit_x 19.3  | soft: gate_only 15.3  joint_warm 16.3  joint_cold 18.1
+fold 2: base 20.9  wta+logit_x 22.2  | soft: gate_only 18.9  joint_warm 18.2  joint_cold 18.7
+fold 3: base 16.9  wta+logit_x 18.2  | soft: gate_only 16.1  joint_warm 16.6  joint_cold 17.0
+fold 4: base 19.6  wta+logit_x 17.5  | soft: gate_only 18.1  joint_warm 13.3  joint_cold 14.9
+
+Pooled over folds (MAE in days):
+  joint_warm_oracle                MAE   6.48 ±  1.37  acc 0.985  (5 folds)
+  gate_only_oracle                 MAE   6.98 ±  1.20  acc 0.963  (5 folds)
+  wta_oracle                       MAE   6.98 ±  1.20  acc 0.963  (5 folds)
+  joint_cold_oracle                MAE   7.27 ±  1.45  acc 0.963  (5 folds)
+  joint_warm_soft                  MAE  15.74 ±  1.96  acc 0.719  (5 folds)
+  global_median                    MAE  16.16 ±  1.40  acc 0.681  (5 folds)
+  joint_warm_hard                  MAE  16.73 ±  1.67  acc 0.704  (5 folds)
+  gate_only_soft                   MAE  16.73 ±  1.66  acc 0.667  (5 folds)
+  joint_cold_soft                  MAE  16.80 ±  1.67  acc 0.674  (5 folds)
+  wta_routed_logit_scores          MAE  17.25 ±  0.40  acc 0.681  (5 folds)
+  joint_cold_hard                  MAE  17.52 ±  2.05  acc 0.681  (5 folds)
+  gate_only_hard                   MAE  17.66 ±  1.26  acc 0.689  (5 folds)
+  wta_routed_logit_scores_x        MAE  18.47 ±  2.56  acc 0.696  (5 folds)
+  base                             MAE  18.51 ±  2.13  acc 0.541  (5 folds)
+  wta_heads_avg                    MAE  20.58 ±  2.67  acc 0.452  (5 folds)
+
+wrote results/joint_all  (42.3s)
+[light] -> results/joint_wta/figures
+  wrote jh_dynamics.png / .pdf
+  wrote jh_gate_usage.png / .pdf / .csv
+  wrote jh_gate_vs_ga.png / .pdf
+  wrote jh_mae_ladder.png / .pdf / .csv
+  skipped mix_compare: pass more than one --dirs
+  wrote jh_paired.png / .pdf / .csv
+  wrote jh_pred_vs_true.png / .pdf
+[dark] -> results/joint_wta/figures_dark
+  wrote jh_dynamics.png / .pdf
+  wrote jh_gate_usage.png / .pdf / .csv
+  wrote jh_gate_vs_ga.png / .pdf
+  wrote jh_mae_ladder.png / .pdf / .csv
+  skipped mix_compare: pass more than one --dirs
+  wrote jh_paired.png / .pdf / .csv
+  wrote jh_pred_vs_true.png / .pdf
+[light] -> results/joint_all/figures
+  wrote jh_dynamics.png / .pdf
+  wrote jh_gate_usage.png / .pdf / .csv
+  wrote jh_gate_vs_ga.png / .pdf
+  wrote jh_mae_ladder.png / .pdf / .csv
+  skipped mix_compare: pass more than one --dirs
+  wrote jh_paired.png / .pdf / .csv
+  wrote jh_pred_vs_true.png / .pdf
+[dark] -> results/joint_all/figures_dark
+  wrote jh_dynamics.png / .pdf
+  wrote jh_gate_usage.png / .pdf / .csv
+  wrote jh_gate_vs_ga.png / .pdf
+  wrote jh_mae_ladder.png / .pdf / .csv
+  skipped mix_compare: pass more than one --dirs
+  wrote jh_paired.png / .pdf / .csv
+  wrote jh_pred_vs_true.png / .pdf
+[light] -> results/joint_wta/figures_compare
+  wrote jh_mix_compare.png / .pdf / .csv

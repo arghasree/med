@@ -1,0 +1,6 @@
+fold,n_hard_train,n_train,n_val,n_test,routers_trained
+0,35,91,17,27,True
+1,34,91,17,27,True
+2,36,91,17,27,True
+3,21,91,17,27,True
+4,39,91,17,27,True

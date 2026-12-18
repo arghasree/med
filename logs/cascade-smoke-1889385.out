@@ -1,0 +1,22 @@
+name, memory.total [MiB]
+NVIDIA L40S, 46068 MiB
+torch 2.13.0 cuda True
+device: cuda (NVIDIA L40S)
+PASS  test_T1_path_probs_sum_to_one
+PASS  test_T2_equal_heads_zero_gradient
+PASS  test_T3_planted_winner
+PASS  test_T4_feature_dependent_winner
+PASS  test_T5_gradient_check
+PASS  test_T6_head0_frozen
+PASS  test_T7_wta_splits_two_clusters
+PASS  test_T8_bounds
+PASS  test_T9_determinism
+PASS  test_T10_batch_extremes
+PASS  test_T11_plots
+PASS  test_S1_uniform_exploration
+PASS  test_S2_eps0_is_on_policy
+PASS  test_S3_is_gradient_check
+PASS  test_S4_schedule_values
+PASS  test_S5_no_early_stop_in_exploration
+
+16/16 passed

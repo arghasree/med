@@ -1,0 +1,442 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{algpseudocode}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable}
+
+% Breakable, non-floating algorithm environment. Unlike the standard
+% algorithm float, this environment can continue across page boundaries.
+\newtcolorbox[auto counter]{breakablealgorithm}[2][]{%
+  enhanced,
+  breakable,
+  colback=white,
+  colframe=black!70,
+  boxrule=0.6pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=5pt,
+  right=5pt,
+  top=6pt,
+  bottom=6pt,
+  before skip=8pt,
+  after skip=8pt,
+  title={Algorithm~\thetcbcounter: #2},
+  fonttitle=\bfseries,
+  coltitle=black,
+  colbacktitle=white,
+  boxed title style={boxrule=0pt,colback=white},
+  attach boxed title to top left={xshift=4pt,yshift=-2mm},
+  #1
+}
+
+\title{Pairwise Binary Router for Dynamic Head Selection}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Problem Formulation}
+
+Assume a trained model consists of a shared feature extractor \(F\) and \(K\) prediction heads
+\[
+H_1,H_2,\ldots,H_K.
+\]
+
+For an input-target pair \((x,y)\), the shared feature representation is
+\[
+z = F(x),
+\]
+and each prediction head produces
+\[
+\hat y_i = H_i(z),
+\qquad
+i\in\{1,\ldots,K\}.
+\]
+
+The objective of the router is to learn, for any pair of heads \((H_i,H_j)\), the probability that head \(H_i\) will produce a better prediction than head \(H_j\) for the current input.
+
+The router is defined as
+\[
+p_{ij}
+=
+R_\phi
+\left(
+z,
+\hat y_i,
+\hat y_j,
+e_i,
+e_j
+\right),
+\]
+where
+\[
+p_{ij}
+=
+P(H_i \text{ is better than } H_j \mid x),
+\]
+and \(e_i\) and \(e_j\) are optional learned embeddings identifying the two heads.
+
+To evaluate whether explicit head identity is useful, an ablation removes these embeddings:
+\[
+p_{ij}
+=
+R_\phi
+\left(
+z,
+\hat y_i,
+\hat y_j
+\right).
+\]
+
+\section{Router Target Construction}
+
+For each training sample \((x,y)\), all \(K\) heads are evaluated. The task-specific loss of head \(H_i\) is
+\[
+L_i
+=
+\ell(\hat y_i,y),
+\]
+where \(\ell\) is the loss corresponding to the original prediction task.
+
+For a regression problem, for example, this may be
+\[
+L_i = |\hat y_i-y|
+\]
+or
+\[
+L_i=(\hat y_i-y)^2.
+\]
+
+For every pair of heads \((H_i,H_j)\), a binary preference target is constructed from their relative losses.
+
+\subsection{Soft Pairwise Target}
+
+The primary router formulation uses the soft target
+\[
+q_{ij}
+=
+\sigma
+\left(
+\frac{L_j-L_i}{\tau}
+\right),
+\]
+where \(\sigma(\cdot)\) denotes the sigmoid function and \(\tau>0\) is a temperature parameter.
+
+The target has the interpretation
+\[
+q_{ij}>0.5
+\quad\Longleftrightarrow\quad
+L_i<L_j,
+\]
+meaning that \(H_i\) performs better than \(H_j\).
+
+Similarly,
+\[
+q_{ij}<0.5
+\quad\Longleftrightarrow\quad
+L_j<L_i.
+\]
+
+When the two heads have very similar losses,
+\[
+L_i\approx L_j,
+\]
+the target approaches
+\[
+q_{ij}\approx0.5,
+\]
+indicating uncertainty about which head is preferable.
+
+When \(H_i\) strongly outperforms \(H_j\),
+\[
+L_i\ll L_j,
+\]
+then
+\[
+q_{ij}\rightarrow1.
+\]
+
+Conversely, if \(H_j\) strongly outperforms \(H_i\),
+\[
+q_{ij}\rightarrow0.
+\]
+
+The router is trained with soft binary cross entropy:
+\[
+\mathcal L_{\mathrm{router}}
+=
+-
+\left[
+q_{ij}\log p_{ij}
++
+(1-q_{ij})\log(1-p_{ij})
+\right].
+\]
+
+\subsection{Hard-Classification Ablation}
+
+To determine whether encoding the magnitude of the performance difference is useful, the soft target is compared against a conventional hard binary target:
+\[
+q^{\mathrm{hard}}_{ij}
+=
+\mathbb{1}[L_i<L_j].
+\]
+
+Therefore,
+\[
+q^{\mathrm{hard}}_{ij}
+=
+\begin{cases}
+1, & L_i<L_j,\\
+0, & L_i>L_j.
+\end{cases}
+\]
+
+The same binary cross-entropy objective is used:
+\[
+\mathcal L_{\mathrm{router}}
+=
+-
+\left[
+q^{\mathrm{hard}}_{ij}\log p_{ij}
++
+(1-q^{\mathrm{hard}}_{ij})
+\log(1-p_{ij})
+\right].
+\]
+
+This ablation tests whether representing an almost-tie differently from a large performance difference improves routing.
+
+\clearpage
+\section{Pairwise Router Training}
+
+\begin{breakablealgorithm}[label={alg:router-training}]{Training the Pairwise Binary Router}
+\begin{algorithmic}[1]
+\Require Dataset \(\mathcal D=\{(x_n,y_n)\}_{n=1}^{N}\), trained encoder \(F\), trained heads \(H_1,\ldots,H_K\), router \(R_\phi\), temperature \(\tau\)
+\Ensure Trained router parameters \(\phi\)
+
+\State Freeze \(F\) and \(H_1,\ldots,H_K\)
+
+\For{each minibatch sampled from \(\mathcal D\)}
+    \For{each sample \((x,y)\) in the minibatch}
+        \State Compute shared representation \(z \gets F(x)\)
+
+        \For{\(i=1,\ldots,K\)}
+            \State Compute head prediction \(\hat y_i \gets H_i(z)\)
+            \State Compute task loss \(L_i \gets \ell(\hat y_i,y)\)
+        \EndFor
+
+        \For{each unordered pair \((i,j)\), \(i<j\)}
+            \State Optionally reverse the pair ordering with probability \(0.5\)
+
+            \If{using head identity embeddings}
+                \State \(r_{ij} \gets (z,\hat y_i,\hat y_j,e_i,e_j)\)
+            \Else
+                \State \(r_{ij} \gets (z,\hat y_i,\hat y_j)\)
+            \EndIf
+
+            \If{using soft targets}
+                \State \(q_{ij} \gets \sigma\!\left(\dfrac{L_j-L_i}{\tau}\right)\)
+            \Else
+                \State \(q_{ij} \gets \mathbb{1}[L_i<L_j]\)
+            \EndIf
+
+            \State Predict pairwise preference \(p_{ij} \gets R_\phi(r_{ij})\)
+            \State Compute
+            \Statex \hspace{\algorithmicindent}\(\displaystyle
+                \mathcal L_{ij}
+                \gets
+                -\left[q_{ij}\log p_{ij}+(1-q_{ij})\log(1-p_{ij})\right].\)
+        \EndFor
+    \EndFor
+
+    \State Let \(\mathcal P\) denote all pairwise comparisons in the minibatch.
+    \State Average the router loss:
+    \Statex \hspace{\algorithmicindent}\(\displaystyle
+        \mathcal L_R
+        =
+        \frac{1}{|\mathcal P|}
+        \sum_{(i,j)\in\mathcal P}\mathcal L_{ij}.\)
+    \State Update only the router parameters:
+    \Statex \hspace{\algorithmicindent}\(\displaystyle
+        \phi \gets \phi-\eta\nabla_\phi\mathcal L_R.\)
+\EndFor
+
+\end{algorithmic}
+\end{breakablealgorithm}
+
+\section{Pair-Order Randomization}
+
+During training, the ordering of each pair should preferably be randomly reversed to prevent the router from learning a positional bias.
+
+Instead of always presenting
+\[
+(H_i,H_j),
+\]
+randomly present either
+\[
+(H_i,H_j)
+\]
+or
+\[
+(H_j,H_i).
+\]
+
+If the pair is reversed, the target must also be reversed:
+\[
+q_{ji}=1-q_{ij}.
+\]
+
+Thus,
+\[
+R(z,\hat y_j,\hat y_i,e_j,e_i)
+\]
+is trained against
+\[
+1-q_{ij}.
+\]
+
+This encourages the router to learn the relative quality of the two predictions rather than learning a systematic preference for the first or second input position.
+
+\section{Sequential Tournament Routing at Test Time}
+
+At test time, the true target \(y\) is unavailable. Therefore, the losses
+\[
+L_1,\ldots,L_K
+\]
+cannot be computed.
+
+The trained router must infer which head is preferable using only quantities available at inference time.
+
+\begin{breakablealgorithm}[label={alg:router-inference}]{Sequential Tournament Routing at Test Time}
+\begin{algorithmic}[1]
+\Require Test sample \(x\), encoder \(F\), heads \(H_1,\ldots,H_K\), trained router \(R_\phi\)
+\Ensure Selected prediction \(\hat y\)
+
+\State Compute shared representation \(z \gets F(x)\)
+\For{\(i=1,\ldots,K\)}
+    \State Compute head prediction \(\hat y_i \gets H_i(z)\)
+\EndFor
+
+\State Initialize current winner \(w\gets1\)
+\For{\(j=2,\ldots,K\)}
+    \If{using head identity embeddings}
+        \State \(p_{wj} \gets R_\phi(z,\hat y_w,\hat y_j,e_w,e_j)\)
+    \Else
+        \State \(p_{wj} \gets R_\phi(z,\hat y_w,\hat y_j)\)
+    \EndIf
+
+    \If{\(p_{wj}<0.5\)}
+        \State Replace current winner: \(w\gets j\)
+    \EndIf
+\EndFor
+
+\State Return \(\hat y\gets\hat y_w\)
+\end{algorithmic}
+\end{breakablealgorithm}
+
+For four heads, an example sequence is
+\[
+H_1\text{ vs }H_2
+\rightarrow H_1,
+\]
+\[
+H_1\text{ vs }H_3
+\rightarrow H_3,
+\]
+\[
+H_3\text{ vs }H_4
+\rightarrow H_3.
+\]
+
+The final selected prediction is therefore
+\[
+\hat y=\hat y_3.
+\]
+
+\section{Ablation Study}
+
+The experimental design contains four principal router configurations:
+
+\begin{table}[ht]
+\centering
+\caption{Pairwise router ablation configurations.}
+\label{tab:router-ablation}
+\begin{tabular}{lll}
+\toprule
+Variant & Target & Head identity embeddings \\
+\midrule
+A & Hard \(0/1\) & No \\
+B & Hard \(0/1\) & Yes \\
+C & Soft \(q_{ij}\) & No \\
+D & Soft \(q_{ij}\) & Yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The comparison
+\[
+A \leftrightarrow C
+\]
+tests whether soft pairwise supervision improves routing when no explicit head identity is provided.
+
+The comparison
+\[
+B \leftrightarrow D
+\]
+tests the same question when head identities are available.
+
+The comparisons
+\[
+A \leftrightarrow B
+\]
+and
+\[
+C \leftrightarrow D
+\]
+test whether explicit head identity embeddings \(e_i,e_j\) provide useful information beyond the shared representation \(z\) and the predictions \(\hat y_i,\hat y_j\).
+
+The primary proposed router is therefore
+\[
+\boxed{
+p_{ij}
+=
+R_\phi
+(z,\hat y_i,\hat y_j,e_i,e_j)
+}
+\]
+with
+\[
+\boxed{
+q_{ij}
+=
+\sigma
+\left(
+\frac{L_j-L_i}{\tau}
+\right)
+}
+\]
+and
+\[
+\boxed{
+\mathcal L_R
+=
+-
+\left[
+q_{ij}\log p_{ij}
++
+(1-q_{ij})\log(1-p_{ij})
+\right].
+}
+\]
+
+The hard-label and no-head-embedding versions are treated as ablations of this formulation.
+
+\end{document}

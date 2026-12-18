@@ -1,0 +1,82 @@
+name, memory.total [MiB]
+NVIDIA L40S, 11517 MiB
+python 3.10.13 | torch 2.6.0 | cuda True
+{
+  "flow": {
+    "train": {
+      "n": 1914,
+      "preterm": 84
+    },
+    "val": {
+      "n": 479,
+      "preterm": 21
+    },
+    "test": {
+      "n": 583,
+      "preterm": 29
+    }
+  },
+  "n_features": 112,
+  "dropped": [
+    "PRAQ10_YHD_rp1mo",
+    "PRAQ11_YHD_rp1mo",
+    "PRAQ1_YHD_rp1mo",
+    "PRAQ2_YHD_rp1mo",
+    "PRAQ3_YHD_rp1mo",
+    "PRAQ4_YHD_rp1mo",
+    "PRAQ5_YHD_rp1mo",
+    "PRAQ6_YHD_rp1mo",
+    "PRAQ7_YHD_rp1mo",
+    "PRAQ8_YHD_rp1mo",
+    "PRAQ9_YHD_rp1mo"
+  ],
+  "missing_indicator": [
+    "hassle3b_rp1mo",
+    "BNSQ22_rp1mo",
+    "BNSQ23_rp1mo",
+    "AIS4_rp1mo",
+    "AIS6_rp1mo",
+    "AIS7_rp1mo"
+  ],
+  "tau_days": 259.0,
+  "data_dir": "../data/FinnBrain_data",
+  "out": "/scratch/arghasre/olson/finnbrain/cascade_data/week14_splits.npz",
+  "val_size": 0.2,
+  "test_size": 0.2,
+  "max_missing": 0.6,
+  "indicator_min": 0.05,
+  "seed": 0
+}
+wrote /scratch/arghasre/olson/finnbrain/cascade_data/week14_splits.npz
+device: cuda (NVIDIA L40S)
+[seed 0] fold 0: stage A 33 ep, stage B 51 ep, final win frac [0.483, 0.073, 0.445]
+[seed 0] fold 1: stage A 46 ep, stage B 55 ep, final win frac [0.53, 0.088, 0.382]
+[seed 0] fold 2: stage A 52 ep, stage B 56 ep, final win frac [0.523, 0.08, 0.396]
+[seed 0] fold 3: stage A 38 ep, stage B 62 ep, final win frac [0.483, 0.087, 0.43]
+[seed 0] fold 4: stage A 52 ep, stage B 53 ep, final win frac [0.52, 0.076, 0.404]
+[seed 0] full train: stage A 31 ep, stage B 52 ep
+[gradcheck seed 0 init] PASS slope -0.56 M=8:cos=0.9959 M=64:cos=0.9996 M=512:cos=1.0000 M=4096:cos=1.0000
+[gradcheck seed 0 init IS eps=0.5] PASS slope -0.54 M=8:cos=0.9948 M=64:cos=0.9992 M=512:cos=0.9999 M=4096:cos=1.0000
+[gradcheck seed 0 init IS eps=1.0] PASS slope -0.47 M=8:cos=0.9938 M=64:cos=0.9990 M=512:cos=0.9999 M=4096:cos=1.0000
+[gradcheck seed 0 trained] PASS slope -0.53 M=8:cos=0.9854 M=64:cos=0.9984 M=512:cos=0.9997 M=4096:cos=1.0000
+[T8 rloo seed 0] oracle 7.21 <= router 11.46 <= worst head 60.03: ok
+[seed 0 rloo] 33 epochs, best val greedy MAE (after exploration) 8.49
+[T8 exact seed 0] oracle 7.21 <= router 11.45 <= worst head 60.03: ok
+[seed 0 exact] 31 epochs, best val greedy MAE (after exploration) 8.48
+[T8 supervised seed 0] oracle 7.21 <= router 11.48 <= worst head 60.03: ok
+[seed 0 supervised] 31 epochs, best val greedy MAE (after exploration) 8.49
+[T8 rloo_explore seed 0] oracle 7.21 <= router 9.59 <= worst head 60.03: ok
+[seed 0 rloo_explore] 181 epochs, best val greedy MAE (after exploration) 8.77
+[T8 exact_entropy seed 0] oracle 7.21 <= router 8.98 <= worst head 60.03: ok
+[seed 0 exact_entropy] 238 epochs, best val greedy MAE (after exploration) 8.86
+split        method  mae_all_mean  mae_all_std  mae_pre_mean  mae_pre_std  mae_term_mean  mae_term_std
+ test          base          8.66          NaN         32.34          NaN           7.42           NaN
+ test         exact          8.68          NaN         32.34          NaN           7.44           NaN
+ test exact_entropy          8.80          NaN         34.20          NaN           7.47           NaN
+ test         head1         15.21          NaN         19.62          NaN          14.98           NaN
+ test         head2          9.85          NaN         40.04          NaN           8.27           NaN
+ test        oracle          3.99          NaN         19.62          NaN           3.17           NaN
+ test          rloo          8.66          NaN         32.34          NaN           7.42           NaN
+ test  rloo_explore          8.76          NaN         34.20          NaN           7.42           NaN
+ test    supervised          8.66          NaN         32.34          NaN           7.42           NaN
+wrote 48 plot files to /scratch/arghasre/olson/finnbrain/results_cascade/plots/week14_mlp8x6_mse

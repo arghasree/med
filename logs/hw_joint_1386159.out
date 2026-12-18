@@ -1,0 +1,164 @@
+n=135  features=23  tau=259 d  5 folds from partitions.main
+mixture: K=4, mix=nll, gate on x (hidden 0), balance=0.1, trunk frozen, head hidden 0
+
+fold 0: base 15.7  wta+logit_x 15.2  | soft: gate_only 14.9  joint_warm 15.5  joint_cold 13.7
+fold 1: base 19.4  wta+logit_x 19.3  | soft: gate_only 17.0  joint_warm 16.7  joint_cold 17.1
+fold 2: base 20.9  wta+logit_x 22.2  | soft: gate_only 19.1  joint_warm 19.7  joint_cold 18.9
+fold 3: base 16.9  wta+logit_x 18.2  | soft: gate_only 15.8  joint_warm 16.1  joint_cold 16.6
+fold 4: base 19.6  wta+logit_x 17.5  | soft: gate_only 17.8  joint_warm 13.5  joint_cold 13.7
+
+Pooled over folds (MAE in days):
+  joint_warm_oracle                MAE   6.20 ±  1.09  acc 0.985  (5 folds)
+  joint_cold_oracle                MAE   6.93 ±  1.38  acc 0.978  (5 folds)
+  wta_oracle                       MAE   6.98 ±  1.20  acc 0.963  (5 folds)
+  gate_only_oracle                 MAE   6.98 ±  1.20  acc 0.963  (5 folds)
+  joint_cold_soft                  MAE  16.03 ±  2.26  acc 0.704  (5 folds)
+  global_median                    MAE  16.16 ±  1.40  acc 0.681  (5 folds)
+  joint_warm_hard                  MAE  16.17 ±  3.75  acc 0.748  (5 folds)
+  joint_warm_soft                  MAE  16.32 ±  2.25  acc 0.681  (5 folds)
+  joint_cold_hard                  MAE  16.66 ±  2.22  acc 0.726  (5 folds)
+  gate_only_soft                   MAE  16.91 ±  1.66  acc 0.674  (5 folds)
+  gate_only_hard                   MAE  17.22 ±  0.83  acc 0.719  (5 folds)
+  wta_routed_logit_scores          MAE  17.25 ±  0.40  acc 0.681  (5 folds)
+  wta_routed_logit_scores_x        MAE  18.47 ±  2.56  acc 0.696  (5 folds)
+  base                             MAE  18.51 ±  2.13  acc 0.541  (5 folds)
+  wta_heads_avg                    MAE  20.58 ±  2.67  acc 0.452  (5 folds)
+
+wrote results/head_width/joint_h0  (51.3s)
+n=135  features=23  tau=259 d  5 folds from partitions.main
+mixture: K=4, mix=nll, gate on x (hidden 0), balance=0.1, trunk frozen, head hidden 4
+
+fold 0: base 15.7  wta+logit_x 15.6  | soft: gate_only 14.6  joint_warm 14.0  joint_cold 14.3
+fold 1: base 19.4  wta+logit_x 18.2  | soft: gate_only 15.4  joint_warm 14.9  joint_cold 15.5
+fold 2: base 20.9  wta+logit_x 22.6  | soft: gate_only 19.9  joint_warm 19.1  joint_cold 19.4
+fold 3: base 16.9  wta+logit_x 16.6  | soft: gate_only 15.3  joint_warm 16.6  joint_cold 16.7
+fold 4: base 19.6  wta+logit_x 18.0  | soft: gate_only 15.7  joint_warm 15.0  joint_cold 13.9
+
+Pooled over folds (MAE in days):
+  joint_warm_oracle                MAE   5.81 ±  0.87  acc 0.985  (5 folds)
+  joint_cold_oracle                MAE   6.21 ±  1.26  acc 0.985  (5 folds)
+  wta_oracle                       MAE   6.86 ±  0.70  acc 0.956  (5 folds)
+  gate_only_oracle                 MAE   6.86 ±  0.70  acc 0.956  (5 folds)
+  joint_warm_soft                  MAE  15.89 ±  2.02  acc 0.711  (5 folds)
+  joint_cold_soft                  MAE  15.97 ±  2.19  acc 0.733  (5 folds)
+  joint_warm_hard                  MAE  16.02 ±  2.63  acc 0.726  (5 folds)
+  global_median                    MAE  16.16 ±  1.40  acc 0.681  (5 folds)
+  gate_only_soft                   MAE  16.19 ±  2.10  acc 0.719  (5 folds)
+  joint_cold_hard                  MAE  17.03 ±  2.10  acc 0.696  (5 folds)
+  wta_routed_logit_scores          MAE  17.43 ±  2.00  acc 0.711  (5 folds)
+  wta_heads_avg                    MAE  17.88 ±  4.55  acc 0.741  (5 folds)
+  gate_only_hard                   MAE  17.92 ±  3.78  acc 0.711  (5 folds)
+  wta_routed_logit_scores_x        MAE  18.19 ±  2.69  acc 0.704  (5 folds)
+  base                             MAE  18.51 ±  2.13  acc 0.541  (5 folds)
+
+wrote results/head_width/joint_h4  (58.0s)
+n=135  features=23  tau=259 d  5 folds from partitions.main
+mixture: K=4, mix=nll, gate on x (hidden 0), balance=0.1, trunk frozen, head hidden 8
+
+fold 0: base 15.7  wta+logit_x 17.3  | soft: gate_only 15.7  joint_warm 14.3  joint_cold 13.6
+fold 1: base 19.4  wta+logit_x 18.0  | soft: gate_only 17.8  joint_warm 16.4  joint_cold 17.7
+fold 2: base 20.9  wta+logit_x 21.1  | soft: gate_only 18.7  joint_warm 19.0  joint_cold 18.6
+fold 3: base 16.9  wta+logit_x 16.2  | soft: gate_only 15.5  joint_warm 15.7  joint_cold 16.6
+fold 4: base 19.6  wta+logit_x 16.2  | soft: gate_only 17.2  joint_warm 13.8  joint_cold 15.4
+
+Pooled over folds (MAE in days):
+  joint_warm_oracle                MAE   6.41 ±  0.59  acc 0.985  (5 folds)
+  joint_cold_oracle                MAE   6.92 ±  2.03  acc 0.948  (5 folds)
+  wta_oracle                       MAE   6.98 ±  1.12  acc 0.941  (5 folds)
+  gate_only_oracle                 MAE   6.98 ±  1.12  acc 0.941  (5 folds)
+  joint_cold_hard                  MAE  15.42 ±  2.01  acc 0.756  (5 folds)
+  joint_warm_soft                  MAE  15.84 ±  2.02  acc 0.696  (5 folds)
+  wta_routed_logit_scores          MAE  16.02 ±  1.61  acc 0.719  (5 folds)
+  global_median                    MAE  16.16 ±  1.40  acc 0.681  (5 folds)
+  joint_cold_soft                  MAE  16.38 ±  1.97  acc 0.704  (5 folds)
+  joint_warm_hard                  MAE  16.84 ±  1.39  acc 0.726  (5 folds)
+  gate_only_soft                   MAE  16.96 ±  1.37  acc 0.689  (5 folds)
+  gate_only_hard                   MAE  17.00 ±  1.02  acc 0.704  (5 folds)
+  wta_routed_logit_scores_x        MAE  17.75 ±  2.04  acc 0.711  (5 folds)
+  base                             MAE  18.51 ±  2.13  acc 0.541  (5 folds)
+  wta_heads_avg                    MAE  21.22 ±  3.01  acc 0.481  (5 folds)
+
+wrote results/head_width/joint_h8  (58.6s)
+n=135  features=23  tau=259 d  5 folds from partitions.main
+mixture: K=4, mix=nll, gate on x (hidden 0), balance=0.1, trunk frozen, head hidden 16
+
+fold 0: base 15.7  wta+logit_x 14.1  | soft: gate_only 15.2  joint_warm 15.0  joint_cold 15.0
+fold 1: base 19.4  wta+logit_x 18.8  | soft: gate_only 16.8  joint_warm 17.0  joint_cold 16.8
+fold 2: base 20.9  wta+logit_x 21.0  | soft: gate_only 20.3  joint_warm 18.2  joint_cold 21.2
+fold 3: base 16.9  wta+logit_x 15.7  | soft: gate_only 15.2  joint_warm 16.3  joint_cold 16.2
+fold 4: base 19.6  wta+logit_x 16.3  | soft: gate_only 15.3  joint_warm 15.4  joint_cold 15.7
+
+Pooled over folds (MAE in days):
+  joint_cold_oracle                MAE   6.22 ±  1.68  acc 0.956  (5 folds)
+  joint_warm_oracle                MAE   6.40 ±  1.13  acc 0.993  (5 folds)
+  wta_oracle                       MAE   7.62 ±  0.98  acc 0.963  (5 folds)
+  gate_only_oracle                 MAE   7.62 ±  0.98  acc 0.963  (5 folds)
+  joint_warm_hard                  MAE  14.97 ±  2.40  acc 0.748  (5 folds)
+  global_median                    MAE  16.16 ±  1.40  acc 0.681  (5 folds)
+  joint_warm_soft                  MAE  16.38 ±  1.31  acc 0.689  (5 folds)
+  gate_only_hard                   MAE  16.40 ±  2.78  acc 0.748  (5 folds)
+  gate_only_soft                   MAE  16.57 ±  2.18  acc 0.696  (5 folds)
+  joint_cold_soft                  MAE  16.99 ±  2.47  acc 0.696  (5 folds)
+  wta_routed_logit_scores_x        MAE  17.17 ±  2.75  acc 0.719  (5 folds)
+  wta_routed_logit_scores          MAE  17.55 ±  1.55  acc 0.704  (5 folds)
+  joint_cold_hard                  MAE  17.88 ±  2.95  acc 0.667  (5 folds)
+  base                             MAE  18.51 ±  2.13  acc 0.541  (5 folds)
+  wta_heads_avg                    MAE  20.21 ±  4.13  acc 0.585  (5 folds)
+
+wrote results/head_width/joint_h16  (58.4s)
+n=135  features=23  tau=259 d  5 folds from partitions.main
+mixture: K=4, mix=nll, gate on x (hidden 0), balance=0.1, trunk frozen, head hidden 32
+
+fold 0: base 15.7  wta+logit_x 14.2  | soft: gate_only 16.5  joint_warm 14.1  joint_cold 15.6
+fold 1: base 19.4  wta+logit_x 20.3  | soft: gate_only 17.1  joint_warm 16.6  joint_cold 18.2
+fold 2: base 20.9  wta+logit_x 23.2  | soft: gate_only 19.1  joint_warm 19.0  joint_cold 18.4
+fold 3: base 16.9  wta+logit_x 16.7  | soft: gate_only 15.7  joint_warm 16.7  joint_cold 15.9
+fold 4: base 19.6  wta+logit_x 19.6  | soft: gate_only 12.7  joint_warm 14.6  joint_cold 14.8
+
+Pooled over folds (MAE in days):
+  joint_warm_oracle                MAE   6.28 ±  0.47  acc 0.985  (5 folds)
+  joint_cold_oracle                MAE   6.95 ±  2.56  acc 0.933  (5 folds)
+  wta_oracle                       MAE   7.42 ±  0.80  acc 0.970  (5 folds)
+  gate_only_oracle                 MAE   7.42 ±  0.80  acc 0.970  (5 folds)
+  gate_only_hard                   MAE  15.55 ±  1.10  acc 0.733  (5 folds)
+  global_median                    MAE  16.16 ±  1.40  acc 0.681  (5 folds)
+  joint_warm_soft                  MAE  16.21 ±  1.94  acc 0.689  (5 folds)
+  gate_only_soft                   MAE  16.21 ±  2.32  acc 0.704  (5 folds)
+  joint_cold_soft                  MAE  16.57 ±  1.62  acc 0.681  (5 folds)
+  joint_warm_hard                  MAE  16.78 ±  3.16  acc 0.704  (5 folds)
+  joint_cold_hard                  MAE  16.83 ±  1.31  acc 0.674  (5 folds)
+  wta_routed_logit_scores          MAE  17.56 ±  1.62  acc 0.733  (5 folds)
+  base                             MAE  18.51 ±  2.13  acc 0.541  (5 folds)
+  wta_routed_logit_scores_x        MAE  18.83 ±  3.46  acc 0.681  (5 folds)
+  wta_heads_avg                    MAE  19.40 ±  4.26  acc 0.585  (5 folds)
+
+wrote results/head_width/joint_h32  (58.0s)
+n=135  features=23  tau=259 d  5 folds from partitions.main
+mixture: K=4, mix=nll, gate on x (hidden 0), balance=0.1, trunk frozen, head hidden 64
+
+fold 0: base 15.7  wta+logit_x 14.8  | soft: gate_only 14.9  joint_warm 14.5  joint_cold 14.1
+fold 1: base 19.4  wta+logit_x 14.6  | soft: gate_only 15.3  joint_warm 18.3  joint_cold 16.3
+fold 2: base 20.9  wta+logit_x 22.0  | soft: gate_only 18.0  joint_warm 18.5  joint_cold 18.9
+fold 3: base 16.9  wta+logit_x 15.2  | soft: gate_only 14.8  joint_warm 15.7  joint_cold 16.3
+fold 4: base 19.6  wta+logit_x 17.8  | soft: gate_only 14.8  joint_warm 14.4  joint_cold 15.3
+
+Pooled over folds (MAE in days):
+  joint_warm_oracle                MAE   6.44 ±  0.93  acc 1.000  (5 folds)
+  joint_cold_oracle                MAE   6.67 ±  1.28  acc 0.970  (5 folds)
+  wta_oracle                       MAE   7.36 ±  0.36  acc 0.956  (5 folds)
+  gate_only_oracle                 MAE   7.36 ±  0.36  acc 0.956  (5 folds)
+  gate_only_soft                   MAE  15.57 ±  1.40  acc 0.741  (5 folds)
+  gate_only_hard                   MAE  15.67 ±  2.76  acc 0.733  (5 folds)
+  joint_warm_hard                  MAE  15.79 ±  2.30  acc 0.741  (5 folds)
+  global_median                    MAE  16.16 ±  1.40  acc 0.681  (5 folds)
+  joint_cold_soft                  MAE  16.18 ±  1.78  acc 0.741  (5 folds)
+  joint_warm_soft                  MAE  16.28 ±  2.01  acc 0.711  (5 folds)
+  joint_cold_hard                  MAE  16.48 ±  1.72  acc 0.726  (5 folds)
+  wta_routed_logit_scores_x        MAE  16.89 ±  3.14  acc 0.719  (5 folds)
+  wta_routed_logit_scores          MAE  18.04 ±  3.37  acc 0.696  (5 folds)
+  wta_heads_avg                    MAE  18.41 ±  3.43  acc 0.681  (5 folds)
+  base                             MAE  18.51 ±  2.13  acc 0.541  (5 folds)
+
+wrote results/head_width/joint_h64  (57.9s)
+[light] -> results/head_width/figures
+  wrote hw_joint.png / .pdf / .csv

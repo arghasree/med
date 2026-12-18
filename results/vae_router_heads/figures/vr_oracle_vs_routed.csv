@@ -1,0 +1,28 @@
+subset,oracle_head,routed_head,n
+all test rows,0,0,13
+all test rows,0,1,12
+all test rows,0,2,10
+all test rows,1,0,10
+all test rows,1,1,10
+all test rows,1,2,10
+all test rows,2,0,24
+all test rows,2,1,20
+all test rows,2,2,26
+preterm rows,0,0,8
+preterm rows,0,1,4
+preterm rows,0,2,4
+preterm rows,1,0,9
+preterm rows,1,1,8
+preterm rows,1,2,8
+preterm rows,2,0,2
+preterm rows,2,1,0
+preterm rows,2,2,0
+term rows,0,0,5
+term rows,0,1,8
+term rows,0,2,6
+term rows,1,0,1
+term rows,1,1,2
+term rows,1,2,2
+term rows,2,0,22
+term rows,2,1,20
+term rows,2,2,26

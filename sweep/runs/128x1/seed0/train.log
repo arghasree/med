@@ -1,0 +1,67 @@
+/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v4/Compiler/gcccore/python/3.11.5/bin/python /scratch/arghasre/olson/train.py --hidden 128 --layers 1 --seed 0 --split-seed 2 --val-size 0.15 --test-size 0.2 --epochs 100 --outdir /scratch/arghasre/olson/sweep/runs/128x1/seed0 --figdir /scratch/arghasre/olson/sweep/runs/128x1/seed0/figures --no-figures
+
+Training on 87 rows x 23 features, 3,201 parameters, device cuda
+  epoch    1/100  train(dropout) 0.6473  train 0.5617  val 0.5470  lr 1.00e-03
+  epoch   25/100  train(dropout) 0.1377  train 0.1112  val 0.1690  lr 1.00e-03
+  epoch   50/100  train(dropout) 0.1200  train 0.0868  val 0.1605  lr 1.00e-03
+  epoch   75/100  train(dropout) 0.1121  train 0.0766  val 0.1657  lr 1.00e-03
+  epoch  100/100  train(dropout) 0.0947  train 0.0644  val 0.1620  lr 1.00e-03
+
+=== Model ===
+  architecture      : 1 hidden layers x 128 units, ReLU, dropout 0.3
+  output            : 1 linear unit (regression)
+  loss              : MAE (L1) on the scaled target
+  parameters        : 3,201 (37 per training row)
+  optimiser         : Adam, lr 0.001 -> 1.00e-03 (ReduceLROnPlateau)
+  batch size        : 16
+  device            : cuda
+
+=== Training ===
+  epochs run        : 100 of 100
+  monitored         : val_mae
+  weights kept      : best epoch 69 (15.72 days on the validation fold)
+  wall time         : 0.8 s
+
+=== Accuracy (gestational age in days) ===
+  fold        n      MAE   scaled     RMSE    MedAE     max    bias      R2      r
+  train      87     8.60   0.0851    14.62     5.59    75.8   +0.72   0.564  0.763
+  val        21    15.72   0.1556    18.92    14.08    40.4   +2.14   0.176  0.432
+  test       27    16.44   0.1627    20.39    13.83    47.5   -1.52  -0.014  0.209
+  MAE and scaled are the same number; scaled = MAE / 101.0 days per unit.
+
+=== Against the constant-prediction baselines ===
+  fold      model MAE     mean   median   vs median     verdict
+  train          8.60    17.87    15.80      +45.6%      better
+  val           15.72    17.79    17.48      +10.1%      better
+  test          16.44    18.52    16.00       -2.7%   NO BETTER
+  baselines predict 263.1 d (mean) / 272.0 d (median) for every row.
+
+=== Error distribution ===
+  fold      within 7 d  within 14 d  pred spread  true spread
+  train            62%          85%        14.0d        22.1d
+  val              29%          48%         9.0d        20.8d
+  test             22%          52%         8.9d        20.2d
+  A predicted spread far below the true spread means the network is hedging toward the mean.
+
+=== As a preterm classifier (threshold 259 days) ===
+  fold      accuracy  sensitivity  specificity   tp   fp   tn   fn
+  train        90.8%        85.2%        93.3%   23    4   56    4
+  val          76.2%        57.1%        85.7%    4    2   12    3
+  test         74.1%        55.6%        83.3%    5    3   15    4
+  This is the regression output thresholded, not a trained classifier; it is here because the cohort is defined that way.
+
+=== Reading ===
+  test MAE 16.44 days vs 16.00 for the median baseline (-2.7%).
+  train-to-test gap: +7.84 days (overfitting).
+  The model does not beat a constant prediction on the test fold. With 87 training rows and 23 questionnaire items that is the expected outcome, not a bug in this script -- see the PCA report from visualize.py.
+
+[SAVED] /scratch/arghasre/olson/sweep/runs/128x1/seed0
+         mlp_gestational_age.pt
+         history.csv
+         metrics.json
+         predictions.csv
+
+Reload the model with:
+    from train import load_model, predict_days
+    model, ckpt = load_model('/scratch/arghasre/olson/sweep/runs/128x1/seed0/mlp_gestational_age.pt')
+    predict_days(model, X_scaled, ckpt)

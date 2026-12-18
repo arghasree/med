@@ -1,0 +1,19 @@
+finished seeds: [0]
+router modes with all finished seeds: ['rloo', 'exact', 'supervised', 'rloo_explore', 'exact_entropy']
+
+TEST split, mean (sd) over 1 seeds, MAE in days:
+       method  mae_all_mean  mae_all_std  mae_pre_mean  mae_pre_std  mae_term_mean  mae_term_std
+         base          8.66          NaN         32.34          NaN           7.42           NaN
+        exact          8.68          NaN         32.34          NaN           7.44           NaN
+exact_entropy          8.80          NaN         34.20          NaN           7.47           NaN
+        head1         15.21          NaN         19.62          NaN          14.98           NaN
+        head2          9.85          NaN         40.04          NaN           8.27           NaN
+       oracle          3.99          NaN         19.62          NaN           3.17           NaN
+         rloo          8.66          NaN         32.34          NaN           7.42           NaN
+ rloo_explore          8.76          NaN         34.20          NaN           7.42           NaN
+   supervised          8.66          NaN         32.34          NaN           7.42           NaN
+rloo: wrote 48 plot files to /scratch/arghasre/olson/finnbrain/results_cascade/plots/week14_mlp8x6_mse/rloo
+exact: wrote 48 plot files to /scratch/arghasre/olson/finnbrain/results_cascade/plots/week14_mlp8x6_mse/exact
+supervised: wrote 48 plot files to /scratch/arghasre/olson/finnbrain/results_cascade/plots/week14_mlp8x6_mse/supervised
+rloo_explore: wrote 48 plot files to /scratch/arghasre/olson/finnbrain/results_cascade/plots/week14_mlp8x6_mse/rloo_explore
+exact_entropy: wrote 48 plot files to /scratch/arghasre/olson/finnbrain/results_cascade/plots/week14_mlp8x6_mse/exact_entropy

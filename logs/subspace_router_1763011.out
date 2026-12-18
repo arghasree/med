@@ -1,0 +1,66 @@
+n=135  features=23  tau=259 d  5 folds from partitions.main
+base: mlp_8x2, loss balanced  |  heads: head 0 = base readout (trainable) + 2 new, WTA on the hard training rows, eps=0.05, init noise 0.05, head-0 anchor 0
+router: 3 x logreg on random feature subsets, m in [1, 2, 3, 4, 6, 8, 12, 16, 23], 10 draws, tune on cv (mae), fit on trainval, tie-break proba
+
+fold 0: 53 WTA rows (1 preterm + 52 term misclassified)  |  base 21.1  head0 trained 15.9  oracle 12.0  |  vote 17.2 (m* = 12)  full 17.6
+fold 1: 50 WTA rows (2 preterm + 48 term misclassified)  |  base 22.9  head0 trained 14.3  oracle 5.5  |  vote 13.9 (m* = 1)  full 17.0
+fold 2: 40 WTA rows (2 preterm + 38 term misclassified)  |  base 22.2  head0 trained 16.9  oracle 7.9  |  vote 16.9 (m* = 1)  full 20.4
+fold 3: 40 WTA rows (4 preterm + 36 term misclassified)  |  base 18.3  head0 trained 16.3  oracle 5.4  |  vote 16.3 (m* = 1)  full 14.1
+fold 4: 42 WTA rows (1 preterm + 41 term misclassified)  |  base 21.4  head0 trained 13.7  oracle 6.4  |  vote 13.3 (m* = 1)  full 17.2
+
+Pooled test rows (135: 43 preterm, 92 term), MAE in days:
+  system                    all  preterm   term   bias   sens   spec
+  oracle                   7.44    13.26   4.72    2.4   0.79   1.00
+  router_member3          15.18    30.68   7.93    7.2   0.23   0.97
+  best_fixed_head         15.41    30.98   8.13    7.0   0.19   0.96
+  head0_trained           15.41    30.98   8.13    7.0   0.19   0.96
+  router_vote             15.50    31.35   8.09    7.1   0.19   0.97
+  router_soft_vote        15.61    31.52   8.17    7.3   0.19   0.97
+  router_member2          15.86    31.72   8.45    7.1   0.19   0.96
+  router_member1          15.91    27.13  10.66    2.8   0.35   0.87
+  global_median           16.16    36.67   6.57    9.0   0.00   1.00
+  heads_avg               16.95    26.04  12.70    1.8   0.33   0.80
+  router_full_features    17.26    28.03  12.23    3.1   0.42   0.85
+  head2_fixed             19.71    39.05  10.67   16.7   0.12   1.00
+  base_original           21.17    15.73  23.72  -12.9   0.86   0.26
+  head1_fixed             28.56    16.36  34.27  -18.2   0.81   0.21
+
+Subset size sweep (mean over draws, then folds; the test columns are NOT used to pick m):
+    m  tune MAE  tune acc  test MAE  test acc   ties
+    1     14.63     0.498     15.40     0.461   0.00
+    2     14.90     0.497     15.27     0.474   0.02
+    3     14.99     0.497     15.40     0.486   0.03
+    4     15.15     0.499     15.71     0.482   0.03
+    6     15.37     0.504     15.72     0.481   0.04
+    8     15.37     0.507     16.27     0.479   0.05
+   12     15.93     0.506     16.17     0.501   0.04
+   16     16.02     0.506     16.27     0.487   0.03
+   23     16.65     0.487     17.26     0.496   0.00
+  chosen m* per fold: [12, 1, 1, 1, 1]
+
+Rows each head receives, summed over folds (preterm+term):
+  wta_train            h0   0+102  h1  10+16   h2   0+97 
+  train_oracle         h0  46+181  h1  96+18   h2   3+111
+  router_labels        h0  49+213  h1 120+21   h2   3+134
+  test_oracle          h0   9+52   h1  32+5    h2   2+35 
+  test_vote            h0  36+89   h1   3+0    h2   4+3  
+  test_full_features   h0  19+57   h1  15+14   h2   9+21 
+
+Router, top-1 vs oracle (mean over folds): vote 0.437, soft 0.422, full features 0.496, members 0.459 / 0.437 / 0.452, majority class 0.452
+  vote patterns: unanimous 0.70, majority 0.30, tie 0.01
+
+wrote results/subspace_router  (35.2s)
+[light] -> results/subspace_router/figures
+  wrote sr_classify.png / .pdf / .csv
+  wrote sr_draw_spread.png / .pdf / .csv
+  wrote sr_feature_usage.png / .pdf / .csv
+  wrote sr_head0_shift.png / .pdf / .csv
+  wrote sr_head_dynamics.png / .pdf / .csv
+  wrote sr_head_mae.png / .pdf / .csv
+  wrote sr_head_traffic.png / .pdf / .csv
+  wrote sr_mae_ladder.png / .pdf / .csv
+  wrote sr_members.png / .pdf / .csv
+  wrote sr_pred_vs_true.png / .pdf
+  wrote sr_selection.png / .pdf / .csv
+  wrote sr_subset_sweep.png / .pdf / .csv
+  wrote sr_vote_patterns.png / .pdf / .csv

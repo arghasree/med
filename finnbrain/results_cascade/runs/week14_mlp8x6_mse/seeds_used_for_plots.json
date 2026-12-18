@@ -1,0 +1,14 @@
+{
+  "finished_seeds": [
+    0
+  ],
+  "ignored_seeds": [],
+  "modes": [
+    "rloo",
+    "exact",
+    "supervised",
+    "rloo_explore",
+    "exact_entropy"
+  ],
+  "per_sample_plot_seed": 0
+}

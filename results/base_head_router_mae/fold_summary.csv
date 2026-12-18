@@ -1,0 +1,6 @@
+fold,n_train,n_val,n_test,base_omega,n_hard_train,n_hard_train_preterm,n_hard_train_term,n_wta_rows,heads_trained,head_best_epoch,head0_vs_model_max_abs_days,n_heads_live_train,n_heads_live_test,best_fixed_head
+0,91,17,27,1.0,35,5,30,35,True,498,0.0,5,5,1
+1,91,17,27,1.0,34,6,28,34,True,492,0.0,5,5,1
+2,91,17,27,1.0,36,4,32,36,True,497,0.0,5,5,1
+3,91,17,27,1.0,21,4,17,21,True,479,0.0,5,5,1
+4,91,17,27,1.0,39,4,35,39,True,487,0.0,5,5,1

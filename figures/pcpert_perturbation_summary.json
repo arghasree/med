@@ -1,0 +1,625 @@
+{
+  "setup": {
+    "source": "saved run: processed_with_val/ptb_nptb_preprocessed.npz",
+    "n_rows": 135,
+    "n_features": 23,
+    "corr_rows": "all",
+    "fit_on": "train",
+    "orient": "ga",
+    "alpha": 0.05,
+    "space": "network latent (penultimate layer)",
+    "checkpoint": "models/mlp_gestational_age.pt",
+    "penultimate_layer": "net.11",
+    "embed_standardize": true
+  },
+  "space": "network latent (penultimate layer)",
+  "counterfactual": {
+    "mode": "levels",
+    "delta_frac": 0.25,
+    "level_weights": "empirical",
+    "n_repeats": 20,
+    "clip": true,
+    "n_boot": 1000
+  },
+  "analytic_max_error": null,
+  "gradient": {
+    "days_per_score_unit": [
+      1.3489192568936894,
+      0.14638352286929515,
+      0.0773963289978476,
+      -0.036931436575012244
+    ],
+    "days_per_axis_span": [
+      71.96492446731277,
+      6.017290170906225,
+      1.344470698734328,
+      -0.956599066942374
+    ],
+    "days_per_axis_sd": [
+      15.582810198642497,
+      0.526777744529205,
+      0.2129139547211707,
+      -0.13851165762261344
+    ],
+    "norm_all": 5.143108355373215,
+    "norm_retained": 1.3595460345777506
+  },
+  "components": [
+    {
+      "component": "PC1",
+      "span": 53.35006087246069,
+      "top_by_impact": [
+        {
+          "feature": "s_forced_sex_past_year Q4",
+          "impact_unit": 0.10162898633373758,
+          "ci": [
+            0.09165062059182734,
+            0.11329788957995097
+          ],
+          "signed_unit": -0.045457613475577835,
+          "coherence": 0.4472898443196157,
+          "share_pc": 0.28823154703930703,
+          "pred_impact_days": 7.3702698540916485
+        },
+        {
+          "feature": "s_major_depressive_episode A8",
+          "impact_unit": 0.07377051424677732,
+          "ci": [
+            0.06458712572368494,
+            0.08283362324022502
+          ],
+          "signed_unit": -0.008839930815426033,
+          "coherence": 0.11983013681936218,
+          "share_pc": 0.4432530061375865,
+          "pred_impact_days": 5.349078759296768
+        },
+        {
+          "feature": "s_afraid Q5",
+          "impact_unit": 0.04257224715872973,
+          "ci": [
+            0.038477885420491256,
+            0.046634221203776485
+          ],
+          "signed_unit": -0.02573151498576943,
+          "coherence": 0.6044199379429048,
+          "share_pc": 0.25783096790937465,
+          "pred_impact_days": 3.0580210443190587
+        },
+        {
+          "feature": "s_ace_abuse_mother Q7",
+          "impact_unit": 0.039511327257789525,
+          "ci": [
+            0.03413157772504544,
+            0.046206141905235656
+          ],
+          "signed_unit": -0.010425133731048357,
+          "coherence": 0.2638517725064039,
+          "share_pc": 0.2157579000594721,
+          "pred_impact_days": 2.8670353198476617
+        },
+        {
+          "feature": "s_physical_abuse_pregnancy Q3",
+          "impact_unit": 0.03217435774807496,
+          "ci": [
+            0.029679360742103693,
+            0.03466302004138269
+          ],
+          "signed_unit": -0.0261277591580975,
+          "coherence": 0.8120677765404896,
+          "share_pc": 0.21390305614052998,
+          "pred_impact_days": 2.353488392771027
+        },
+        {
+          "feature": "s_bipolar_family A13",
+          "impact_unit": 0.03014471057001859,
+          "ci": [
+            0.026097288804743032,
+            0.03479558762856291
+          ],
+          "signed_unit": -0.004369379679814476,
+          "coherence": 0.14494681147014182,
+          "share_pc": 0.27102650070260675,
+          "pred_impact_days": 2.186663515276706
+        },
+        {
+          "feature": "s_emotional_physical_abuse Q1",
+          "impact_unit": 0.028971427789553212,
+          "ci": [
+            0.02611154597120806,
+            0.03209091268621585
+          ],
+          "signed_unit": -0.007991139674938547,
+          "coherence": 0.27582829997146596,
+          "share_pc": 0.30865467698845994,
+          "pred_impact_days": 2.123997899854788
+        },
+        {
+          "feature": "s_physical_abuse_past_year Q2",
+          "impact_unit": 0.024056037974597138,
+          "ci": [
+            0.020527604341385987,
+            0.02771348425890095
+          ],
+          "signed_unit": -0.016986963831758666,
+          "coherence": 0.7061413791288773,
+          "share_pc": 0.22024474721674206,
+          "pred_impact_days": 1.737176643444841
+        },
+        {
+          "feature": "s_education",
+          "impact_unit": 0.02284168943266403,
+          "ci": [
+            0.0196661326267885,
+            0.026171282056002304
+          ],
+          "signed_unit": -0.0024646784189639435,
+          "coherence": 0.10790263243135637,
+          "share_pc": 0.38573386552030375,
+          "pred_impact_days": 1.6558951169865614
+        },
+        {
+          "feature": "s_ace_verbal_abuse Q1",
+          "impact_unit": 0.021767695355673734,
+          "ci": [
+            0.01947662334296949,
+            0.024467995143859216
+          ],
+          "signed_unit": -0.003672874784900865,
+          "coherence": 0.16873053048969344,
+          "share_pc": 0.25766418103066613,
+          "pred_impact_days": 1.608668544439622
+        }
+      ]
+    },
+    {
+      "component": "PC2",
+      "span": 41.10633528255104,
+      "top_by_impact": [
+        {
+          "feature": "s_forced_sex_past_year Q4",
+          "impact_unit": 0.019134409945657467,
+          "ci": [
+            0.012847255420335773,
+            0.03044858673677404
+          ],
+          "signed_unit": -0.012179387518460242,
+          "coherence": 0.636517538458213,
+          "share_pc": 0.0393767369130459,
+          "pred_impact_days": 7.3702698540916485
+        },
+        {
+          "feature": "s_major_depressive_episode A8",
+          "impact_unit": 0.01769281014157071,
+          "ci": [
+            0.012654108941613656,
+            0.02642521223669141
+          ],
+          "signed_unit": -0.005319438611162299,
+          "coherence": 0.3006553830962014,
+          "share_pc": 0.07003783353581565,
+          "pred_impact_days": 5.349078759296768
+        },
+        {
+          "feature": "s_afraid Q5",
+          "impact_unit": 0.013880655058212406,
+          "ci": [
+            0.008168551866652935,
+            0.02471261718831737
+          ],
+          "signed_unit": -0.009835768448403765,
+          "coherence": 0.7085954090174219,
+          "share_pc": 0.05049085845068539,
+          "pred_impact_days": 3.0580210443190587
+        },
+        {
+          "feature": "s_bipolar_family A13",
+          "impact_unit": 0.01227915576544811,
+          "ci": [
+            0.003413023366678786,
+            0.029529274916266328
+          ],
+          "signed_unit": 0.007483866090288876,
+          "coherence": 0.6094772501662913,
+          "share_pc": 0.028788268160405472,
+          "pred_impact_days": 2.186663515276706
+        },
+        {
+          "feature": "s_ace_abuse_mother Q7",
+          "impact_unit": 0.010767301158850034,
+          "ci": [
+            0.00582459662026142,
+            0.01880426587425871
+          ],
+          "signed_unit": 0.0030033527504503975,
+          "coherence": 0.27893273403817015,
+          "share_pc": 0.02688767366397444,
+          "pred_impact_days": 2.8670353198476617
+        },
+        {
+          "feature": "s_emotional_physical_abuse Q1",
+          "impact_unit": 0.007584953513244102,
+          "ci": [
+            0.003646796480532661,
+            0.015006004362048625
+          ],
+          "signed_unit": -0.004490926468080313,
+          "coherence": 0.5920835849868689,
+          "share_pc": 0.03680127420387598,
+          "pred_impact_days": 2.123997899854788
+        },
+        {
+          "feature": "s_physical_abuse_pregnancy Q3",
+          "impact_unit": 0.007185665029814376,
+          "ci": [
+            0.0056191430017006804,
+            0.009742804195200497
+          ],
+          "signed_unit": -0.004760164004416348,
+          "coherence": 0.6624528119061676,
+          "share_pc": 0.03209087843342122,
+          "pred_impact_days": 2.353488392771027
+        },
+        {
+          "feature": "s_ace_prison Q10",
+          "impact_unit": 0.006274663529028922,
+          "ci": [
+            0.001043078298233139,
+            0.01647668365761988
+          ],
+          "signed_unit": -0.004979152712334175,
+          "coherence": 0.7935330220176374,
+          "share_pc": 0.01716741425362543,
+          "pred_impact_days": 0.6036212057733731
+        },
+        {
+          "feature": "s_ace_no_love Q4",
+          "impact_unit": 0.0062628830582480005,
+          "ci": [
+            0.0014175258763535598,
+            0.015505625948997863
+          ],
+          "signed_unit": -0.004217334627078013,
+          "coherence": 0.6733854979974326,
+          "share_pc": 0.023066178843230107,
+          "pred_impact_days": 0.8191630372098444
+        },
+        {
+          "feature": "s_ace_loss_parent Q6",
+          "impact_unit": 0.006149404080316957,
+          "ci": [
+            0.002688802934869085,
+            0.012708420815945632
+          ],
+          "signed_unit": -0.004159192418307182,
+          "coherence": 0.6763569874388229,
+          "share_pc": 0.02645821898917364,
+          "pred_impact_days": 1.5688742638942472
+        }
+      ]
+    },
+    {
+      "component": "PC3",
+      "span": 17.371246364562303,
+      "top_by_impact": [
+        {
+          "feature": "s_major_depressive_episode A8",
+          "impact_unit": 0.03534430079136635,
+          "ci": [
+            0.03159137594053365,
+            0.03937699662075369
+          ],
+          "signed_unit": -0.004535555456049284,
+          "coherence": 0.12832494502641845,
+          "share_pc": 0.08399776969875825,
+          "pred_impact_days": 5.349078759296768
+        },
+        {
+          "feature": "s_physical_abuse_past_year Q2",
+          "impact_unit": 0.03436359986217815,
+          "ci": [
+            0.028243782064443362,
+            0.04154112653542194
+          ],
+          "signed_unit": -0.004382948023949719,
+          "coherence": 0.12754624199817183,
+          "share_pc": 0.11370970863824621,
+          "pred_impact_days": 1.737176643444841
+        },
+        {
+          "feature": "s_emotional_physical_abuse Q1",
+          "impact_unit": 0.028668903854270518,
+          "ci": [
+            0.02571220815237195,
+            0.03157561756268002
+          ],
+          "signed_unit": -0.0019543661619549017,
+          "coherence": 0.06817024368595731,
+          "share_pc": 0.11837145584728367,
+          "pred_impact_days": 2.123997899854788
+        },
+        {
+          "feature": "s_afraid Q5",
+          "impact_unit": 0.0265900037067152,
+          "ci": [
+            0.022274294732653133,
+            0.031656658013505194
+          ],
+          "signed_unit": 0.00120233387651797,
+          "coherence": 0.045217514438116654,
+          "share_pc": 0.06909807398675646,
+          "pred_impact_days": 3.0580210443190587
+        },
+        {
+          "feature": "s_reduced_interest_pregancy A2b",
+          "impact_unit": 0.025242775938550156,
+          "ci": [
+            0.022207296705250276,
+            0.028425129484847177
+          ],
+          "signed_unit": 0.0038857767419597836,
+          "coherence": 0.15393618956247673,
+          "share_pc": 0.10733342716905749,
+          "pred_impact_days": 1.4998665339465984
+        },
+        {
+          "feature": "s_reduced_interest A2a",
+          "impact_unit": 0.024399010105381872,
+          "ci": [
+            0.020923626035640425,
+            0.0285899487068563
+          ],
+          "signed_unit": -0.0025508293954903103,
+          "coherence": 0.10454642973108383,
+          "share_pc": 0.1290824084794788,
+          "pred_impact_days": 1.3955243974850502
+        },
+        {
+          "feature": "s_ace_verbal_abuse Q1",
+          "impact_unit": 0.02207363519167131,
+          "ci": [
+            0.01940735851093582,
+            0.02513929782326181
+          ],
+          "signed_unit": -0.0005576634163230202,
+          "coherence": 0.025263777872592295,
+          "share_pc": 0.08841962044133209,
+          "pred_impact_days": 1.608668544439622
+        },
+        {
+          "feature": "s_bipolar_family A13",
+          "impact_unit": 0.021412191401263273,
+          "ci": [
+            0.01648988096248224,
+            0.027969278466463035
+          ],
+          "signed_unit": -0.0020727358094157033,
+          "coherence": 0.09680166642324224,
+          "share_pc": 0.06525278418601087,
+          "pred_impact_days": 2.186663515276706
+        },
+        {
+          "feature": "s_ace_abuse_mother Q7",
+          "impact_unit": 0.02048631044431353,
+          "ci": [
+            0.016690615832970008,
+            0.024969186448405803
+          ],
+          "signed_unit": 0.001398918535701018,
+          "coherence": 0.06828552849980468,
+          "share_pc": 0.03955019620977053,
+          "pred_impact_days": 2.8670353198476617
+        },
+        {
+          "feature": "s_physical_abuse_pregnancy Q3",
+          "impact_unit": 0.020255387552168106,
+          "ci": [
+            0.015409344382959772,
+            0.025898682232222314
+          ],
+          "signed_unit": -0.004399622865765354,
+          "coherence": 0.2172075382134283,
+          "share_pc": 0.06138603527083551,
+          "pred_impact_days": 2.353488392771027
+        }
+      ]
+    },
+    {
+      "component": "PC4",
+      "span": 25.902026989916973,
+      "top_by_impact": [
+        {
+          "feature": "s_major_depressive_episode A8",
+          "impact_unit": 0.02356504258363757,
+          "ci": [
+            0.019405297577090176,
+            0.028300003301083624
+          ],
+          "signed_unit": -0.0035819506905742037,
+          "coherence": 0.15200272513241023,
+          "share_pc": 0.07105050296585926,
+          "pred_impact_days": 5.349078759296768
+        },
+        {
+          "feature": "s_forced_sex_past_year Q4",
+          "impact_unit": 0.023183984025466755,
+          "ci": [
+            0.016786764100515383,
+            0.03120199031979666
+          ],
+          "signed_unit": 0.018134814179877574,
+          "coherence": 0.7822130208490977,
+          "share_pc": 0.03625781400800993,
+          "pred_impact_days": 7.3702698540916485
+        },
+        {
+          "feature": "s_afraid Q5",
+          "impact_unit": 0.01980223775578041,
+          "ci": [
+            0.012468845449660376,
+            0.02867024066031551
+          ],
+          "signed_unit": 0.01773477599936679,
+          "coherence": 0.8955945392681635,
+          "share_pc": 0.061402652406563396,
+          "pred_impact_days": 3.0580210443190587
+        },
+        {
+          "feature": "s_physical_abuse_past_year Q2",
+          "impact_unit": 0.014486369856651703,
+          "ci": [
+            0.008112964336811081,
+            0.02272274572096733
+          ],
+          "signed_unit": 0.012934086214603064,
+          "coherence": 0.8928452291768681,
+          "share_pc": 0.05149406012128113,
+          "pred_impact_days": 1.737176643444841
+        },
+        {
+          "feature": "s_ace_abuse_mother Q7",
+          "impact_unit": 0.0141566832893748,
+          "ci": [
+            0.0072246994207360955,
+            0.02281618641033756
+          ],
+          "signed_unit": 0.008717538538704783,
+          "coherence": 0.6157896140296979,
+          "share_pc": 0.035556802767922654,
+          "pred_impact_days": 2.8670353198476617
+        },
+        {
+          "feature": "s_physical_abuse_pregnancy Q3",
+          "impact_unit": 0.013757716609065492,
+          "ci": [
+            0.009265141723505435,
+            0.01927336794460473
+          ],
+          "signed_unit": 0.011945697727064355,
+          "coherence": 0.8682907248716601,
+          "share_pc": 0.059647189716535515,
+          "pred_impact_days": 2.353488392771027
+        },
+        {
+          "feature": "s_ace_sexual_abuse Q3",
+          "impact_unit": 0.011718834125321742,
+          "ci": [
+            0.005051796096356839,
+            0.02048191863922368
+          ],
+          "signed_unit": 0.009892139204563024,
+          "coherence": 0.8441231524207988,
+          "share_pc": 0.0340498055541097,
+          "pred_impact_days": 1.380268857770169
+        },
+        {
+          "feature": "s_emotional_physical_abuse Q1",
+          "impact_unit": 0.011662288067921975,
+          "ci": [
+            0.005728412204223584,
+            0.01885230980117176
+          ],
+          "signed_unit": 0.009036364578711875,
+          "coherence": 0.7748363379538784,
+          "share_pc": 0.04073118890394646,
+          "pred_impact_days": 2.123997899854788
+        },
+        {
+          "feature": "s_bipolar_family A13",
+          "impact_unit": 0.010705730298391418,
+          "ci": [
+            0.007518908369038564,
+            0.014884796653529955
+          ],
+          "signed_unit": 0.0012762166319642263,
+          "coherence": 0.11920874115014679,
+          "share_pc": 0.042228657889043335,
+          "pred_impact_days": 2.186663515276706
+        },
+        {
+          "feature": "s_ace_verbal_abuse Q1",
+          "impact_unit": 0.009543648925765046,
+          "ci": [
+            0.004105245863087725,
+            0.01645514597853003
+          ],
+          "signed_unit": 0.007456439659934539,
+          "coherence": 0.7812986120858181,
+          "share_pc": 0.031260791347621705,
+          "pred_impact_days": 1.608668544439622
+        }
+      ]
+    }
+  ],
+  "top_by_prediction": [
+    {
+      "feature": "s_forced_sex_past_year Q4",
+      "pred_impact_days": 7.3702698540916485,
+      "pc1_days": 7.313722325196985,
+      "residual_days": 0.136871572719175,
+      "impact_pc1_unit": 0.10162898633373758
+    },
+    {
+      "feature": "s_major_depressive_episode A8",
+      "pred_impact_days": 5.349078759296768,
+      "pc1_days": 5.3088894856841495,
+      "residual_days": 0.09658690268851576,
+      "impact_pc1_unit": 0.07377051424677732
+    },
+    {
+      "feature": "s_afraid Q5",
+      "pred_impact_days": 3.0580210443190587,
+      "pc1_days": 3.0637085511817554,
+      "residual_days": 0.1300881733635854,
+      "impact_pc1_unit": 0.04257224715872973
+    },
+    {
+      "feature": "s_ace_abuse_mother Q7",
+      "pred_impact_days": 2.8670353198476617,
+      "pc1_days": 2.8434296817100995,
+      "residual_days": 0.09882339915913214,
+      "impact_pc1_unit": 0.039511327257789525
+    },
+    {
+      "feature": "s_physical_abuse_pregnancy Q3",
+      "pred_impact_days": 2.353488392771027,
+      "pc1_days": 2.315425225124513,
+      "residual_days": 0.09282615485932018,
+      "impact_pc1_unit": 0.03217435774807496
+    },
+    {
+      "feature": "s_bipolar_family A13",
+      "pred_impact_days": 2.186663515276706,
+      "pc1_days": 2.1693618192603927,
+      "residual_days": 0.16403150026569738,
+      "impact_pc1_unit": 0.03014471057001859
+    },
+    {
+      "feature": "s_emotional_physical_abuse Q1",
+      "pred_impact_days": 2.123997899854788,
+      "pc1_days": 2.0849266125854036,
+      "residual_days": 0.13278872986590037,
+      "impact_pc1_unit": 0.028971427789553212
+    },
+    {
+      "feature": "s_physical_abuse_past_year Q2",
+      "pred_impact_days": 1.737176643444841,
+      "pc1_days": 1.7311909558246905,
+      "residual_days": 0.10366128055837646,
+      "impact_pc1_unit": 0.024056037974597138
+    },
+    {
+      "feature": "s_education",
+      "pred_impact_days": 1.6558951169865614,
+      "pc1_days": 1.6438004547274832,
+      "residual_days": 0.05855526999683452,
+      "impact_pc1_unit": 0.02284168943266403
+    },
+    {
+      "feature": "s_ace_verbal_abuse Q1",
+      "pred_impact_days": 1.608668544439622,
+      "pc1_days": 1.566510552098535,
+      "residual_days": 0.07247300412841506,
+      "impact_pc1_unit": 0.021767695355673734
+    }
+  ]
+}

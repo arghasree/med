@@ -1,0 +1,113 @@
+n=135  features=23  preterm share=0.319  tau=259 d
+base: mlp_8x2, omega=1.5, R=1.5 (a=1.2, b=0.8, q=0.40), s=7 d
+heads: delta on weight+bias, lr=0.01, <= 500 epochs, <= 10 stages
+router: trust region, d = nn, r = p95 within-domain x 1, latent std, tiebreak nearest, base is the default
+
+fold 0: 68 hard -> 1 stages, 0 never fixed  |  81% of test rows have a trustworthy head, 81% left base  |  acc 0.481 -> 0.704 (margin router 0.630, ceiling 0.963)
+fold 1: 61 hard -> 2 stages, 0 never fixed  |  85% of test rows have a trustworthy head, 85% left base  |  acc 0.370 -> 0.815 (margin router 0.630, ceiling 1.000)
+fold 2: 57 hard -> 2 stages, 0 never fixed  |  74% of test rows have a trustworthy head, 74% left base  |  acc 0.370 -> 0.667 (margin router 0.667, ceiling 1.000)
+fold 3: 57 hard -> 2 stages, 0 never fixed  |  74% of test rows have a trustworthy head, 74% left base  |  acc 0.481 -> 0.704 (margin router 0.630, ceiling 0.963)
+fold 4: 64 hard -> 1 stages, 0 never fixed  |  93% of test rows have a trustworthy head, 93% left base  |  acc 0.296 -> 0.741 (margin router 0.704, ceiling 0.963)
+
+total 4s -> results/_cascade_recheck
+
+mean over the 5 held-out folds:
+system  accuracy  sensitivity  specificity    mae  mae_preterm  mae_term    bias  wloss
+  base     0.400        0.911        0.163 22.322       14.427    25.965 -15.214 18.891
+margin     0.652        0.633        0.665 19.071       22.832    17.120  -3.026 19.416
+oracle     0.941        0.886        0.968  8.771       12.997     6.719   0.597  9.610
+routed     0.726        0.256        0.945 15.729       30.355     8.828   5.219 18.949
+
+coverage: 81% of test rows had at least one eligible specialist, 81% were actually routed off the base model
+
+per head (head0 = base): who was eligible, who was picked:
+system  n_domain  radius  n_eligible_for  n_routed_to  n_margin_to  accuracy    mae  mae_preterm
+ head0       NaN     NaN          27.000          5.0          3.8     0.400 22.322       14.427
+ head1      61.4   0.949          22.000         22.0         15.4     0.689 16.214       34.376
+ head2       1.0   0.459           0.333          0.0         13.0     0.383 24.749       14.671
+
+n_routed_to vs n_margin_to is the whole point: rows the margin router handed to a specialist that the trust region refuses. 'oracle' and 'any_head_correct' are CEILINGS, not systems - the best head per row picked with the answer in hand.
+
+next: python plot_w8_cell.py --dir results/_cascade_recheck --cells base routed --no-neutral --name cascade_pred_vs_true
+[ok] cascade summary unchanged by the refactor
+n=135  features=23  preterm share=0.319  tau=259 d
+base: mlp_8x2, omega=1.5, R=1.5 (a=1.2, b=0.8, q=0.40), s=7 d
+router: local error, K=15, sigma=auto, min_neighbors=3, min_gain=0 d
+calibration: oof+train (5 inner refits per fold)
+
+fold 0: 2 heads, calibration table 100% filled (inner heads 2,2,2,2,2)  |  knn left base on 96% of rows, agrees with the trust region on 85%  |  MAE 19.3 -> 16.6 d (trust region 15.8, global 17.4, oracle 8.8)
+fold 1: 3 heads, calibration table 80% filled (inner heads 2,2,2,3,3)  |  knn left base on 85% of rows, agrees with the trust region on 89%  |  MAE 24.0 -> 15.6 d (trust region 14.5, global 15.0, oracle 8.7)
+fold 2: 3 heads, calibration table 73% filled (inner heads 2,2,3,2,2)  |  knn left base on 89% of rows, agrees with the trust region on 81%  |  MAE 23.9 -> 17.4 d (trust region 18.6, global 17.7, oracle 9.5)
+fold 3: 3 heads, calibration table 67% filled (inner heads 2,2,2,2,2)  |  knn left base on 96% of rows, agrees with the trust region on 78%  |  MAE 20.3 -> 14.8 d (trust region 14.6, global 16.1, oracle 7.8)
+fold 4: 2 heads, calibration table 100% filled (inner heads 2,2,2,2,2)  |  knn left base on 85% of rows, agrees with the trust region on 93%  |  MAE 24.0 -> 16.1 d (trust region 15.2, global 14.9, oracle 9.1)
+
+sweep: 6 x 6 settings re-routed on the same folds -> knn_sweep.csv
+
+total 14s -> results/knn
+
+mean over the 5 held-out folds:
+      system    mae  mae_preterm  mae_term    bias  accuracy  sensitivity  specificity  wloss
+        base 22.322       14.427    25.965 -15.214     0.400        0.911        0.163 18.891
+         knn 16.091       31.267     8.886   6.354     0.719        0.256        0.935 19.616
+  knn_global 16.214       34.376     7.605   9.900     0.689        0.047        0.989 20.919
+knn_insample 15.811       29.755     9.227   5.909     0.726        0.278        0.935 19.097
+      margin 19.071       22.832    17.120  -3.026     0.652        0.633        0.665 19.416
+      oracle  8.771       12.997     6.719   0.597     0.941        0.886        0.968  9.610
+      routed 15.729       30.355     8.828   5.219     0.726        0.256        0.945 18.949
+
+per head (head0 = base): what the router believed and what it did:
+system  cal_mae  mean_local_E  n_knn_to  n_routed_to  n_margin_to    mae  accuracy
+ head0   25.142        25.807       2.6          5.0          3.8 22.322     0.400
+ head1   16.900        16.810      23.8         22.0         15.4 16.214     0.689
+ head2   24.287        24.726       1.0          0.0         13.0 24.749     0.383
+
+the router left the base model on 90% of rows; it agrees with the trust region on 85% and with the margin router on 60%
+kernel: mean sigma 1.10 standardised latent units, mean effective neighbourhood 14.2 of K=15 rows
+
+'oracle' is a CEILING, not a system. 'knn_global' is the same estimator with no locality at all - the gap from it to 'knn' is what the neighbourhood is worth.
+
+next: python plots_knn.py --dir results/knn
+  wrote k1_system_compare.png / .pdf / .csv
+  wrote k2_local_error_map.png / .pdf / .csv
+  wrote k3_router_agreement.png / .pdf / .csv
+  wrote k4_estimate_quality.png / .pdf / .csv
+  wrote k5_k_sigma.png / .pdf / .csv
+  wrote k6_oof_vs_insample.png / .pdf / .csv
+
+held-out MAE, mean of 5 folds: base model 22.3, margin router 19.1, trust region 15.7, global error (no locality) 16.2, local error (new) 16.1, local error, in-sample cal. 15.8, oracle (ceiling) 8.8
+figures -> results/knn/figures
+  wrote knn_pred_vs_true.png / .pdf / .csv -> results/knn/figures
+n=135  features=23  preterm share=0.319  tau=259 d
+base: mlp_8x2, omega=1.5, R=1.5 (a=1.2, b=0.8, q=0.40), s=7 d
+router: local error, K=3, sigma=0.5, min_neighbors=3, min_gain=0 d
+calibration: oof (5 inner refits per fold)
+
+fold 0: 2 heads, calibration table 100% filled (inner heads 2,2,2,2,2)  |  knn left base on 78% of rows, agrees with the trust region on 89%  |  MAE 19.3 -> 13.9 d (trust region 15.8, global 17.4, oracle 8.8)
+fold 1: 3 heads, calibration table 80% filled (inner heads 2,2,2,3,3)  |  knn left base on 70% of rows, agrees with the trust region on 70%  |  MAE 24.0 -> 16.4 d (trust region 14.5, global 15.0, oracle 8.7)
+fold 2: 3 heads, calibration table 73% filled (inner heads 2,2,3,2,2)  |  knn left base on 81% of rows, agrees with the trust region on 85%  |  MAE 23.9 -> 15.6 d (trust region 18.6, global 17.7, oracle 9.5)
+fold 3: 3 heads, calibration table 67% filled (inner heads 2,2,2,2,2)  |  knn left base on 78% of rows, agrees with the trust region on 74%  |  MAE 20.3 -> 15.4 d (trust region 14.6, global 16.1, oracle 7.8)
+fold 4: 2 heads, calibration table 100% filled (inner heads 2,2,2,2,2)  |  knn left base on 56% of rows, agrees with the trust region on 63%  |  MAE 24.0 -> 20.5 d (trust region 15.2, global 14.9, oracle 9.1)
+
+total 14s -> results/knn_k3
+
+mean over the 5 held-out folds:
+    system    mae  mae_preterm  mae_term    bias  accuracy  sensitivity  specificity  wloss
+      base 22.322       14.427    25.965 -15.214     0.400        0.911        0.163 18.891
+       knn 16.335       28.229    10.670   2.657     0.696        0.397        0.836 18.754
+knn_global 16.214       34.376     7.605   9.900     0.689        0.047        0.989 20.919
+    margin 19.071       22.832    17.120  -3.026     0.652        0.633        0.665 19.416
+    oracle  8.771       12.997     6.719   0.597     0.941        0.886        0.968  9.610
+    routed 15.729       30.355     8.828   5.219     0.726        0.256        0.945 18.949
+
+per head (head0 = base): what the router believed and what it did:
+system  cal_mae  mean_local_E  n_knn_to  n_routed_to  n_margin_to    mae  accuracy
+ head0   25.142        25.346       7.4          5.0          3.8 22.322     0.400
+ head1   16.900        15.406      19.6         22.0         15.4 16.214     0.689
+ head2   24.287        19.492       0.0          0.0         13.0 24.749     0.383
+
+the router left the base model on 73% of rows; it agrees with the trust region on 76% and with the margin router on 49%
+kernel: mean sigma 0.50 standardised latent units, mean effective neighbourhood 2.8 of K=3 rows
+
+'oracle' is a CEILING, not a system. 'knn_global' is the same estimator with no locality at all - the gap from it to 'knn' is what the neighbourhood is worth.
+
+next: python plots_knn.py --dir results/knn_k3

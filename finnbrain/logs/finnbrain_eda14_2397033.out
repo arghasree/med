@@ -1,0 +1,244 @@
+women 3691, answered week 14 2976, dev cohort used for correlation/PCA 2393; features 117
+  wrote missing_per_feature.png / .pdf / .csv
+  wrote correlation_heatmap.png / .pdf / .csv
+  wrote correlation_with_target.png / .pdf / .csv
+  wrote pca_scree.png / .pdf / .csv
+  wrote pca_pc1_pc2.png / .pdf / .csv
+  wrote pca_top_loadings.png / .pdf / .csv
+{
+  "n_women": 3691,
+  "n_answered_week14": 2976,
+  "n_dev_cohort": 2393,
+  "n_features": 117,
+  "missing": {
+    "features_with_any_missing_answerers": 113,
+    "features_over_50pct_answerers": [
+      "PRAQ8_YHD_rp1mo",
+      "PRAQ10_YHD_rp1mo",
+      "PRAQ9_YHD_rp1mo",
+      "PRAQ11_YHD_rp1mo",
+      "PRAQ7_YHD_rp1mo",
+      "PRAQ6_YHD_rp1mo",
+      "PRAQ5_YHD_rp1mo",
+      "PRAQ3_YHD_rp1mo",
+      "PRAQ1_YHD_rp1mo",
+      "PRAQ2_YHD_rp1mo",
+      "PRAQ4_YHD_rp1mo"
+    ],
+    "median_pct_missing_answerers": 0.71,
+    "top10_pct_missing_answerers": [
+      {
+        "feature": "PRAQ8_YHD_rp1mo",
+        "pct_missing_answerers": 80.31
+      },
+      {
+        "feature": "PRAQ10_YHD_rp1mo",
+        "pct_missing_answerers": 80.07
+      },
+      {
+        "feature": "PRAQ9_YHD_rp1mo",
+        "pct_missing_answerers": 80.07
+      },
+      {
+        "feature": "PRAQ11_YHD_rp1mo",
+        "pct_missing_answerers": 80.07
+      },
+      {
+        "feature": "PRAQ7_YHD_rp1mo",
+        "pct_missing_answerers": 80.04
+      },
+      {
+        "feature": "PRAQ6_YHD_rp1mo",
+        "pct_missing_answerers": 80.04
+      },
+      {
+        "feature": "PRAQ5_YHD_rp1mo",
+        "pct_missing_answerers": 80.04
+      },
+      {
+        "feature": "PRAQ3_YHD_rp1mo",
+        "pct_missing_answerers": 80.01
+      },
+      {
+        "feature": "PRAQ1_YHD_rp1mo",
+        "pct_missing_answerers": 79.94
+      },
+      {
+        "feature": "PRAQ2_YHD_rp1mo",
+        "pct_missing_answerers": 79.94
+      }
+    ],
+    "women_missing_all_week14_items": 664
+  },
+  "correlation": {
+    "top15_with_target": [
+      {
+        "feature": "tupakointi_ra_mo=1",
+        "spearman_with_target": -0.0773
+      },
+      {
+        "feature": "PRAQ5_YHD_rp1mo",
+        "spearman_with_target": -0.0712
+      },
+      {
+        "feature": "QoL8_rp1mo",
+        "spearman_with_target": -0.0661
+      },
+      {
+        "feature": "hassle1a_rp1mo",
+        "spearman_with_target": -0.0594
+      },
+      {
+        "feature": "PRAQ8_YHD_rp1mo",
+        "spearman_with_target": -0.0573
+      },
+      {
+        "feature": "PRAQ3_YHD_rp1mo",
+        "spearman_with_target": -0.0547
+      },
+      {
+        "feature": "hassle6b_rp1mo",
+        "spearman_with_target": 0.0537
+      },
+      {
+        "feature": "EPDS6_rp1mo",
+        "spearman_with_target": -0.0525
+      },
+      {
+        "feature": "tupakointi_ra_mo=2",
+        "spearman_with_target": 0.0523
+      },
+      {
+        "feature": "tupakointi_ra_mo=3",
+        "spearman_with_target": 0.0514
+      },
+      {
+        "feature": "per5_rp1mo",
+        "spearman_with_target": -0.0502
+      },
+      {
+        "feature": "hassle2a_rp1mo",
+        "spearman_with_target": -0.0481
+      },
+      {
+        "feature": "PRAQ2_YHD_rp1mo",
+        "spearman_with_target": -0.0438
+      },
+      {
+        "feature": "TADS21_rp1mo",
+        "spearman_with_target": -0.0415
+      },
+      {
+        "feature": "PRAQ7_YHD_rp1mo",
+        "spearman_with_target": -0.0364
+      }
+    ],
+    "n_pairs_abs_ge_0.7": 12,
+    "top10_pairs": [
+      {
+        "a": "PRAQ9_YHD_rp1mo",
+        "b": "PRAQ11_YHD_rp1mo",
+        "spearman": 0.819
+      },
+      {
+        "a": "BNSQ22_rp1mo",
+        "b": "BNSQ23_rp1mo",
+        "spearman": 0.786
+      },
+      {
+        "a": "BNSQ21_rp1mo",
+        "b": "BNSQ22_rp1mo",
+        "spearman": 0.777
+      },
+      {
+        "a": "tupakointi_ra_mo=1",
+        "b": "tupakointi_ra_mo=2",
+        "spearman": -0.776
+      },
+      {
+        "a": "PRAQ10_YHD_rp1mo",
+        "b": "PRAQ11_YHD_rp1mo",
+        "spearman": 0.77
+      },
+      {
+        "a": "TADS8_rp1mo",
+        "b": "TADS40_rp1mo",
+        "spearman": 0.758
+      },
+      {
+        "a": "BNSQ16_rp1mo",
+        "b": "BNSQ17_rp1mo",
+        "spearman": 0.752
+      },
+      {
+        "a": "TADS33_rp1mo",
+        "b": "TADS41_rp1mo",
+        "spearman": 0.727
+      },
+      {
+        "a": "per5_rp1mo",
+        "b": "PRAQ8_YHD_rp1mo",
+        "spearman": 0.724
+      },
+      {
+        "a": "TADS22_rp1mo",
+        "b": "TADS33_rp1mo",
+        "spearman": 0.723
+      }
+    ]
+  },
+  "pca": {
+    "n_rows": 2393,
+    "n_features_in_pca": 106,
+    "dropped_for_missing_or_constant": [
+      "PRAQ10_YHD_rp1mo",
+      "PRAQ11_YHD_rp1mo",
+      "PRAQ1_YHD_rp1mo",
+      "PRAQ2_YHD_rp1mo",
+      "PRAQ3_YHD_rp1mo",
+      "PRAQ4_YHD_rp1mo",
+      "PRAQ5_YHD_rp1mo",
+      "PRAQ6_YHD_rp1mo",
+      "PRAQ7_YHD_rp1mo",
+      "PRAQ8_YHD_rp1mo",
+      "PRAQ9_YHD_rp1mo"
+    ],
+    "n_pc_50pct": 17,
+    "n_pc_80pct": 53,
+    "n_pc_90pct": 73,
+    "n_pc_95pct": 86,
+    "n_pc_eigenvalue_gt_1": 28,
+    "pc1_3_explained": [
+      0.143,
+      0.0626,
+      0.0338
+    ],
+    "pcs_most_correlated_with_ga": [
+      {
+        "pc": 10,
+        "explained_var": 0.0177,
+        "spearman_with_target": -0.0632
+      },
+      {
+        "pc": 21,
+        "explained_var": 0.0105,
+        "spearman_with_target": 0.0619
+      },
+      {
+        "pc": 49,
+        "explained_var": 0.0066,
+        "spearman_with_target": -0.0588
+      },
+      {
+        "pc": 64,
+        "explained_var": 0.005,
+        "spearman_with_target": -0.0561
+      },
+      {
+        "pc": 70,
+        "explained_var": 0.0045,
+        "spearman_with_target": -0.0521
+      }
+    ]
+  }
+}

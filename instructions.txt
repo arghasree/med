@@ -1,0 +1,126 @@
+# Task: Contrastive representation experiment for gestational-age prediction
+
+## Context
+We predict gestational age (GA) at birth from a 23-item psychosocial questionnaire.
+Current system: a router (term vs preterm) plus two regression heads (one per regime).
+Earlier finding: logistic regression on raw features slightly beats our MLP overall,
+but loses on preterm births. An MLP classifier did not beat logistic regression (AUC gap ≈ −0.01).
+
+Goal: test whether contrastive embeddings improve the router, the heads, or neither,
+compared to the same downstream models on raw features.
+
+Work in small steps. Build and run the smoke tests first. STOP and report smoke-test
+results before running the full experiment.
+
+## Data
+- `PTB_ED_Large.csv`: preterm cohort, 43 rows, target column `Gestational_age`.
+- `NPTB_ED_Large.csv`: term cohort, 92 rows, target column `m_ga_delivery`.
+- Both files share the same 23 feature columns. Rename the target to `ga` and concatenate.
+- Keep a `source_file` column for diagnostics only. Never use it as a feature.
+- Preterm label: `ga < 259` (days). First verify the target is in days. If it is in weeks, use 37.
+  Report if any row's label disagrees with its source file.
+
+## Folds
+- Search the repo for existing partitions (e.g. `results/weighted/config.json`; there should be
+  11 partitions × 5 outer folds). Reuse them exactly. If not found, create 11 stratified
+  5-fold partitions (stratify on preterm label, seeds 0–10) and save them to JSON.
+- Nested CV: all tuning happens in an inner stratified 3-fold split of the outer training set.
+- Everything fitted (scaler, encoder, gate, heads, threshold) uses outer-train rows only.
+- Add assertions that train and test indices are disjoint in every fold.
+
+## Encoder (shared architecture for all designs)
+- MLP: 23 → 32 → 16 (ReLU), the 16-d output is the embedding.
+- Projection head: 16 → 8, then L2-normalize. The loss uses the projection; downstream uses the embedding.
+- Adam, lr 1e-3, weight decay 1e-4. Full-batch training (the whole training set is one batch).
+- Epochs: tune in the inner loop from {100, 300}.
+- 5 random seeds per outer fold.
+
+## Augmentation (SCARF-style, switchable)
+- Add a config flag `augment: true | false`. Also expose it as a CLI flag `--augment {on,off,both}`.
+- augment = true:
+  - For each row, make two views.
+  - In each view, pick a random fraction `c` of features and replace each with a value sampled
+    from that feature's column in the current training set.
+  - Tune `c` in {0.1, 0.2, 0.3}.
+- augment = false:
+  - Use one view per row: the original standardized features. No corruption.
+  - SupCon: positives are the other rows with the same preterm label. Exclude self-pairs.
+  - RnC: the anchor is compared against all other rows. Exclude self-pairs.
+  - Skip the `c` grid.
+- Implement both losses so they accept either 1 or 2 views per row, with the same code path.
+- Treat augmentation as an experimental factor, not a tuned hyperparameter.
+  Run every contrastive design (D1, D2, D3) with augment on and with augment off.
+  Do not select it in the inner loop. Report both.
+- Name results as e.g. `D2_aug` and `D2_noaug`.
+
+## Contrastive losses
+Temperature `tau` tuned in {0.1, 0.2, 0.5}.
+
+1. SupCon (class-based, Khosla et al. 2020).
+   Positives: other views with the same preterm label. Standard SupCon formula.
+
+2. Rank-N-Contrast (GA-based, Zha et al. NeurIPS 2023).
+   For anchor i and every other view j:
+   loss_ij = −log[ exp(s_ij/tau) / Σ_{k in S_ij} exp(s_ik/tau) ]
+   where s = cosine similarity and S_ij = {k ≠ i : |ga_i − ga_k| ≥ |ga_i − ga_j|}.
+   Average over all valid (i, j) pairs. Vectorize it; batches are tiny.
+
+## Designs to compare
+- D0 (raw baseline): no encoder. Downstream models on standardized raw features.
+- D1 (class): one SupCon encoder on all training rows. Router and heads use this embedding.
+- D2 (GA-global): one RnC encoder on all training rows. Router and heads use this embedding.
+- D3 (split):
+  - Router encoder: SupCon on all training rows.
+  - Preterm head encoder: RnC on preterm training rows only.
+  - Term head encoder: RnC on term training rows only.
+  Each component uses its own embedding.
+  Note: for test rows, both head encoders are applied, since the regime is unknown.
+
+## Downstream models (identical across designs)
+- Router: L2 logistic regression, C tuned in {0.01, 0.1, 1, 10}, class_weight="balanced".
+- Heads: ridge regression per regime, alpha tuned in {0.1, 1, 10, 100}.
+  Preterm head trained on preterm training rows; term head on term training rows.
+- Predictions to report:
+  - Soft blend: p·f_preterm + (1 − p)·f_term, where p = router probability of preterm.
+  - Hard route: use a threshold on p. Choose the threshold in the inner loop to maximize
+    balanced accuracy. Use the same rule for every design.
+- Extra comparison per design: one single ridge regressor on the embedding (no router).
+  This tests whether the router adds anything on that representation.
+
+## Reference baselines
+- Constant: training median GA.
+- Group-mean heads: router + heads that predict each regime's training mean.
+  This checks whether heads carry within-regime signal at all.
+
+## Metrics (unweighted, per outer fold, per seed)
+- MAE overall, MAE preterm rows, MAE term rows (days).
+- Router: AUC, balanced accuracy, sensitivity, specificity.
+- Head-only check: MAE of each head on its true-regime test rows, vs group-mean head.
+
+## Analysis
+- Run all 11 partitions. Average seeds within each fold, then summarize across 55 folds.
+- For each design vs D0: paired per-fold differences, mean ± SD, and fraction of folds won.
+- Report the per-fold spread, not only means.
+- Pre-registered success criterion for a design:
+  preterm MAE improves over D0, term MAE worsens by no more than 2 days,
+  and the mean paired gain is larger than one SD of the paired differences.
+  Report whether each design meets it. Do not change the criterion after seeing results.
+- Report all designs, including the ones that lose.
+
+## Smoke tests (run first, on one outer fold of the main partition, 1 seed)
+1. Loss decreases for SupCon and RnC.
+2. Collapse check: per-dimension std of the 16-d embedding (count near-zero dims),
+   and number of PCA components for 95% variance. Flag if 1–2 components dominate.
+3. Planted signal: add a synthetic feature = standardized ga + small noise.
+   RnC embedding + ridge must get clearly lower MAE than without it. If not, the pipeline is broken.
+4. Shuffled labels: permute ga in training. Router AUC should be near 0.5 and MAE near the constant baseline.
+5. Leakage asserts: disjoint indices; scaler/encoder never see test rows.
+6. Loss unit tests: check SupCon and RnC on a tiny hand-made batch against a slow loop implementation.
+
+## Outputs
+- `contrastive/` module: data.py, losses.py, encoders.py, pipeline.py, run_smoke.py, run_full.py.
+- `results/contrastive/per_fold.csv`: one row per partition × fold × seed × design × prediction type.
+- `results/contrastive/summary.csv`: paired comparisons vs D0.
+- `results/contrastive/collapse_diagnostics.csv`.
+- `results/contrastive/config.json`: all grids, seeds, and fold sources.
+- Short `README.md` explaining how to run smoke and full runs.

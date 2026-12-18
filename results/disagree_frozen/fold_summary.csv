@@ -1,0 +1,6 @@
+fold,variant,n_hard_train,skipped,best_epoch,n_heads_requested,n_heads_live_train,n_heads_live_test,n_misclassified_train,n_misclassified_val,n_misclassified_test,n_misclassified_test_heads_avg,shap_additivity_err_days,shap_pred_drift_days
+0,frozen,35,False,494,4,4,3,35,9,11,11,1.2486940249800682e-05,0.0
+1,frozen,34,False,499,4,4,3,34,7,12,17,1.2935701931837684e-05,0.0
+2,frozen,36,False,460,4,4,4,36,8,13,17,1.2170523405075073e-05,0.0
+3,frozen,21,False,481,4,4,3,21,6,12,12,1.1522788554430008e-05,0.0
+4,frozen,39,False,497,4,4,3,39,9,14,17,1.2635874270472414e-05,0.0

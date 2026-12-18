@@ -1,0 +1,42 @@
+real: router_state=t_prev fill=real random_order=False seeds=[0, 1, 2, 3, 4]
+zeros: router_state=t_prev fill=zeros random_order=False seeds=[0, 1, 2, 3, 4]
+random: router_state=t_prev fill=random random_order=False seeds=[0, 1, 2, 3, 4]
+max |yhat difference| across runs: 0.00e+00 days
+
+== test
+variant          mode  mae_all_mean  mae_pre_mean  mae_term_mean  mae_all_sd  mae_pre_sd  mae_term_sd  diff_vs_real  ci_lo  ci_hi  wilcoxon_p  frac_samples_changed  agree_with_real  seed_noise_agree
+   real          rloo        16.437        28.210         10.550       1.052       1.763        1.308           NaN    NaN    NaN         NaN                   NaN              NaN               NaN
+   real         exact        16.539        29.242         10.187       1.061       1.565        1.200           NaN    NaN    NaN         NaN                   NaN              NaN               NaN
+   real    supervised        16.750        27.643         11.304       1.805       2.293        3.436           NaN    NaN    NaN         NaN                   NaN              NaN               NaN
+   real  rloo_explore        18.854        27.773         14.395       1.140       2.431        2.833           NaN    NaN    NaN         NaN                   NaN              NaN               NaN
+   real exact_entropy        18.708        28.116         14.004       1.302       2.774        2.650           NaN    NaN    NaN         NaN                   NaN              NaN               NaN
+  zeros          rloo        17.257        28.281         11.745       0.891       2.727        2.229         0.820  0.000  1.685       0.087                 0.481            0.800             0.785
+  zeros         exact        17.395        28.111         12.037       1.504       0.909        2.547         0.856 -0.351  2.104       0.196                 0.593            0.844             0.756
+  zeros    supervised        17.878        27.254         13.190       1.628       1.731        2.671         1.128 -0.252  2.659       0.126                 0.704            0.763             0.711
+  zeros  rloo_explore        17.923        27.761         13.004       1.275       1.127        2.124        -0.931 -2.070  0.029       0.091                 0.407            0.881             0.726
+  zeros exact_entropy        18.950        27.908         14.471       1.251       2.397        2.554         0.242 -0.962  1.454       0.814                 0.444            0.844             0.737
+ random          rloo        16.161        25.822         11.330       1.292       2.568        1.852        -0.276 -1.672  1.048       0.955                 0.556            0.844             0.785
+ random         exact        17.541        28.757         11.932       2.062       1.241        3.416         1.002 -0.188  2.164       0.117                 0.444            0.859             0.756
+ random    supervised        17.301        27.948         11.977       1.450       5.852        4.576         0.550 -0.777  1.886       0.341                 0.963            0.615             0.711
+ random  rloo_explore        18.541        28.117         13.753       1.750       1.493        2.546        -0.313 -1.378  0.733       0.515                 0.333            0.867             0.726
+ random exact_entropy        18.095        27.761         13.262       1.398       1.856        2.437        -0.613 -1.807  0.348       0.401                 0.296            0.867             0.737
+
+== train
+variant          mode  mae_all_mean  mae_pre_mean  mae_term_mean  mae_all_sd  mae_pre_sd  mae_term_sd  diff_vs_real  ci_lo  ci_hi  wilcoxon_p  frac_samples_changed  agree_with_real  seed_noise_agree
+   real          rloo        14.173        29.673          7.198       1.388       4.035        1.373           NaN    NaN    NaN         NaN                   NaN              NaN               NaN
+   real         exact        15.028        31.140          7.778       1.057       4.128        1.249           NaN    NaN    NaN         NaN                   NaN              NaN               NaN
+   real    supervised        14.707        30.407          7.642       1.104       2.267        1.533           NaN    NaN    NaN         NaN                   NaN              NaN               NaN
+   real  rloo_explore        10.742        20.713          6.255       1.026       2.390        1.153           NaN    NaN    NaN         NaN                   NaN              NaN               NaN
+   real exact_entropy        10.172        18.747          6.313       1.118       3.029        1.018           NaN    NaN    NaN         NaN                   NaN              NaN               NaN
+  zeros          rloo        13.848        28.349          7.323       1.231       3.032        1.539        -0.325 -0.807  0.114       0.307                 0.437            0.857             0.792
+  zeros         exact        13.717        25.991          8.195       2.655       5.492        1.964        -1.311 -2.064 -0.556       0.001                 0.506            0.846             0.749
+  zeros    supervised        13.908        25.692          8.605       1.935       4.596        1.130        -0.799 -1.671  0.088       0.074                 0.552            0.768             0.789
+  zeros  rloo_explore        11.284        22.380          6.291       1.016       3.151        1.145         0.542  0.120  0.993       0.024                 0.253            0.917             0.816
+  zeros exact_entropy        10.728        21.146          6.040       1.300       4.539        1.136         0.556 -0.034  1.155       0.037                 0.345            0.867             0.805
+ random          rloo        14.929        29.356          8.437       1.502       2.647        1.683         0.756  0.144  1.400       0.024                 0.506            0.848             0.792
+ random         exact        13.044        25.870          7.272       1.904       5.327        1.352        -1.984 -2.789 -1.225       0.000                 0.506            0.811             0.749
+ random    supervised        14.916        29.841          8.200       0.576       3.127        2.054         0.210 -0.409  0.845       0.449                 0.793            0.699             0.789
+ random  rloo_explore        11.384        22.690          6.297       0.685       2.328        1.176         0.642  0.311  0.998       0.000                 0.264            0.929             0.816
+ random exact_entropy        10.999        21.524          6.262       0.821       3.007        1.133         0.827  0.381  1.324       0.001                 0.345            0.876             0.805
+
+wrote 18 plot files to plots/state_ablation_v2

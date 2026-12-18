@@ -1,0 +1,27 @@
+{
+  "dropped": {
+    "PRAQ10_YHD_rp1mo": 0.8003,
+    "PRAQ11_YHD_rp1mo": 0.7998,
+    "PRAQ1_YHD_rp1mo": 0.7986,
+    "PRAQ2_YHD_rp1mo": 0.7986,
+    "PRAQ3_YHD_rp1mo": 0.799,
+    "PRAQ4_YHD_rp1mo": 0.7986,
+    "PRAQ5_YHD_rp1mo": 0.799,
+    "PRAQ6_YHD_rp1mo": 0.7998,
+    "PRAQ7_YHD_rp1mo": 0.7994,
+    "PRAQ8_YHD_rp1mo": 0.8028,
+    "PRAQ9_YHD_rp1mo": 0.8003
+  },
+  "missing_indicator": {
+    "hassle3b_rp1mo": 0.0506,
+    "hassle4b_rp1mo": 0.051,
+    "BNSQ22_rp1mo": 0.4012,
+    "BNSQ23_rp1mo": 0.4425,
+    "AIS4_rp1mo": 0.0852,
+    "AIS6_rp1mo": 0.089,
+    "AIS7_rp1mo": 0.0915
+  },
+  "n_input_features": 113,
+  "n_kept_items": 106,
+  "median_imputed_any_missing": 102
+}

@@ -1,0 +1,138 @@
+n=135  features=23  tau=259 d  5 folds from partitions.main
+pairwise router: K=4, variants A B C D, T=5 d, emb 4, MLP 32x2, flip True, select mae
+
+fold 0: base 15.7  logit_x 15.2  oracle 8.8  | tournament: A 15.9  B 15.9  C 15.9  D 15.9
+fold 1: base 19.4  logit_x 19.3  oracle 6.9  | tournament: A 18.1  B 14.3  C 16.9  D 14.3
+fold 2: base 20.9  logit_x 22.2  oracle 5.5  | tournament: A 17.8  B 17.2  C 17.8  D 17.2
+fold 3: base 16.9  logit_x 18.2  oracle 6.6  | tournament: A 17.4  B 17.4  C 17.4  D 17.4
+fold 4: base 19.6  logit_x 17.5  oracle 7.0  | tournament: A 22.3  B 17.3  C 19.9  D 17.3
+
+Pooled over folds (MAE in days):
+  wta_oracle                       MAE   6.98 ±  1.20  acc 0.963  (5 folds)
+  best_fixed_head                  MAE  15.71 ±  1.65  acc 0.689  (5 folds)
+  router_D_roundrobin              MAE  15.71 ±  1.65  acc 0.689  (5 folds)
+  router_B_roundrobin              MAE  15.71 ±  1.65  acc 0.689  (5 folds)
+  router_A_roundrobin              MAE  15.77 ±  1.28  acc 0.711  (5 folds)
+  global_median                    MAE  16.16 ±  1.40  acc 0.681  (5 folds)
+  router_B_tournament              MAE  16.41 ±  1.33  acc 0.696  (5 folds)
+  router_D_tournament              MAE  16.41 ±  1.33  acc 0.696  (5 folds)
+  wta_routed_logit_scores          MAE  17.25 ±  0.40  acc 0.681  (5 folds)
+  router_C_tournament              MAE  17.57 ±  1.48  acc 0.659  (5 folds)
+  router_A_tournament              MAE  18.29 ±  2.39  acc 0.652  (5 folds)
+  wta_routed_logit_scores_x        MAE  18.47 ±  2.56  acc 0.696  (5 folds)
+  base                             MAE  18.51 ±  2.13  acc 0.541  (5 folds)
+  wta_heads_avg                    MAE  20.58 ±  2.67  acc 0.452  (5 folds)
+  router_C_roundrobin              MAE  21.54 ± 11.86  acc 0.696  (5 folds)
+
+wrote results/binary_router  (104.7s)
+n=135  features=23  tau=259 d  5 folds from partitions.main
+pairwise router: K=4, variants C D, T=1 d, emb 4, MLP 32x2, flip True, select mae
+
+fold 0: base 15.7  logit_x 15.2  oracle 8.8  | tournament: C 15.9  D 15.9
+fold 1: base 19.4  logit_x 19.3  oracle 6.9  | tournament: C 16.1  D 14.3
+fold 2: base 20.9  logit_x 22.2  oracle 5.5  | tournament: C 18.6  D 17.2
+fold 3: base 16.9  logit_x 18.2  oracle 6.6  | tournament: C 17.4  D 17.4
+fold 4: base 19.6  logit_x 17.5  oracle 7.0  | tournament: C 25.4  D 15.7
+
+Pooled over folds (MAE in days):
+  wta_oracle                       MAE   6.98 ±  1.20  acc 0.963  (5 folds)
+  best_fixed_head                  MAE  15.71 ±  1.65  acc 0.689  (5 folds)
+  router_D_roundrobin              MAE  15.78 ±  1.54  acc 0.689  (5 folds)
+  router_C_roundrobin              MAE  15.94 ±  1.42  acc 0.704  (5 folds)
+  router_D_tournament              MAE  16.10 ±  1.26  acc 0.704  (5 folds)
+  global_median                    MAE  16.16 ±  1.40  acc 0.681  (5 folds)
+  wta_routed_logit_scores          MAE  17.25 ±  0.40  acc 0.681  (5 folds)
+  wta_routed_logit_scores_x        MAE  18.47 ±  2.56  acc 0.696  (5 folds)
+  base                             MAE  18.51 ±  2.13  acc 0.541  (5 folds)
+  router_C_tournament              MAE  18.68 ±  3.91  acc 0.667  (5 folds)
+  wta_heads_avg                    MAE  20.58 ±  2.67  acc 0.452  (5 folds)
+
+wrote results/binary_router_T1  (58.5s)
+n=135  features=23  tau=259 d  5 folds from partitions.main
+pairwise router: K=4, variants C D, T=2 d, emb 4, MLP 32x2, flip True, select mae
+
+fold 0: base 15.7  logit_x 15.2  oracle 8.8  | tournament: C 15.9  D 15.9
+fold 1: base 19.4  logit_x 19.3  oracle 6.9  | tournament: C 16.9  D 14.3
+fold 2: base 20.9  logit_x 22.2  oracle 5.5  | tournament: C 17.8  D 17.2
+fold 3: base 16.9  logit_x 18.2  oracle 6.6  | tournament: C 17.4  D 17.4
+fold 4: base 19.6  logit_x 17.5  oracle 7.0  | tournament: C 27.3  D 15.7
+
+Pooled over folds (MAE in days):
+  wta_oracle                       MAE   6.98 ±  1.20  acc 0.963  (5 folds)
+  best_fixed_head                  MAE  15.71 ±  1.65  acc 0.689  (5 folds)
+  router_D_roundrobin              MAE  15.78 ±  1.54  acc 0.689  (5 folds)
+  router_C_roundrobin              MAE  16.03 ±  1.52  acc 0.696  (5 folds)
+  router_D_tournament              MAE  16.10 ±  1.26  acc 0.704  (5 folds)
+  global_median                    MAE  16.16 ±  1.40  acc 0.681  (5 folds)
+  wta_routed_logit_scores          MAE  17.25 ±  0.40  acc 0.681  (5 folds)
+  wta_routed_logit_scores_x        MAE  18.47 ±  2.56  acc 0.696  (5 folds)
+  base                             MAE  18.51 ±  2.13  acc 0.541  (5 folds)
+  router_C_tournament              MAE  19.04 ±  4.65  acc 0.659  (5 folds)
+  wta_heads_avg                    MAE  20.58 ±  2.67  acc 0.452  (5 folds)
+
+wrote results/binary_router_T2  (57.3s)
+n=135  features=23  tau=259 d  5 folds from partitions.main
+pairwise router: K=4, variants C D, T=10 d, emb 4, MLP 32x2, flip True, select mae
+
+fold 0: base 15.7  logit_x 15.2  oracle 8.8  | tournament: C 15.9  D 15.9
+fold 1: base 19.4  logit_x 19.3  oracle 6.9  | tournament: C 16.9  D 14.3
+fold 2: base 20.9  logit_x 22.2  oracle 5.5  | tournament: C 17.2  D 17.2
+fold 3: base 16.9  logit_x 18.2  oracle 6.6  | tournament: C 17.7  D 17.4
+fold 4: base 19.6  logit_x 17.5  oracle 7.0  | tournament: C 23.2  D 18.9
+
+Pooled over folds (MAE in days):
+  wta_oracle                       MAE   6.98 ±  1.20  acc 0.963  (5 folds)
+  best_fixed_head                  MAE  15.71 ±  1.65  acc 0.689  (5 folds)
+  router_D_roundrobin              MAE  15.71 ±  1.65  acc 0.689  (5 folds)
+  router_C_roundrobin              MAE  15.89 ±  1.40  acc 0.696  (5 folds)
+  global_median                    MAE  16.16 ±  1.40  acc 0.681  (5 folds)
+  router_D_tournament              MAE  16.73 ±  1.73  acc 0.689  (5 folds)
+  wta_routed_logit_scores          MAE  17.25 ±  0.40  acc 0.681  (5 folds)
+  router_C_tournament              MAE  18.18 ±  2.87  acc 0.659  (5 folds)
+  wta_routed_logit_scores_x        MAE  18.47 ±  2.56  acc 0.696  (5 folds)
+  base                             MAE  18.51 ±  2.13  acc 0.541  (5 folds)
+  wta_heads_avg                    MAE  20.58 ±  2.67  acc 0.452  (5 folds)
+
+wrote results/binary_router_T10  (58.7s)
+n=135  features=23  tau=259 d  5 folds from partitions.main
+pairwise router: K=4, variants C D, T=20 d, emb 4, MLP 32x2, flip True, select mae
+
+fold 0: base 15.7  logit_x 15.2  oracle 8.8  | tournament: C 15.9  D 15.9
+fold 1: base 19.4  logit_x 19.3  oracle 6.9  | tournament: C 18.1  D 14.7
+fold 2: base 20.9  logit_x 22.2  oracle 5.5  | tournament: C 18.9  D 17.2
+fold 3: base 16.9  logit_x 18.2  oracle 6.6  | tournament: C 17.4  D 17.4
+fold 4: base 19.6  logit_x 17.5  oracle 7.0  | tournament: C 19.6  D 14.9
+
+Pooled over folds (MAE in days):
+  wta_oracle                       MAE   6.98 ±  1.20  acc 0.963  (5 folds)
+  best_fixed_head                  MAE  15.71 ±  1.65  acc 0.689  (5 folds)
+  router_D_roundrobin              MAE  15.71 ±  1.65  acc 0.689  (5 folds)
+  router_D_tournament              MAE  16.02 ±  1.25  acc 0.696  (5 folds)
+  global_median                    MAE  16.16 ±  1.40  acc 0.681  (5 folds)
+  wta_routed_logit_scores          MAE  17.25 ±  0.40  acc 0.681  (5 folds)
+  router_C_roundrobin              MAE  17.75 ±  5.40  acc 0.704  (5 folds)
+  router_C_tournament              MAE  17.99 ±  1.44  acc 0.652  (5 folds)
+  wta_routed_logit_scores_x        MAE  18.47 ±  2.56  acc 0.696  (5 folds)
+  base                             MAE  18.51 ±  2.13  acc 0.541  (5 folds)
+  wta_heads_avg                    MAE  20.58 ±  2.67  acc 0.452  (5 folds)
+
+wrote results/binary_router_T20  (57.8s)
+[light] -> results/binary_router/figures
+  wrote br_ablation.png / .pdf / .csv
+  wrote br_acc_vs_gap.png / .pdf / .csv
+  wrote br_antisymmetry.png / .pdf / .csv
+  wrote br_calibration.png / .pdf / .csv
+  wrote br_dynamics.png / .pdf
+  wrote br_embeddings.png / .pdf / .csv
+  wrote br_ga_by_selected.png / .pdf / .csv
+  wrote br_mae_ladder.png / .pdf / .csv
+  wrote br_order.png / .pdf / .csv
+  wrote br_pair_heatmap.png / .pdf / .csv
+  wrote br_paired.png / .pdf / .csv
+  wrote br_pred_vs_true.png / .pdf
+  wrote br_regret.png / .pdf / .csv
+  wrote br_selection.png / .pdf / .csv
+  wrote br_soft_target.png / .pdf / .csv
+  skipped temperature: pass more than one --dirs
+[light] -> results/binary_router/figures_temperature
+  wrote br_temperature.png / .pdf / .csv

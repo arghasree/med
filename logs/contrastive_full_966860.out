@@ -1,0 +1,74 @@
+n=135  features=23  ga units=days  threshold=259
+ga range [191, 292]  median 272
+preterm by ga: 43  term: 92  rows from PTB_ED_Large.csv: 43
+ga-derived label agrees with source file on every row.
+partitions: 11 (reused from results/auc/config.json)
+designs ['D0', 'D1', 'D2', 'D3'] x augment [True, False] x 5 seeds x 55 outer folds
+~2420 encoder fits per outer fold, ~133100 in total, n_jobs=16
+
+
+==============================================================================
+HEADLINE: soft blend, seeds averaged within each fold, 11 partitions x 5 folds
+==============================================================================
+design               MAE all       MAE preterm        MAE term    router AUC
+D0              18.42 +/- 1.85      19.60 +/- 5.69    17.86 +/- 2.35    0.740 +/-0.087
+D1_aug          17.45 +/- 2.12      22.01 +/- 6.03    15.31 +/- 2.28    0.685 +/-0.091
+D1_noaug        18.33 +/- 2.08      22.12 +/- 5.52    16.55 +/- 2.34    0.657 +/-0.090
+D2_aug          17.64 +/- 2.03      21.90 +/- 5.57    15.65 +/- 2.15    0.687 +/-0.081
+D2_noaug        18.40 +/- 2.04      21.66 +/- 5.29    16.87 +/- 2.21    0.669 +/-0.079
+D3_aug          17.40 +/- 2.10      22.04 +/- 5.98    15.23 +/- 2.30    0.686 +/-0.089
+D3_noaug        18.26 +/- 2.09      22.27 +/- 5.48    16.38 +/- 2.31    0.657 +/-0.090
+
+PAIRED vs D0 (per fold, soft; negative MAE difference = better)
+design                 d MAE all    won         d MAE preterm    won          d MAE term    won  criterion
+D1_aug             -0.97 +/- 1.08   0.84          2.42 +/- 2.30   0.13       -2.55 +/- 1.90   0.93  not met (preterm MAE not improved; gain <= 1 SD)
+D1_noaug           -0.08 +/- 1.10   0.47          2.53 +/- 2.22   0.11       -1.31 +/- 1.83   0.78  not met (preterm MAE not improved; gain <= 1 SD)
+D2_aug             -0.78 +/- 0.93   0.80          2.30 +/- 2.09   0.09       -2.22 +/- 1.70   0.93  not met (preterm MAE not improved; gain <= 1 SD)
+D2_noaug           -0.02 +/- 0.94   0.51          2.06 +/- 1.74   0.11       -0.99 +/- 1.62   0.71  not met (preterm MAE not improved; gain <= 1 SD)
+D3_aug             -1.01 +/- 1.07   0.85          2.44 +/- 2.30   0.11       -2.63 +/- 1.89   0.96  not met (preterm MAE not improved; gain <= 1 SD)
+D3_noaug           -0.16 +/- 1.11   0.53          2.67 +/- 2.18   0.09       -1.48 +/- 1.79   0.84  not met (preterm MAE not improved; gain <= 1 SD)
+
+REFERENCE BASELINES and the head-only check
+  REF_constant constant         MAE all  16.16 +/-1.91  preterm  36.49  term   6.66
+  D0           groupmean_hard   MAE all  17.57 +/-2.83  preterm  23.49  term  14.80
+  D1_aug       groupmean_hard   MAE all  18.68 +/-2.42  preterm  25.37  term  15.56
+  D1_noaug     groupmean_hard   MAE all  18.62 +/-2.54  preterm  27.75  term  14.34
+  D2_aug       groupmean_hard   MAE all  18.80 +/-2.48  preterm  25.04  term  15.88
+  D2_noaug     groupmean_hard   MAE all  18.48 +/-2.56  preterm  27.35  term  14.33
+  D3_aug       groupmean_hard   MAE all  18.65 +/-2.45  preterm  25.35  term  15.53
+  D3_noaug     groupmean_hard   MAE all  18.58 +/-2.67  preterm  27.89  term  14.22
+  D0           groupmean_soft   MAE all  17.98 +/-1.95  preterm  19.76  term  17.15
+  D1_aug       groupmean_soft   MAE all  17.30 +/-2.12  preterm  22.32  term  14.96
+  D1_noaug     groupmean_soft   MAE all  18.18 +/-2.10  preterm  22.33  term  16.23
+  D2_aug       groupmean_soft   MAE all  17.57 +/-2.04  preterm  21.80  term  15.59
+  D2_noaug     groupmean_soft   MAE all  18.32 +/-2.09  preterm  21.56  term  16.80
+  D3_aug       groupmean_soft   MAE all  17.28 +/-2.11  preterm  22.28  term  14.95
+  D3_noaug     groupmean_soft   MAE all  18.19 +/-2.11  preterm  22.33  term  16.24
+  D0           single_ridge     MAE all  16.14 +/-2.11  preterm  24.75  term  12.11
+  D1_aug       single_ridge     MAE all  16.38 +/-2.02  preterm  25.79  term  11.98
+  D1_noaug     single_ridge     MAE all  16.65 +/-2.01  preterm  26.00  term  12.27
+  D2_aug       single_ridge     MAE all  16.52 +/-1.94  preterm  26.08  term  12.05
+  D2_noaug     single_ridge     MAE all  16.86 +/-2.08  preterm  26.10  term  12.54
+  D3_aug       single_ridge     MAE all  16.36 +/-2.02  preterm  25.79  term  11.96
+  D3_noaug     single_ridge     MAE all  16.65 +/-2.00  preterm  26.01  term  12.26
+
+  do the heads carry within-regime signal? (ridge head vs group mean, on true-regime test rows)
+  D0           preterm head  11.69 vs group mean  11.08   |   term head   6.15 vs group mean   6.23
+  D1_aug       preterm head  11.23 vs group mean  11.08   |   term head   6.20 vs group mean   6.23
+  D1_noaug     preterm head  11.24 vs group mean  11.08   |   term head   6.20 vs group mean   6.23
+  D2_aug       preterm head  11.46 vs group mean  11.08   |   term head   6.24 vs group mean   6.23
+  D2_noaug     preterm head  11.36 vs group mean  11.08   |   term head   6.21 vs group mean   6.23
+  D3_aug       preterm head  11.36 vs group mean  11.08   |   term head   6.29 vs group mean   6.23
+  D3_noaug     preterm head  11.26 vs group mean  11.08   |   term head   6.28 vs group mean   6.23
+
+wrote per_fold.csv (9680 rows), fold_means.csv (1980), summary.csv (36), collapse_diagnostics.csv (2750), config.json -> results/contrastive
+total 11003s
+drawing from results/contrastive -> results/contrastive/figures  (theme light)
+  wrote c1_design_compare.png / .pdf / .csv
+  wrote c2_paired_vs_d0.png / .pdf / .csv
+  wrote c3_criterion.png / .pdf / .csv
+  wrote c4_router_quality.png / .pdf / .csv
+  wrote c5_router_value.png / .pdf / .csv
+  wrote c6_heads_vs_groupmean.png / .pdf / .csv
+  wrote c7_collapse.png / .pdf / .csv
+done -> results/contrastive/figures

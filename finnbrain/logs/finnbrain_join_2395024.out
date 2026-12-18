@@ -1,0 +1,44 @@
+{
+  "n_women": 3691,
+  "n_preterm": 175,
+  "n_dev": 2952,
+  "n_test": 739,
+  "n_test_preterm": 35,
+  "n_features": 298,
+  "n_features_by_source": {
+    "GW34": 117,
+    "GW14": 110,
+    "GW24": 64,
+    "OTHER": 7
+  },
+  "dropped_from_OTHER": [
+    "preterm",
+    "PE",
+    "rdiago244",
+    "tupakointi_ra_mo"
+  ],
+  "dropped_note": "preterm = target; PE/rdiago244 = unknown timing; smoking replaced by one-hot columns",
+  "eligible_by_landmark": {
+    "L14": 2976,
+    "L24": 2727,
+    "L34": 2561
+  },
+  "answered_after_birth": {
+    "GW14": 0,
+    "GW24": 0,
+    "GW34": 10
+  },
+  "wave_answered_min": 0.5,
+  "seed": 0,
+  "test_size": 0.2,
+  "include_uncertain": false
+}
+
+share answering each wave, by gestational-age band:
+ga_band    n  answered_GW14  answered_GW24  answered_GW34
+    <24    0            NaN            NaN            NaN
+  24-34   43           0.72           0.65           0.23
+  34-37  132           0.78           0.80           0.62
+   >=37 3516           0.81           0.74           0.71
+
+wrote data_joined/finnbrain_joined.csv  shape (3691, 309)

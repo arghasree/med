@@ -1,0 +1,1003 @@
+import os
+import re
+import random
+import warnings
+from itertools import product
+
+warnings.filterwarnings("ignore")
+
+import numpy as np
+import pandas as pd
+
+from sklearn.model_selection import train_test_split, KFold, StratifiedKFold
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import Pipeline
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+# XGBoost import
+try:
+    from xgboost import XGBRegressor
+    import xgboost as xgb
+except Exception as e:
+    raise ImportError(
+        "xgboost is required for this script.\n"
+        "Install with: pip install xgboost\n"
+        f"Original import error: {e}"
+    )
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+
+
+# PATHS 
+DATA_PATH = "PATH_TO_FULL_FINNBRAIN_DATA.csv"   # Replace with actual data file
+SUMMARY_PATH = "Finnbrain_summary_full.xlsx"    # type map file
+TARGET_COL = "RVKOT_YHD"                        # pregnancy length in weeks
+DROP_COLS = ["preterm"]                        
+RANDOM_STATE = 42
+
+# Preterm definition
+PRETERM_THRESHOLD = 37.0
+
+# FEATURE FILTERING
+MAX_MISSING_RATIO = 0.50
+CAT_UNIQUE_MIN = 2
+CAT_UNIQUE_MAX = 200
+CAT_MAX_UNIQUE_RATIO = 0.25
+
+# Missing handling
+ADD_MISSING_INDICATORS = True
+NUMERIC_IMPUTE_STRATEGY = "median"
+
+
+# TARGET ENCODING
+TE_N_SPLITS = 5
+TE_MIN_SAMPLES_LEAF = 20
+TE_SMOOTHING = 10.0
+TE_NOISE = 0.0
+
+# TIME PARSING
+ENABLE_TIME_PARSING = True
+TIME_COL_PREFIXES = ("BNSQ13a", "BNSQ13b", "BNSQ14a", "BNSQ14b")
+
+
+# REPORTS 
+RUN_MISSINGNESS_REPORT = True
+MISSINGNESS_REPORT_TOPK = 25
+RUN_WEIGHT_SEARCH = True
+WEIGHT_SEARCH_OUT_CSV = "xgb_weight_search_results.csv"
+GRID_SEARCH_OUT_CSV = "xgb_grid_search_results.csv"
+SAVE_TEST_PREDICTIONS = True
+TEST_PREDICTIONS_CSV = "xgb_test_predictions.csv"
+
+
+# PRETERM-AWARE TRAINING
+USE_PRETERM_AWARE_TRAINING = True
+
+# Weight candidates for stage-1 search
+# power = 0.0 means no extra preterm weighting
+PRETERM_WEIGHT_POWER_GRID = [0.0, 0.35, 0.50, 0.75]
+PRETERM_WEIGHT_CAP_GRID = [3.0, 5.0]
+
+# Model selection score on validation
+# Lower is better
+HYBRID_SCORE_WEIGHTS = {
+    "overall_mae": 0.40,
+    "preterm_mae": 0.40,
+    "term_mae": 0.20,
+}
+
+
+# XGBOOST BASE SETTINGS
+XGB_PARAMS = dict(
+    n_estimators=5000,
+    learning_rate=0.03,
+    max_depth=4,
+    min_child_weight=2,
+    subsample=0.85,
+    colsample_bytree=0.85,
+    reg_alpha=0.0,
+    reg_lambda=1.0,
+    gamma=0.0,
+    objective="reg:squarederror",
+    eval_metric="mae",
+    tree_method="hist",
+    random_state=RANDOM_STATE,
+    n_jobs=-1
+)
+
+EARLY_STOPPING_ROUNDS = 200
+
+
+# GRID SEARCH
+DO_GRID_SEARCH = True
+MAX_GRID_TRIALS = 80
+GRID_SAMPLE_SEED = 42
+GRID_VERBOSE_EVERY = 1
+
+PARAM_GRID = {
+    "max_depth": [3, 4, 5, 6],
+    "min_child_weight": [1, 2, 4, 8],
+    "subsample": [0.7, 0.85, 1.0],
+    "colsample_bytree": [0.7, 0.85, 1.0],
+    "reg_alpha": [0.0, 0.01, 0.1],
+    "reg_lambda": [0.5, 1.0, 2.0],
+    "gamma": [0.0, 0.1, 0.5],
+    "learning_rate": [0.01, 0.03, 0.05],
+}
+
+
+
+# Seed Value
+# seed_everything: fixes Python + NumPy RNG seeds so every run is reproducible.
+def seed_everything(seed=RANDOM_STATE):
+    random.seed(seed)
+    np.random.seed(seed)
+
+
+seed_everything()
+
+
+
+# preterm_flag_from_y: turns the continuous target (weeks) into a 0/1 preterm label
+# (1 = born before 37 weeks). Used for stratified splitting and per-group metrics.
+def preterm_flag_from_y(y, threshold=PRETERM_THRESHOLD):
+    y = np.asarray(y, dtype=np.float64)
+    return (y < threshold).astype(int)
+
+
+# load_type_map: reads the summary Excel file and returns a {column_name: "numeric"/"categorical"}
+# dict. This declared type drives how each feature is treated in build_feature_lists.
+def load_type_map(summary_path):
+    if not os.path.exists(summary_path):
+        return {}
+    summary = pd.read_excel(summary_path)
+    summary = summary.rename(columns={"Column": "column_name", "Type": "type"})
+    return dict(zip(summary["column_name"], summary["type"]))
+
+
+# clean_df: drops the leakage column ("preterm") and removes rows with no target value.
+def clean_df(df):
+    df = df.drop(columns=[c for c in DROP_COLS if c in df.columns], errors="ignore")
+    df = df.dropna(subset=[TARGET_COL]).copy()
+    return df
+
+
+_TIME_RE = re.compile(r"^\s*(\d{1,2})\s*:\s*(\d{2})(?:\s*:\s*(\d{2}))?\s*$")
+
+
+# parse_time_to_minutes: converts "HH:MM(:SS)" clock-time strings into minutes-since-midnight
+# (a numeric value), returning NaN for anything that isn't a valid time.
+def parse_time_to_minutes(series: pd.Series) -> pd.Series:
+    def _to_minutes(x):
+        if pd.isna(x):
+            return np.nan
+        m = _TIME_RE.match(str(x))
+        if not m:
+            return np.nan
+        hh = int(m.group(1))
+        mm = int(m.group(2))
+        ss = int(m.group(3)) if m.group(3) else 0
+        if hh > 23 or mm > 59 or ss > 59:
+            return np.nan
+        return hh * 60 + mm + ss / 60.0
+
+    return series.map(_to_minutes)
+
+
+# maybe_convert_time_columns: scans columns whose names start with the known time prefixes
+# (BNSQ13a/b, BNSQ14a/b) and converts them to numeric minutes when >=80% parse cleanly.
+def maybe_convert_time_columns(df: pd.DataFrame) -> pd.DataFrame:
+    if not ENABLE_TIME_PARSING:
+        return df
+
+    df = df.copy()
+    for col in df.columns:
+        if any(col.startswith(p) for p in TIME_COL_PREFIXES):
+            converted = parse_time_to_minutes(df[col])
+            non_missing = df[col].notna().sum()
+            if non_missing > 0:
+                ok = converted.notna().sum()
+                if ok / non_missing >= 0.80:
+                    df[col] = converted.astype("float64")
+    return df
+
+
+# drop_constant_and_all_nan: keeps only columns that carry information, i.e. drops columns
+# that are entirely missing or have a single constant value.
+def drop_constant_and_all_nan(df, cols):
+    keep = []
+    for c in cols:
+        s = df[c]
+        if s.isna().all():
+            continue
+        nunique = s.nunique(dropna=True)
+        if nunique <= 1:
+            continue
+        keep.append(c)
+    return keep
+
+
+# build_feature_lists: decides which columns become features and splits them into numeric vs
+# categorical. Applies the filters (drop >50% missing, cap categorical cardinality, use the
+# declared type from the summary file) and returns the two cleaned column lists.
+def build_feature_lists(df, target_col, type_map):
+    numeric, categorical = [], []
+    n_rows = len(df)
+
+    for col in df.columns:
+        if col == target_col:
+            continue
+
+        miss = df[col].isna().mean()
+        if miss > MAX_MISSING_RATIO:
+            continue
+
+        declared = type_map.get(col)
+        if declared is not None:
+            declared = str(declared).strip().lower()
+
+        is_num_dtype = pd.api.types.is_numeric_dtype(df[col])
+
+        if declared == "numeric" or (declared is None and is_num_dtype) or (declared == "categorical" and is_num_dtype):
+            numeric.append(col)
+        else:
+            n_unique = df[col].nunique(dropna=True)
+            if n_unique < CAT_UNIQUE_MIN:
+                continue
+            if n_unique > CAT_UNIQUE_MAX:
+                continue
+
+            unique_ratio = n_unique / max(1, n_rows)
+            if unique_ratio > CAT_MAX_UNIQUE_RATIO:
+                continue
+
+            categorical.append(col)
+
+    numeric = drop_constant_and_all_nan(df, numeric)
+    categorical = drop_constant_and_all_nan(df, categorical)
+
+    return numeric, categorical
+
+
+
+# TARGET ENCODER
+# SmoothedTargetEncoder: converts a categorical column into a number = the average target for
+# that category, smoothed toward the global mean so rare categories don't overfit. fit() learns
+# the category->value maps from training data; transform() applies them (unseen/missing -> global mean).
+class SmoothedTargetEncoder:
+    def __init__(
+        self,
+        min_samples_leaf=20,
+        smoothing=10.0,
+        noise=0.0,
+        random_state=RANDOM_STATE,
+        missing_token="__MISSING__"
+    ):
+        self.min_samples_leaf = min_samples_leaf
+        self.smoothing = float(smoothing)
+        self.noise = float(noise)
+        self.random_state = random_state
+        self.missing_token = missing_token
+        self.maps = {}
+        self.global_mean = None
+
+    def _prep_col(self, s: pd.Series) -> pd.Series:
+        return s.astype("object").where(~s.isna(), self.missing_token)
+
+    def fit(self, X: pd.DataFrame, y: np.ndarray):
+        y = np.asarray(y, dtype=np.float64)
+        self.global_mean = float(np.mean(y))
+        self.maps = {}
+
+        for col in X.columns:
+            xx = self._prep_col(X[col])
+            stats = (
+                pd.DataFrame({"x": xx, "y": y})
+                .groupby("x")["y"]
+                .agg(["mean", "count"])
+            )
+
+            w = 1.0 / (1.0 + np.exp(-(stats["count"] - self.min_samples_leaf) / self.smoothing))
+            enc = self.global_mean * (1.0 - w) + stats["mean"] * w
+            self.maps[col] = enc.astype("float64").to_dict()
+
+        return self
+
+    def transform(self, X: pd.DataFrame) -> np.ndarray:
+        rng = np.random.default_rng(self.random_state)
+        out = pd.DataFrame(index=X.index)
+
+        for col in X.columns:
+            xx = self._prep_col(X[col])
+            mapped = xx.map(self.maps.get(col, {}))
+            mapped = pd.to_numeric(mapped, errors="coerce")
+            out[col] = mapped.fillna(self.global_mean).astype(np.float32)
+
+            if self.noise > 0:
+                out[col] = out[col] + rng.normal(0.0, self.noise, size=len(out)).astype(np.float32)
+
+        return out.values.astype(np.float32)
+
+
+# target_encode_oof_multi: target-encodes categoricals without leakage. It builds out-of-fold
+# encodings for the training rows (each fold encoded by a model fit on the other folds), then
+# fits one final encoder on all training data to transform the held-out frames (val/test).
+def target_encode_oof_multi(
+    X_tr_cat: pd.DataFrame,
+    y_tr: np.ndarray,
+    other_cat_dfs,
+    stratify_labels=None
+):
+    if X_tr_cat.shape[1] == 0:
+        z_tr = np.zeros((len(X_tr_cat), 0), dtype=np.float32)
+        z_others = [np.zeros((len(df), 0), dtype=np.float32) for df in other_cat_dfs]
+        return z_tr, z_others
+
+    use_stratified = False
+    if stratify_labels is not None:
+        stratify_labels = np.asarray(stratify_labels).astype(int)
+        if len(np.unique(stratify_labels)) > 1:
+            counts = np.bincount(stratify_labels)
+            if counts.min() >= TE_N_SPLITS:
+                use_stratified = True
+
+    if use_stratified:
+        splitter = StratifiedKFold(n_splits=TE_N_SPLITS, shuffle=True, random_state=RANDOM_STATE)
+        split_iter = splitter.split(X_tr_cat, stratify_labels)
+    else:
+        splitter = KFold(n_splits=TE_N_SPLITS, shuffle=True, random_state=RANDOM_STATE)
+        split_iter = splitter.split(X_tr_cat)
+
+    oof = np.zeros((len(X_tr_cat), X_tr_cat.shape[1]), dtype=np.float32)
+
+    for fold, (tr_idx, te_idx) in enumerate(split_iter, 1):
+        enc = SmoothedTargetEncoder(
+            min_samples_leaf=TE_MIN_SAMPLES_LEAF,
+            smoothing=TE_SMOOTHING,
+            noise=TE_NOISE,
+            random_state=RANDOM_STATE + fold
+        ).fit(X_tr_cat.iloc[tr_idx], y_tr[tr_idx])
+
+        oof[te_idx] = enc.transform(X_tr_cat.iloc[te_idx])
+
+    final_enc = SmoothedTargetEncoder(
+        min_samples_leaf=TE_MIN_SAMPLES_LEAF,
+        smoothing=TE_SMOOTHING,
+        noise=0.0,
+        random_state=RANDOM_STATE
+    ).fit(X_tr_cat, y_tr)
+
+    other_encoded = [final_enc.transform(df) for df in other_cat_dfs]
+    return oof, other_encoded
+
+
+# prepare_matrices: the full feature-building pipeline. Median-imputes numeric columns (optionally
+# adding missing-indicator columns) and target-encodes categoricals, all fit on train only, then
+# stacks everything into the final numeric matrices for train + the other frames (val or test).
+def prepare_matrices(X_train_raw, y_train, other_frames, num_cols, cat_cols):
+    """
+    Fit preprocessing using X_train_raw only, then transform train + other_frames.
+    Returns:
+        X_train_processed, [X_other_processed_1, ...]
+    """
+    # Numeric
+    if len(num_cols) > 0:
+        if ADD_MISSING_INDICATORS:
+            X_train_miss = X_train_raw[num_cols].isna().astype(np.float32).values
+            others_miss = [df[num_cols].isna().astype(np.float32).values for df in other_frames]
+        else:
+            X_train_miss = np.zeros((len(X_train_raw), 0), dtype=np.float32)
+            others_miss = [np.zeros((len(df), 0), dtype=np.float32) for df in other_frames]
+
+        num_pipe = Pipeline([
+            ("imp", SimpleImputer(strategy=NUMERIC_IMPUTE_STRATEGY)),
+        ])
+
+        X_train_num = num_pipe.fit_transform(X_train_raw[num_cols]).astype(np.float32)
+        others_num = [num_pipe.transform(df[num_cols]).astype(np.float32) for df in other_frames]
+
+        X_train_num = np.hstack([X_train_num, X_train_miss]).astype(np.float32)
+        others_num = [
+            np.hstack([x_num, x_miss]).astype(np.float32)
+            for x_num, x_miss in zip(others_num, others_miss)
+        ]
+    else:
+        X_train_num = np.zeros((len(X_train_raw), 0), dtype=np.float32)
+        others_num = [np.zeros((len(df), 0), dtype=np.float32) for df in other_frames]
+
+    # Categorical target encoding
+    if len(cat_cols) > 0:
+        X_train_cat_df = X_train_raw[cat_cols].copy()
+        other_cat_dfs = [df[cat_cols].copy() for df in other_frames]
+        strat_labels = preterm_flag_from_y(y_train)
+
+        X_train_cat, others_cat = target_encode_oof_multi(
+            X_train_cat_df,
+            np.asarray(y_train, dtype=np.float64),
+            other_cat_dfs,
+            stratify_labels=strat_labels
+        )
+    else:
+        X_train_cat = np.zeros((len(X_train_raw), 0), dtype=np.float32)
+        others_cat = [np.zeros((len(df), 0), dtype=np.float32) for df in other_frames]
+
+    # Final matrices
+    X_train = np.hstack([X_train_num, X_train_cat]).astype(np.float32)
+    X_others = [
+        np.hstack([x_num, x_cat]).astype(np.float32)
+        for x_num, x_cat in zip(others_num, others_cat)
+    ]
+
+    return X_train, X_others
+
+
+
+# Pre-term weight
+# fit_preterm_weight_scheme: computes how much to up-weight preterm rows during training, based on
+# the term/preterm imbalance raised to `power` and clipped at `cap`. Returns (preterm_w, term_w),
+# normalized so the mean weight is 1. power=0 disables extra weighting.
+def fit_preterm_weight_scheme(y_train, threshold=PRETERM_THRESHOLD, power=0.5, cap=5.0):
+    """
+    Learns one weight for preterm and one for term from TRAIN ONLY.
+    power=0.0 -> no extra weighting
+    """
+    y_train = np.asarray(y_train, dtype=np.float64)
+    is_preterm = y_train < threshold
+
+    n_pre = int(is_preterm.sum())
+    n_term = int((~is_preterm).sum())
+
+    if n_pre == 0 or n_term == 0:
+        return 1.0, 1.0
+
+    if power <= 0:
+        return 1.0, 1.0
+
+    imbalance_ratio = n_term / n_pre
+    preterm_weight = min(imbalance_ratio ** power, cap)
+    term_weight = 1.0
+
+    mean_w = (
+        is_preterm.mean() * preterm_weight +
+        (~is_preterm).mean() * term_weight
+    )
+
+    preterm_weight /= mean_w
+    term_weight /= mean_w
+
+    return float(preterm_weight), float(term_weight)
+
+
+# make_sample_weights: expands the two learned weights into a per-row weight vector aligned to y
+# (preterm rows get preterm_weight, the rest get term_weight) for passing to XGBoost's fit().
+def make_sample_weights(y, preterm_weight, term_weight, threshold=PRETERM_THRESHOLD):
+    y = np.asarray(y, dtype=np.float64)
+    return np.where(y < threshold, preterm_weight, term_weight).astype(np.float32)
+
+
+
+# METRICS
+# _safe_mae / _safe_rmse / _safe_r2: thin wrappers around sklearn metrics that return NaN instead
+# of crashing when a group is empty or too small (e.g. no preterm cases in a fold).
+def _safe_mae(y_true, y_pred):
+    if len(y_true) == 0:
+        return np.nan
+    return float(mean_absolute_error(y_true, y_pred))
+
+
+def _safe_rmse(y_true, y_pred):
+    if len(y_true) == 0:
+        return np.nan
+    return float(mean_squared_error(y_true, y_pred, squared=False))
+
+
+def _safe_r2(y_true, y_pred):
+    if len(y_true) < 2:
+        return np.nan
+    return float(r2_score(y_true, y_pred))
+
+
+# compute_regression_metrics: the main scorecard. Returns MAE/RMSE/R2 computed overall AND
+# separately for preterm vs term rows, plus counts and mean/std of predictions vs truth.
+def compute_regression_metrics(y_true, y_pred, threshold=PRETERM_THRESHOLD):
+    y_true = np.asarray(y_true, dtype=np.float64)
+    y_pred = np.asarray(y_pred, dtype=np.float64)
+
+    is_preterm = y_true < threshold
+    is_term = ~is_preterm
+
+    out = {
+        "overall_mae": _safe_mae(y_true, y_pred),
+        "overall_rmse": _safe_rmse(y_true, y_pred),
+        "overall_r2": _safe_r2(y_true, y_pred),
+        "preterm_mae": _safe_mae(y_true[is_preterm], y_pred[is_preterm]),
+        "preterm_rmse": _safe_rmse(y_true[is_preterm], y_pred[is_preterm]),
+        "preterm_r2": _safe_r2(y_true[is_preterm], y_pred[is_preterm]),
+        "term_mae": _safe_mae(y_true[is_term], y_pred[is_term]),
+        "term_rmse": _safe_rmse(y_true[is_term], y_pred[is_term]),
+        "term_r2": _safe_r2(y_true[is_term], y_pred[is_term]),
+        "n_total": int(len(y_true)),
+        "n_preterm": int(is_preterm.sum()),
+        "n_term": int(is_term.sum()),
+        "mean_y_true": float(np.mean(y_true)),
+        "mean_y_pred": float(np.mean(y_pred)),
+        "std_y_true": float(np.std(y_true)),
+        "std_y_pred": float(np.std(y_pred)),
+    }
+    return out
+
+
+# hybrid_selection_score: collapses the metrics into a single number used to pick the best model
+# = 0.4*overall_MAE + 0.4*preterm_MAE + 0.2*term_MAE. Lower is better; this is what the weight
+# search and grid search optimize, so preterm accuracy is deliberately emphasized.
+def hybrid_selection_score(metrics, weight_dict=HYBRID_SCORE_WEIGHTS):
+    overall_mae = metrics["overall_mae"]
+
+    preterm_mae = metrics["preterm_mae"]
+    if np.isnan(preterm_mae):
+        preterm_mae = overall_mae
+
+    term_mae = metrics["term_mae"]
+    if np.isnan(term_mae):
+        term_mae = overall_mae
+
+    score = (
+        weight_dict["overall_mae"] * overall_mae +
+        weight_dict["preterm_mae"] * preterm_mae +
+        weight_dict["term_mae"] * term_mae
+    )
+    return float(score)
+
+
+# print_metrics: pretty-prints the metrics dict (overall + preterm + term) to the console/log.
+def print_metrics(name, metrics):
+    print(f"{name} MAE : {metrics['overall_mae']:.4f}")
+    print(f"{name} RMSE: {metrics['overall_rmse']:.4f}")
+    print(f"{name} R^2 : {metrics['overall_r2']:.4f}")
+    print(f"{name} PRETERM MAE : {metrics['preterm_mae']:.4f}" if not np.isnan(metrics["preterm_mae"]) else f"{name} PRETERM MAE : nan")
+    print(f"{name} PRETERM RMSE: {metrics['preterm_rmse']:.4f}" if not np.isnan(metrics["preterm_rmse"]) else f"{name} PRETERM RMSE: nan")
+    print(f"{name} PRETERM R^2 : {metrics['preterm_r2']:.4f}" if not np.isnan(metrics["preterm_r2"]) else f"{name} PRETERM R^2 : nan")
+    print(f"{name} TERM MAE    : {metrics['term_mae']:.4f}" if not np.isnan(metrics["term_mae"]) else f"{name} TERM MAE    : nan")
+    print(f"{name} TERM RMSE   : {metrics['term_rmse']:.4f}" if not np.isnan(metrics["term_rmse"]) else f"{name} TERM RMSE   : nan")
+    print(f"{name} TERM R^2    : {metrics['term_r2']:.4f}" if not np.isnan(metrics["term_r2"]) else f"{name} TERM R^2    : nan")
+    print(f"Mean(y_true): {metrics['mean_y_true']:.4f}")
+    print(f"Mean(y_pred): {metrics['mean_y_pred']:.4f}")
+    print(f"Std (y_true): {metrics['std_y_true']:.4f}")
+    print(f"Std (y_pred): {metrics['std_y_pred']:.4f}")
+    print(f"Counts -> total: {metrics['n_total']}, preterm: {metrics['n_preterm']}, term: {metrics['n_term']}")
+
+
+
+# Output Plots
+# save_plots: writes two diagnostic PNGs — a histogram of true vs predicted values, and a
+# scatter of predicted vs true — to visually judge how well predictions track reality.
+def save_plots(y_true, y_pred, out_prefix="model_outputs"):
+    plt.figure()
+    plt.hist(y_true, bins=30, alpha=0.7, label="y_true")
+    plt.hist(y_pred, bins=30, alpha=0.7, label="y_pred")
+    plt.title("Distribution of y_true vs y_pred")
+    plt.xlabel("value")
+    plt.ylabel("count")
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig(f"{out_prefix}_hist.png", dpi=200)
+    plt.close()
+
+    plt.figure()
+    plt.scatter(y_true, y_pred, s=10, alpha=0.6)
+    plt.title("y_true vs y_pred")
+    plt.xlabel("y_true")
+    plt.ylabel("y_pred")
+    plt.tight_layout()
+    plt.savefig(f"{out_prefix}_scatter.png", dpi=200)
+    plt.close()
+
+
+# run_missingness_report: for the columns with the most missing data, compares the mean target
+# when the value is missing vs present. This reveals whether "missingness" itself is informative
+# (i.e. correlated with pregnancy length). Saves the table to CSV.
+def run_missingness_report(df_used: pd.DataFrame, target_col: str, out_csv: str = "missingness_vs_target.csv"):
+    y = df_used[target_col].astype(float)
+    cols = [c for c in df_used.columns if c != target_col]
+
+    miss_rates = df_used[cols].isna().mean().sort_values(ascending=False)
+    top_cols = miss_rates.head(MISSINGNESS_REPORT_TOPK).index.tolist()
+
+    rows = []
+    for c in top_cols:
+        mask_miss = df_used[c].isna()
+        if mask_miss.sum() == 0 or (~mask_miss).sum() == 0:
+            continue
+        rows.append({
+            "column": c,
+            "missing_rate": float(miss_rates[c]),
+            "y_mean_missing": float(y[mask_miss].mean()),
+            "y_mean_not_missing": float(y[~mask_miss].mean()),
+            "y_std_missing": float(y[mask_miss].std()),
+            "y_std_not_missing": float(y[~mask_miss].std()),
+            "n_missing": int(mask_miss.sum()),
+            "n_not_missing": int((~mask_miss).sum())
+        })
+
+    rep = pd.DataFrame(rows).sort_values("missing_rate", ascending=False)
+    rep.to_csv(out_csv, index=False)
+    print(f"\nSaved missingness report: {out_csv} (top {len(rep)} columns)")
+
+
+
+# XGBOOST FIT
+# iter_param_grid: yields every hyperparameter combination (Cartesian product) from the PARAM_GRID.
+def iter_param_grid(grid: dict):
+    keys = list(grid.keys())
+    values = [grid[k] for k in keys]
+    for combo in product(*values):
+        yield dict(zip(keys, combo))
+
+
+# fit_with_early_stopping: trains one XGBRegressor while watching the validation set, stopping
+# early when val MAE stops improving (EARLY_STOPPING_ROUNDS). Handles both new and old XGBoost APIs.
+def fit_with_early_stopping(
+    model,
+    X_tr, y_tr,
+    X_val, y_val,
+    sample_weight=None,
+    sample_weight_val=None,
+    verbose=0
+):
+    fit_kwargs = {
+        "eval_set": [(X_val, y_val)],
+        "verbose": verbose
+    }
+
+    if sample_weight is not None:
+        fit_kwargs["sample_weight"] = sample_weight
+
+    if sample_weight_val is not None:
+        fit_kwargs["sample_weight_eval_set"] = [sample_weight_val]
+
+    try:
+        model.fit(
+            X_tr, y_tr,
+            early_stopping_rounds=EARLY_STOPPING_ROUNDS,
+            **fit_kwargs
+        )
+    except TypeError:
+        model.fit(
+            X_tr, y_tr,
+            callbacks=[xgb.callback.EarlyStopping(rounds=EARLY_STOPPING_ROUNDS, save_best=True)],
+            **fit_kwargs
+        )
+    return model
+
+
+# predict_best_iter: predicts using only the trees up to the early-stopping best iteration,
+# so the extra trees trained past the optimum don't degrade predictions.
+def predict_best_iter(model, X):
+    if hasattr(model, "best_iteration") and model.best_iteration is not None:
+        try:
+            return model.predict(X, iteration_range=(0, model.best_iteration + 1))
+        except TypeError:
+            return model.predict(X)
+    return model.predict(X)
+
+
+
+# main: the end-to-end driver. Stages:
+#   1. Load data + type map, parse time columns, clean rows.
+#   2. Stratified split into dev/test, then dev into train/val (stratified on preterm flag).
+#   3. Build features (numeric impute + missing flags, out-of-fold target encoding).
+#   4. Report a naive baseline (predict the train mean).
+#   5. Stage-1 search: find the best preterm sample-weighting scheme on validation.
+#   6. Stage-2 search: random/grid hyperparameter search, scored by the hybrid metric.
+#   7. Refit the chosen model on the full dev set and evaluate once on the held-out test set.
+#   8. Save test predictions, diagnostic plots, and the missingness report.
+def main():
+
+    df = pd.read_csv(DATA_PATH)
+    type_map = load_type_map(SUMMARY_PATH)
+
+    df = maybe_convert_time_columns(df)
+    df = clean_df(df)
+
+    if len(df) == 0:
+        raise ValueError("No rows left after cleaning.")
+
+
+    # Stratified  split using preterm flag
+    all_flags = preterm_flag_from_y(df[TARGET_COL].values)
+
+    df_dev, df_test = train_test_split(
+        df,
+        test_size=0.2,
+        random_state=RANDOM_STATE,
+        stratify=all_flags
+    )
+
+
+    num_cols, cat_cols = build_feature_lists(df_dev, TARGET_COL, type_map)
+
+    if len(num_cols) == 0 and len(cat_cols) == 0:
+        raise ValueError("No usable features found after filtering. Check thresholds/type map.")
+
+
+    X_dev_all_raw = df_dev[num_cols + cat_cols].copy()
+    y_dev_all = df_dev[TARGET_COL].values.astype(np.float64)
+    dev_flags = preterm_flag_from_y(y_dev_all)
+
+    X_tr_raw, X_val_raw, y_tr, y_val = train_test_split(
+        X_dev_all_raw,
+        y_dev_all,
+        test_size=0.2,
+        random_state=RANDOM_STATE,
+        stratify=dev_flags
+    )
+
+
+    X_tr, [X_val] = prepare_matrices(
+        X_train_raw=X_tr_raw,
+        y_train=y_tr,
+        other_frames=[X_val_raw],
+        num_cols=num_cols,
+        cat_cols=cat_cols
+    )
+
+
+    print(
+        f"Features -> numeric: {len(num_cols)} "
+        f"(plus {len(num_cols) if ADD_MISSING_INDICATORS else 0} missing flags), "
+        f"categorical used: {len(cat_cols)}, total: {X_tr.shape[1]}"
+    )
+
+    print(f"Train size: {len(y_tr)}, Val size: {len(y_val)}, Test size: {len(df_test)}")
+    print(f"Train y mean/std: {np.mean(y_tr):.4f} / {np.std(y_tr):.4f}")
+    print(f"Val   y mean/std: {np.mean(y_val):.4f} / {np.std(y_val):.4f}")
+    print(f"Test  y mean/std: {np.mean(df_test[TARGET_COL].values):.4f} / {np.std(df_test[TARGET_COL].values):.4f}")
+
+    print(f"Train preterm rate: {(y_tr < PRETERM_THRESHOLD).mean():.4f}")
+    print(f"Val   preterm rate: {(y_val < PRETERM_THRESHOLD).mean():.4f}")
+    print(f"Test  preterm rate: {(df_test[TARGET_COL].values < PRETERM_THRESHOLD).mean():.4f}")
+
+
+    baseline_pred = np.full_like(y_val, fill_value=np.mean(y_tr), dtype=np.float64)
+    baseline_metrics = compute_regression_metrics(y_val, baseline_pred)
+    baseline_score = hybrid_selection_score(baseline_metrics)
+
+    print("[Baseline on VAL] (predict train mean)")
+    print_metrics("VAL_BASELINE", baseline_metrics)
+    print(f"VAL_BASELINE HYBRID_SCORE: {baseline_score:.4f}")
+
+
+    if USE_PRETERM_AWARE_TRAINING and RUN_WEIGHT_SEARCH:
+        weight_candidates = list(product(PRETERM_WEIGHT_POWER_GRID, PRETERM_WEIGHT_CAP_GRID))
+    else:
+        weight_candidates = [(0.0, 1.0)]
+
+    best_weight_cfg = None
+    best_weight_score = float("inf")
+    best_weight_metrics = None
+    weight_rows = []
+
+    print("\nSearching over preterm-weight schemes...")
+
+    for power, cap in weight_candidates:
+        pre_w, term_w = fit_preterm_weight_scheme(y_tr, power=power, cap=cap)
+        w_tr = make_sample_weights(y_tr, pre_w, term_w)
+        w_val = make_sample_weights(y_val, pre_w, term_w)
+
+        model = XGBRegressor(**XGB_PARAMS)
+        fit_with_early_stopping(
+            model,
+            X_tr, y_tr,
+            X_val, y_val,
+            sample_weight=w_tr,
+            sample_weight_val=w_val,
+            verbose=0
+        )
+
+        y_val_pred = predict_best_iter(model, X_val)
+        metrics = compute_regression_metrics(y_val, y_val_pred)
+        score = hybrid_selection_score(metrics)
+        bi = getattr(model, "best_iteration", None)
+
+        row = {
+            "power": power,
+            "cap": cap,
+            "preterm_weight": pre_w,
+            "term_weight": term_w,
+            "hybrid_score": score,
+            "val_overall_mae": metrics["overall_mae"],
+            "val_preterm_mae": metrics["preterm_mae"],
+            "val_term_mae": metrics["term_mae"],
+            "val_overall_rmse": metrics["overall_rmse"],
+            "val_overall_r2": metrics["overall_r2"],
+            "best_iteration": None if bi is None else int(bi),
+        }
+        weight_rows.append(row)
+
+        print(
+            f"weight_search | power={power:.2f} cap={cap:.1f} "
+            f"| pre_w={pre_w:.3f} term_w={term_w:.3f} "
+            f"| hybrid={score:.4f} "
+            f"| overall_mae={metrics['overall_mae']:.4f} "
+            f"| preterm_mae={metrics['preterm_mae']:.4f} "
+            f"| term_mae={metrics['term_mae']:.4f}"
+        )
+
+        if score < best_weight_score:
+            best_weight_score = score
+            best_weight_cfg = {
+                "power": power,
+                "cap": cap,
+                "preterm_weight": pre_w,
+                "term_weight": term_w
+            }
+            best_weight_metrics = metrics
+
+    pd.DataFrame(weight_rows).sort_values("hybrid_score", ascending=True).to_csv(WEIGHT_SEARCH_OUT_CSV, index=False)
+    print(f"Saved weight search results to: {WEIGHT_SEARCH_OUT_CSV}")
+
+    print("\nBest weight scheme:")
+    print(best_weight_cfg)
+    print(f"Best weight hybrid score: {best_weight_score:.4f}")
+    print_metrics("BEST_WEIGHT_VAL", best_weight_metrics)
+
+    # Final chosen train/val weights for stage 2
+    pre_w = best_weight_cfg["preterm_weight"]
+    term_w = best_weight_cfg["term_weight"]
+    w_tr = make_sample_weights(y_tr, pre_w, term_w)
+    w_val = make_sample_weights(y_val, pre_w, term_w)
+
+
+    best_params = dict(XGB_PARAMS)
+    best_val_score = float("inf")
+    best_val_metrics = None
+    best_iteration = None
+    grid_rows = []
+
+    if DO_GRID_SEARCH:
+        all_combos = list(iter_param_grid(PARAM_GRID))
+        total = len(all_combos)
+        print(f"\nGrid has {total} combinations.")
+
+        combos = all_combos
+        if total > MAX_GRID_TRIALS:
+            rnd = random.Random(GRID_SAMPLE_SEED)
+            combos = rnd.sample(all_combos, MAX_GRID_TRIALS)
+            print(f"Sampling {MAX_GRID_TRIALS} combinations from the full grid to limit runtime.")
+
+        print(f"Running grid search over {len(combos)} combinations")
+
+        for i, overrides in enumerate(combos, 1):
+            trial_params = dict(XGB_PARAMS)
+            trial_params.update(overrides)
+
+            model = XGBRegressor(**trial_params)
+            fit_with_early_stopping(
+                model,
+                X_tr, y_tr,
+                X_val, y_val,
+                sample_weight=w_tr,
+                sample_weight_val=w_val,
+                verbose=0
+            )
+
+            y_val_pred = predict_best_iter(model, X_val)
+            metrics = compute_regression_metrics(y_val, y_val_pred)
+            score = hybrid_selection_score(metrics)
+            bi = getattr(model, "best_iteration", None)
+
+            grid_rows.append({
+                "trial": i,
+                **overrides,
+                "hybrid_score": score,
+                "val_overall_mae": metrics["overall_mae"],
+                "val_preterm_mae": metrics["preterm_mae"],
+                "val_term_mae": metrics["term_mae"],
+                "val_overall_rmse": metrics["overall_rmse"],
+                "val_overall_r2": metrics["overall_r2"],
+                "best_iteration": None if bi is None else int(bi),
+            })
+
+            if score < best_val_score:
+                best_val_score = score
+                best_params = trial_params
+                best_val_metrics = metrics
+                best_iteration = bi
+
+            if GRID_VERBOSE_EVERY and (i % GRID_VERBOSE_EVERY == 0):
+                print(
+                    f"[{i}/{len(combos)}] "
+                    f"hybrid={score:.4f} | best_hybrid={best_val_score:.4f} "
+                    f"| overall_mae={metrics['overall_mae']:.4f} "
+                    f"| preterm_mae={metrics['preterm_mae']:.4f} "
+                    f"| term_mae={metrics['term_mae']:.4f} "
+                    f"| overrides={overrides}"
+                )
+
+        pd.DataFrame(grid_rows).sort_values("hybrid_score", ascending=True).to_csv(GRID_SEARCH_OUT_CSV, index=False)
+        print(f"Saved grid search results to: {GRID_SEARCH_OUT_CSV}")
+
+        print("\nBest grid-search params (by HYBRID validation score):")
+        show_keys = list(PARAM_GRID.keys())
+        print({k: best_params[k] for k in show_keys})
+        print(f"Best VAL HYBRID SCORE: {best_val_score:.4f}")
+        print_metrics("BEST_GRID_VAL", best_val_metrics)
+        if best_iteration is not None:
+            print(f"Best model best_iteration: {best_iteration}")
+    else:
+        # No grid search: evaluate base params once
+        model = XGBRegressor(**best_params)
+        fit_with_early_stopping(
+            model,
+            X_tr, y_tr,
+            X_val, y_val,
+            sample_weight=w_tr,
+            sample_weight_val=w_val,
+            verbose=100
+        )
+        y_val_pred = predict_best_iter(model, X_val)
+        best_val_metrics = compute_regression_metrics(y_val, y_val_pred)
+        best_val_score = hybrid_selection_score(best_val_metrics)
+        best_iteration = getattr(model, "best_iteration", None)
+
+
+    print("\nRefitting FINAL model on full development set...")
+
+    X_dev_full_raw = df_dev[num_cols + cat_cols].copy()
+    y_dev_full = df_dev[TARGET_COL].values.astype(np.float64)
+    X_test_raw = df_test[num_cols + cat_cols].copy()
+
+    X_dev_full, [X_test] = prepare_matrices(
+        X_train_raw=X_dev_full_raw,
+        y_train=y_dev_full,
+        other_frames=[X_test_raw],
+        num_cols=num_cols,
+        cat_cols=cat_cols
+    )
+
+    # Recompute weights on full development set using the best weight scheme
+    final_pre_w, final_term_w = fit_preterm_weight_scheme(
+        y_dev_full,
+        power=best_weight_cfg["power"],
+        cap=best_weight_cfg["cap"]
+    )
+    w_dev_full = make_sample_weights(y_dev_full, final_pre_w, final_term_w)
+
+    final_params = dict(best_params)
+    if best_iteration is not None and int(best_iteration) + 1 > 1:
+        final_params["n_estimators"] = int(best_iteration) + 1
+
+    final_model = XGBRegressor(**final_params)
+    final_model.fit(X_dev_full, y_dev_full, sample_weight=w_dev_full)
+
+    y_test_pred = final_model.predict(X_test)
+    test_metrics = compute_regression_metrics(df_test[TARGET_COL].values, y_test_pred)
+    test_score = hybrid_selection_score(test_metrics)
+
+    print("[TEST]")
+    print_metrics("TEST", test_metrics)
+    print(f"TEST HYBRID SCORE: {test_score:.4f}")
+
+
+    if SAVE_TEST_PREDICTIONS:
+        pred_df = pd.DataFrame({
+            "y_true": df_test[TARGET_COL].values.astype(float),
+            "y_pred": y_test_pred.astype(float),
+            "is_preterm_true": (df_test[TARGET_COL].values < PRETERM_THRESHOLD).astype(int),
+        })
+        pred_df.to_csv(TEST_PREDICTIONS_CSV, index=False)
+        print(f"Saved test predictions to: {TEST_PREDICTIONS_CSV}")
+
+    save_plots(df_test[TARGET_COL].values, y_test_pred, out_prefix="xgb_outputs")
+    print("Saved plots: xgb_outputs_hist.png, xgb_outputs_scatter.png")
+
+    if RUN_MISSINGNESS_REPORT:
+        df_for_report = df_test[[TARGET_COL] + num_cols + cat_cols].copy()
+        run_missingness_report(df_for_report, TARGET_COL, out_csv="missingness_vs_target.csv")
+
+
+if __name__ == "__main__":
+    main()

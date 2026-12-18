@@ -1,0 +1,8 @@
+/scratch/arghasre/olson/binary_router.py:255: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /tmp/build_wheels_tmp.3807/python-3.11/torch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  tot += float(loss) * len(r)
+/scratch/arghasre/olson/binary_router.py:255: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /tmp/build_wheels_tmp.3807/python-3.11/torch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  tot += float(loss) * len(r)
+/scratch/arghasre/olson/plots_binary_router.py:112: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
+  fig_.tight_layout(rect=(0, 0, 1, 0.88))

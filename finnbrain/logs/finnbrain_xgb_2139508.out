@@ -1,0 +1,95 @@
+xgboost 3.2.0 | sklearn 1.8.0
+rows 3691, preterm 175 (4.7%), baseline features ['per5_rp1mo', 'per19_8_rp1mo', 'ABMI', 'tupakointi_ra_mo=1', 'tupakointi_ra_mo=2', 'tupakointi_ra_mo=3', 'tupakointi_ra_mo=4']
+
+=== landmark week 14: waves ['GW14'] ===
+  {'all': 3691, 'answered_wave': 2976, 'answered_and_ongoing': 2976, 'excluded_born_by_L': 0, 'dev': 2393, 'dev_preterm': 105, 'test': 583, 'test_preterm': 29, 'n_candidate_features': 117}
+  L14 config 1/20  cv MAE 1.183  AUROC 0.490  (3s)
+  L14 config 2/20  cv MAE 1.182  AUROC 0.488  (2s)
+  L14 config 3/20  cv MAE 1.184  AUROC 0.480  (2s)
+  L14 config 4/20  cv MAE 1.184  AUROC 0.490  (2s)
+  L14 config 5/20  cv MAE 1.186  AUROC 0.481  (2s)
+  L14 config 6/20  cv MAE 1.184  AUROC 0.474  (2s)
+  L14 config 7/20  cv MAE 1.184  AUROC 0.486  (2s)
+  L14 config 8/20  cv MAE 1.185  AUROC 0.501  (2s)
+  L14 config 9/20  cv MAE 1.186  AUROC 0.503  (2s)
+  L14 config 10/20  cv MAE 1.184  AUROC 0.477  (2s)
+  L14 config 11/20  cv MAE 1.184  AUROC 0.484  (2s)
+  L14 config 12/20  cv MAE 1.185  AUROC 0.491  (2s)
+  L14 config 13/20  cv MAE 1.184  AUROC 0.487  (2s)
+  L14 config 14/20  cv MAE 1.184  AUROC 0.491  (2s)
+  L14 config 15/20  cv MAE 1.183  AUROC 0.468  (2s)
+  L14 config 16/20  cv MAE 1.184  AUROC 0.499  (2s)
+  L14 config 17/20  cv MAE 1.185  AUROC 0.482  (1s)
+  L14 config 18/20  cv MAE 1.183  AUROC 0.496  (2s)
+  L14 config 19/20  cv MAE 1.182  AUROC 0.471  (2s)
+  L14 config 20/20  cv MAE 1.184  AUROC 0.493  (2s)
+
+=== landmark week 24: waves ['GW14', 'GW24'] ===
+  {'all': 3691, 'answered_wave': 2727, 'answered_and_ongoing': 2727, 'excluded_born_by_L': 0, 'dev': 2194, 'dev_preterm': 107, 'test': 533, 'test_preterm': 26, 'n_candidate_features': 181}
+  L24 config 1/20  cv MAE 1.198  AUROC 0.507  (3s)
+  L24 config 2/20  cv MAE 1.197  AUROC 0.527  (3s)
+  L24 config 3/20  cv MAE 1.199  AUROC 0.522  (3s)
+  L24 config 4/20  cv MAE 1.198  AUROC 0.518  (3s)
+  L24 config 5/20  cv MAE 1.200  AUROC 0.511  (2s)
+  L24 config 6/20  cv MAE 1.199  AUROC 0.525  (3s)
+  L24 config 7/20  cv MAE 1.200  AUROC 0.523  (3s)
+  L24 config 8/20  cv MAE 1.197  AUROC 0.532  (2s)
+  L24 config 9/20  cv MAE 1.200  AUROC 0.500  (3s)
+  L24 config 10/20  cv MAE 1.196  AUROC 0.519  (2s)
+  L24 config 11/20  cv MAE 1.196  AUROC 0.527  (2s)
+  L24 config 12/20  cv MAE 1.200  AUROC 0.525  (3s)
+  L24 config 13/20  cv MAE 1.198  AUROC 0.517  (2s)
+  L24 config 14/20  cv MAE 1.203  AUROC 0.527  (2s)
+  L24 config 15/20  cv MAE 1.201  AUROC 0.523  (2s)
+  L24 config 16/20  cv MAE 1.196  AUROC 0.508  (3s)
+  L24 config 17/20  cv MAE 1.196  AUROC 0.530  (2s)
+  L24 config 18/20  cv MAE 1.197  AUROC 0.509  (3s)
+  L24 config 19/20  cv MAE 1.198  AUROC 0.515  (3s)
+  L24 config 20/20  cv MAE 1.198  AUROC 0.520  (2s)
+
+=== landmark week 34: waves ['GW14', 'GW24', 'GW34'] ===
+  {'all': 3691, 'answered_wave': 2571, 'answered_and_ongoing': 2561, 'excluded_born_by_L': 10, 'dev': 2058, 'dev_preterm': 66, 'test': 503, 'test_preterm': 16, 'n_candidate_features': 298}
+  L34 config 1/20  cv MAE 1.086  AUROC 0.507  (5s)
+  L34 config 2/20  cv MAE 1.084  AUROC 0.518  (6s)
+  L34 config 3/20  cv MAE 1.081  AUROC 0.537  (6s)
+  L34 config 4/20  cv MAE 1.080  AUROC 0.529  (6s)
+  L34 config 5/20  cv MAE 1.085  AUROC 0.530  (4s)
+  L34 config 6/20  cv MAE 1.082  AUROC 0.519  (5s)
+  L34 config 7/20  cv MAE 1.080  AUROC 0.545  (6s)
+  L34 config 8/20  cv MAE 1.080  AUROC 0.544  (5s)
+  L34 config 9/20  cv MAE 1.085  AUROC 0.498  (5s)
+  L34 config 10/20  cv MAE 1.086  AUROC 0.524  (5s)
+  L34 config 11/20  cv MAE 1.085  AUROC 0.508  (4s)
+  L34 config 12/20  cv MAE 1.082  AUROC 0.522  (6s)
+  L34 config 13/20  cv MAE 1.081  AUROC 0.533  (6s)
+  L34 config 14/20  cv MAE 1.081  AUROC 0.526  (4s)
+  L34 config 15/20  cv MAE 1.082  AUROC 0.517  (4s)
+  L34 config 16/20  cv MAE 1.084  AUROC 0.529  (4s)
+  L34 config 17/20  cv MAE 1.082  AUROC 0.516  (4s)
+  L34 config 18/20  cv MAE 1.081  AUROC 0.539  (6s)
+  L34 config 19/20  cv MAE 1.081  AUROC 0.516  (6s)
+  L34 config 20/20  cv MAE 1.082  AUROC 0.523  (5s)
+
+================ TEST SET (used once) ================
+
+Week 14 model  (test n=583, preterm=29; 106 features)
+  xgboost  MAE 1.232  RMSE 1.676  R2 0.004  MAE-preterm 4.62  MAE-term 1.05  AUROC 0.569  PR-AUC 0.088 (prevalence 0.050)  MAE CI [1.17, 1.30]  AUROC CI [0.44, 0.68]
+  ridge    MAE 1.236  RMSE 1.678  R2 0.001  MAE-preterm 4.61  MAE-term 1.06  AUROC 0.544  PR-AUC 0.110 (prevalence 0.050)  MAE CI [1.17, 1.30]  AUROC CI [0.41, 0.66]
+  median   MAE 1.214  RMSE 1.693  R2 -0.016  MAE-preterm 4.86  MAE-term 1.02  AUROC 0.500  PR-AUC 0.050 (prevalence 0.050)
+  xgboost dev-CV: MAE 1.182  AUROC 0.471
+
+Week 24 model  (test n=533, preterm=26; 169 features)
+  xgboost  MAE 1.181  RMSE 1.520  R2 0.018  MAE-preterm 4.01  MAE-term 1.04  AUROC 0.539  PR-AUC 0.111 (prevalence 0.049)  MAE CI [1.12, 1.24]  AUROC CI [0.42, 0.67]
+  ridge    MAE 1.198  RMSE 1.536  R2 -0.003  MAE-preterm 4.05  MAE-term 1.05  AUROC 0.533  PR-AUC 0.080 (prevalence 0.049)  MAE CI [1.14, 1.26]  AUROC CI [0.40, 0.67]
+  median   MAE 1.174  RMSE 1.547  R2 -0.016  MAE-preterm 4.30  MAE-term 1.01  AUROC 0.500  PR-AUC 0.049 (prevalence 0.049)
+  xgboost dev-CV: MAE 1.196  AUROC 0.527
+
+Week 34 model  (test n=503, preterm=16; 286 features)
+  xgboost  MAE 1.103  RMSE 1.391  R2 0.018  MAE-preterm 3.88  MAE-term 1.01  AUROC 0.470  PR-AUC 0.033 (prevalence 0.032)  MAE CI [1.04, 1.16]  AUROC CI [0.32, 0.62]
+  ridge    MAE 1.108  RMSE 1.396  R2 0.010  MAE-preterm 3.86  MAE-term 1.02  AUROC 0.505  PR-AUC 0.049 (prevalence 0.032)  MAE CI [1.05, 1.16]  AUROC CI [0.34, 0.68]
+  median   MAE 1.108  RMSE 1.406  R2 -0.004  MAE-preterm 3.98  MAE-term 1.01  AUROC 0.500  PR-AUC 0.032 (prevalence 0.032)
+  xgboost dev-CV: MAE 1.080  AUROC 0.544
+  wrote test_pred_vs_true.png / .pdf / .csv
+  wrote feature_importance.png / .pdf / .csv
+
+done in 227s -> results

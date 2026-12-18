@@ -1,0 +1,101 @@
+class,rule,oracle_head,routed_head,n
+preterm,sequential,0,0,14
+preterm,sequential,0,1,21
+preterm,sequential,0,2,1
+preterm,sequential,0,3,0
+preterm,sequential,0,4,0
+preterm,sequential,1,0,1
+preterm,sequential,1,1,4
+preterm,sequential,1,2,0
+preterm,sequential,1,3,0
+preterm,sequential,1,4,0
+preterm,sequential,2,0,0
+preterm,sequential,2,1,0
+preterm,sequential,2,2,0
+preterm,sequential,2,3,0
+preterm,sequential,2,4,0
+preterm,sequential,3,0,1
+preterm,sequential,3,1,0
+preterm,sequential,3,2,0
+preterm,sequential,3,3,0
+preterm,sequential,3,4,0
+preterm,sequential,4,0,1
+preterm,sequential,4,1,0
+preterm,sequential,4,2,0
+preterm,sequential,4,3,0
+preterm,sequential,4,4,0
+preterm,round robin,0,0,0
+preterm,round robin,0,1,19
+preterm,round robin,0,2,16
+preterm,round robin,0,3,1
+preterm,round robin,0,4,0
+preterm,round robin,1,0,0
+preterm,round robin,1,1,4
+preterm,round robin,1,2,1
+preterm,round robin,1,3,0
+preterm,round robin,1,4,0
+preterm,round robin,2,0,0
+preterm,round robin,2,1,0
+preterm,round robin,2,2,0
+preterm,round robin,2,3,0
+preterm,round robin,2,4,0
+preterm,round robin,3,0,0
+preterm,round robin,3,1,0
+preterm,round robin,3,2,1
+preterm,round robin,3,3,0
+preterm,round robin,3,4,0
+preterm,round robin,4,0,0
+preterm,round robin,4,1,0
+preterm,round robin,4,2,1
+preterm,round robin,4,3,0
+preterm,round robin,4,4,0
+term,sequential,0,0,5
+term,sequential,0,1,14
+term,sequential,0,2,0
+term,sequential,0,3,0
+term,sequential,0,4,0
+term,sequential,1,0,10
+term,sequential,1,1,13
+term,sequential,1,2,1
+term,sequential,1,3,0
+term,sequential,1,4,0
+term,sequential,2,0,9
+term,sequential,2,1,11
+term,sequential,2,2,0
+term,sequential,2,3,0
+term,sequential,2,4,0
+term,sequential,3,0,5
+term,sequential,3,1,7
+term,sequential,3,2,0
+term,sequential,3,3,0
+term,sequential,3,4,0
+term,sequential,4,0,8
+term,sequential,4,1,9
+term,sequential,4,2,0
+term,sequential,4,3,0
+term,sequential,4,4,0
+term,round robin,0,0,0
+term,round robin,0,1,8
+term,round robin,0,2,9
+term,round robin,0,3,2
+term,round robin,0,4,0
+term,round robin,1,0,0
+term,round robin,1,1,15
+term,round robin,1,2,6
+term,round robin,1,3,3
+term,round robin,1,4,0
+term,round robin,2,0,0
+term,round robin,2,1,10
+term,round robin,2,2,10
+term,round robin,2,3,0
+term,round robin,2,4,0
+term,round robin,3,0,0
+term,round robin,3,1,5
+term,round robin,3,2,7
+term,round robin,3,3,0
+term,round robin,3,4,0
+term,round robin,4,0,0
+term,round robin,4,1,10
+term,round robin,4,2,7
+term,round robin,4,3,0
+term,round robin,4,4,0

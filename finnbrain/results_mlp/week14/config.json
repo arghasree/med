@@ -1,0 +1,55 @@
+{
+  "data_dir": "../data/FinnBrain_data",
+  "out": "results_mlp/week14",
+  "depths": [
+    1,
+    2,
+    3,
+    4,
+    6
+  ],
+  "widths": [
+    8,
+    16,
+    32,
+    64
+  ],
+  "dropout": 0.2,
+  "weight_decay": 0.001,
+  "lr": 0.001,
+  "batch_size": 128,
+  "max_epochs": 500,
+  "patience": 30,
+  "max_missing": 0.6,
+  "indicator_min": 0.05,
+  "cv_repeats": 3,
+  "final_seeds": 5,
+  "test_size": 0.2,
+  "n_boot": 2000,
+  "seed": 0,
+  "n_jobs": 4,
+  "device": "cuda",
+  "landmark": 14,
+  "flow": {
+    "all": 3691,
+    "answered_week14": 2976,
+    "answered_and_ongoing": 2976,
+    "dev": 2393,
+    "dev_preterm": 105,
+    "test": 583,
+    "test_preterm": 29,
+    "n_candidate_features": 117
+  },
+  "selected": "mlp_d6_w8",
+  "forbidden_columns_checked": [
+    "PE",
+    "RVKOT_YHD",
+    "preterm",
+    "rdiago244"
+  ],
+  "gpu": "NVIDIA L40S",
+  "torch": "2.6.0",
+  "sklearn": "1.5.2",
+  "pandas": "2.2.3",
+  "python": "3.10.13"
+}

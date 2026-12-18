@@ -1,0 +1,188 @@
+{
+  "data": {
+    "n_rows": 135,
+    "n_features": 23,
+    "ga_units": "days",
+    "preterm_threshold": 259.0,
+    "ga_min": 191.0,
+    "ga_max": 292.0,
+    "ga_median": 272.0,
+    "n_preterm": 43,
+    "n_term": 92,
+    "n_from_ptb_file": 43,
+    "n_label_source_mismatch": 0,
+    "label_source_mismatches": []
+  },
+  "partition": "main",
+  "fold": 0,
+  "seed": 0,
+  "fold_source": "reused from results/auc/config.json",
+  "n_train": 108,
+  "n_test": 27,
+  "smoke_settings": {
+    "tau": 0.2,
+    "epochs": 300,
+    "c": 0.2
+  },
+  "criteria": {
+    "planted_max_ratio": 0.8,
+    "planted_min_drop_days": 2.0,
+    "auc_near_half": 0.15,
+    "mae_near_const": 0.25
+  },
+  "results": [
+    {
+      "test": "6. loss unit tests",
+      "pass": true,
+      "detail": "max |vectorised - slow loop| = 1.78e-15 (tol 1e-06)",
+      "payload": {
+        "comparisons": [
+          "1 view tau=0.1: supcon 8.007109357 vs 8.007109357 (d=1.78e-15); rnc 5.847550305 vs 5.847550305 (d=8.88e-16)",
+          "1 view tau=0.5: supcon 2.232159218 vs 2.232159218 (d=0.00e+00); rnc 1.535084196 vs 1.535084196 (d=4.44e-16)",
+          "2 views tau=0.1: supcon 6.000260002 vs 6.000260002 (d=1.78e-15); rnc 5.165255330 vs 5.165255330 (d=1.78e-15)",
+          "2 views tau=0.5: supcon 1.943547880 vs 1.943547880 (d=0.00e+00); rnc 1.586429565 vs 1.586429565 (d=2.22e-16)",
+          "tied ga tau=0.1: supcon 5.644154238 vs 5.644154238 (d=8.88e-16); rnc 3.374634593 vs 3.374634593 (d=8.88e-16)",
+          "tied ga tau=0.5: supcon 1.700394493 vs 1.700394493 (d=2.22e-16); rnc 1.033809198 vs 1.033809198 (d=0.00e+00)"
+        ]
+      }
+    },
+    {
+      "test": "5. leakage asserts",
+      "pass": true,
+      "detail": "55 outer folds all disjoint; scaler saw 108 of 108 train rows; largest encoder input was 108 rows (<= 108 train rows, 165 encoder fits watched)",
+      "payload": {
+        "n_folds": 55,
+        "scaler_rows": 108,
+        "train_rows": 108,
+        "max_encoder_rows": 108,
+        "n_encoder_fits": 165
+      }
+    },
+    {
+      "test": "1. loss decreases",
+      "pass": true,
+      "detail": "all four runs decreased",
+      "payload": {
+        "supcon_aug": {
+          "first": 5.4593353271484375,
+          "last": 5.207408428192139,
+          "min": 5.158841609954834,
+          "mean_first10": 5.419666910171509,
+          "mean_last10": 5.215243291854859,
+          "decreased": true
+        },
+        "supcon_noaug": {
+          "first": 4.762849807739258,
+          "last": 4.122170448303223,
+          "min": 4.122170448303223,
+          "mean_first10": 4.706237697601319,
+          "mean_last10": 4.122201013565063,
+          "decreased": true
+        },
+        "rnc_aug": {
+          "first": 4.509039402008057,
+          "last": 4.328184127807617,
+          "min": 4.277482509613037,
+          "mean_first10": 4.473291492462158,
+          "mean_last10": 4.328640460968018,
+          "decreased": true
+        },
+        "rnc_noaug": {
+          "first": 3.804823160171509,
+          "last": 3.0125651359558105,
+          "min": 3.0125651359558105,
+          "mean_first10": 3.7509380340576173,
+          "mean_last10": 3.0130112409591674,
+          "decreased": true
+        }
+      }
+    },
+    {
+      "test": "2. collapse check",
+      "pass": true,
+      "detail": "no run is 1-2 dimensional",
+      "payload": {
+        "supcon_aug": {
+          "embed_dim": 16,
+          "n_rows": 108,
+          "std_min": 0.0,
+          "std_median": 0.08240115031590997,
+          "std_max": 0.29111889469803204,
+          "std_mean": 0.10626835756052253,
+          "n_dims_std_below_abs": 1,
+          "n_dims_std_below_rel": 1,
+          "n_pca_components_95": 8,
+          "pc1_var_ratio": 0.5599176223088149,
+          "pc2_var_ratio": 0.1611454505139011,
+          "flag_dominant": false
+        },
+        "supcon_noaug": {
+          "embed_dim": 16,
+          "n_rows": 108,
+          "std_min": 0.009751301304637784,
+          "std_median": 0.06114506743090237,
+          "std_max": 0.20507910172234609,
+          "std_mean": 0.08093605046627048,
+          "n_dims_std_below_abs": 0,
+          "n_dims_std_below_rel": 0,
+          "n_pca_components_95": 7,
+          "pc1_var_ratio": 0.42751346494008224,
+          "pc2_var_ratio": 0.25330347833956457,
+          "flag_dominant": false
+        },
+        "rnc_aug": {
+          "embed_dim": 16,
+          "n_rows": 108,
+          "std_min": 0.03537879221088048,
+          "std_median": 0.08634138205509471,
+          "std_max": 0.3523344766606309,
+          "std_mean": 0.11016122875428858,
+          "n_dims_std_below_abs": 0,
+          "n_dims_std_below_rel": 0,
+          "n_pca_components_95": 8,
+          "pc1_var_ratio": 0.532254237439891,
+          "pc2_var_ratio": 0.14266937246526903,
+          "flag_dominant": false
+        },
+        "rnc_noaug": {
+          "embed_dim": 16,
+          "n_rows": 108,
+          "std_min": 0.0,
+          "std_median": 0.10019411010613308,
+          "std_max": 0.199106133631243,
+          "std_mean": 0.09451014260479532,
+          "n_dims_std_below_abs": 1,
+          "n_dims_std_below_rel": 1,
+          "n_pca_components_95": 8,
+          "pc1_var_ratio": 0.34074008524147814,
+          "pc2_var_ratio": 0.25504890065901803,
+          "flag_dominant": false
+        }
+      }
+    },
+    {
+      "test": "3. planted signal",
+      "pass": true,
+      "detail": "RnC+ridge MAE 16.49 d -> 5.85 d with the planted feature (drop 10.64 d, ratio 0.355; needs ratio <= 0.8 and drop >= 2.0 d)",
+      "payload": {
+        "mae_control": 16.49081409391333,
+        "mae_planted": 5.854707815792375,
+        "drop_days": 10.636106278120954,
+        "ratio": 0.3550284287028205,
+        "noise_sd": 0.1
+      }
+    },
+    {
+      "test": "4. shuffled labels",
+      "pass": true,
+      "detail": "router AUC 0.461 (want 0.5 +/- 0.15); soft MAE 17.67 d vs constant 14.98 d (rel diff 0.180, want <= 0.25)",
+      "payload": {
+        "router_auc": 0.46052631578947373,
+        "mae_overall": 17.671085831340562,
+        "constant_mae": 14.981481481481481,
+        "router_balacc": 0.4605263157894737
+      }
+    }
+  ],
+  "elapsed_s": 200.9
+}

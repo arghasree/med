@@ -1,0 +1,10 @@
+stage,head,n_preterm,n_term,n
+test_oracle,0,16,19,35
+test_oracle,1,25,5,30
+test_oracle,2,2,68,70
+test_trueclass,0,43,0,43
+test_trueclass,1,0,56,56
+test_trueclass,2,0,36,36
+test_vae,0,19,28,47
+test_vae,1,12,30,42
+test_vae,2,12,34,46

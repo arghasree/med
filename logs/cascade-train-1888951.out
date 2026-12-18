@@ -1,0 +1,75 @@
+name, memory.total [MiB]
+NVIDIA L40S, 46068 MiB
+torch 2.13.0 cuda True
+device: cuda (NVIDIA L40S)
+[seed 0] fold 0: stage A 589 ep, stage B 264 ep, final win frac [0.487, 0.228, 0.285]
+[seed 0] fold 1: stage A 379 ep, stage B 309 ep, final win frac [0.421, 0.268, 0.31]
+[seed 0] fold 2: stage A 568 ep, stage B 142 ep, final win frac [0.442, 0.242, 0.317]
+[seed 0] fold 3: stage A 543 ep, stage B 66 ep, final win frac [0.479, 0.219, 0.302]
+[seed 0] fold 4: stage A 375 ep, stage B 122 ep, final win frac [0.454, 0.247, 0.3]
+[seed 0] full train: stage A 466 ep, stage B 243 ep
+[gradcheck seed 0 init] PASS slope -0.45 M=8:cos=0.9995 M=64:cos=0.9999 M=512:cos=1.0000 M=4096:cos=1.0000
+[gradcheck seed 0 trained] PASS slope -0.39 M=8:cos=-0.3151 M=64:cos=0.9779 M=512:cos=0.9955 M=4096:cos=0.9997
+[T8 rloo seed 0] oracle 2.34 <= router 4.40 <= worst head 6.22: ok
+[seed 0 rloo] 113 epochs, best val greedy MAE 4.25
+[T8 exact seed 0] oracle 2.34 <= router 4.40 <= worst head 6.22: ok
+[seed 0 exact] 226 epochs, best val greedy MAE 4.25
+[T8 supervised seed 0] oracle 2.34 <= router 4.44 <= worst head 6.22: ok
+[seed 0 supervised] 43 epochs, best val greedy MAE 4.24
+[seed 1] fold 0: stage A 316 ep, stage B 138 ep, final win frac [0.377, 0.261, 0.362]
+[seed 1] fold 1: stage A 260 ep, stage B 55 ep, final win frac [0.513, 0.196, 0.291]
+[seed 1] fold 2: stage A 585 ep, stage B 213 ep, final win frac [0.46, 0.253, 0.287]
+[seed 1] fold 3: stage A 485 ep, stage B 119 ep, final win frac [0.476, 0.216, 0.308]
+[seed 1] fold 4: stage A 507 ep, stage B 175 ep, final win frac [0.509, 0.202, 0.288]
+[seed 1] full train: stage A 564 ep, stage B 67 ep
+[T8 rloo seed 1] oracle 2.70 <= router 4.80 <= worst head 6.79: ok
+[seed 1 rloo] 151 epochs, best val greedy MAE 3.85
+[T8 exact seed 1] oracle 2.70 <= router 4.80 <= worst head 6.79: ok
+[seed 1 exact] 200 epochs, best val greedy MAE 3.85
+[T8 supervised seed 1] oracle 2.70 <= router 4.80 <= worst head 6.79: ok
+[seed 1 supervised] 32 epochs, best val greedy MAE 3.85
+[seed 2] fold 0: stage A 515 ep, stage B 139 ep, final win frac [0.483, 0.229, 0.288]
+[seed 2] fold 1: stage A 440 ep, stage B 109 ep, final win frac [0.46, 0.239, 0.3]
+[seed 2] fold 2: stage A 605 ep, stage B 68 ep, final win frac [0.512, 0.221, 0.267]
+[seed 2] fold 3: stage A 386 ep, stage B 82 ep, final win frac [0.491, 0.221, 0.288]
+[seed 2] fold 4: stage A 494 ep, stage B 69 ep, final win frac [0.472, 0.225, 0.304]
+[seed 2] full train: stage A 518 ep, stage B 100 ep
+[T8 rloo seed 2] oracle 2.54 <= router 4.73 <= worst head 6.67: ok
+[seed 2 rloo] 85 epochs, best val greedy MAE 4.08
+[T8 exact seed 2] oracle 2.54 <= router 4.73 <= worst head 6.67: ok
+[seed 2 exact] 204 epochs, best val greedy MAE 4.08
+[T8 supervised seed 2] oracle 2.54 <= router 4.73 <= worst head 6.67: ok
+[seed 2 supervised] 32 epochs, best val greedy MAE 4.08
+[seed 3] fold 0: stage A 561 ep, stage B 93 ep, final win frac [0.477, 0.227, 0.296]
+[seed 3] fold 1: stage A 601 ep, stage B 354 ep, final win frac [0.473, 0.236, 0.291]
+[seed 3] fold 2: stage A 314 ep, stage B 111 ep, final win frac [0.438, 0.221, 0.342]
+[seed 3] fold 3: stage A 398 ep, stage B 68 ep, final win frac [0.437, 0.232, 0.331]
+[seed 3] fold 4: stage A 819 ep, stage B 111 ep, final win frac [0.499, 0.222, 0.279]
+[seed 3] full train: stage A 450 ep, stage B 154 ep
+[T8 rloo seed 3] oracle 2.48 <= router 4.69 <= worst head 6.64: ok
+[seed 3 rloo] 122 epochs, best val greedy MAE 4.13
+[T8 exact seed 3] oracle 2.48 <= router 4.69 <= worst head 6.64: ok
+[seed 3 exact] 171 epochs, best val greedy MAE 4.13
+[T8 supervised seed 3] oracle 2.48 <= router 4.69 <= worst head 6.64: ok
+[seed 3 supervised] 32 epochs, best val greedy MAE 4.13
+[seed 4] fold 0: stage A 491 ep, stage B 191 ep, final win frac [0.516, 0.216, 0.268]
+[seed 4] fold 1: stage A 506 ep, stage B 225 ep, final win frac [0.481, 0.228, 0.291]
+[seed 4] fold 2: stage A 431 ep, stage B 72 ep, final win frac [0.389, 0.318, 0.293]
+[seed 4] fold 3: stage A 454 ep, stage B 250 ep, final win frac [0.447, 0.264, 0.29]
+[seed 4] fold 4: stage A 321 ep, stage B 418 ep, final win frac [0.49, 0.227, 0.283]
+[seed 4] full train: stage A 391 ep, stage B 127 ep
+[T8 rloo seed 4] oracle 2.55 <= router 4.59 <= worst head 6.45: ok
+[seed 4 rloo] 109 epochs, best val greedy MAE 4.76
+[T8 exact seed 4] oracle 2.55 <= router 4.59 <= worst head 6.45: ok
+[seed 4 exact] 245 epochs, best val greedy MAE 4.76
+[T8 supervised seed 4] oracle 2.55 <= router 4.59 <= worst head 6.45: ok
+[seed 4 supervised] 31 epochs, best val greedy MAE 4.76
+split     method  mae_all_mean  mae_all_std  mae_pre_mean  mae_pre_std  mae_term_mean  mae_term_std
+ test       base          4.31         0.28          4.23         0.36           4.34          0.28
+ test      exact          4.31         0.28          4.23         0.36           4.34          0.28
+ test      head1          6.34         0.79          5.44         0.96           6.72          0.81
+ test      head2          6.07         0.29          6.06         0.50           6.08          0.32
+ test     oracle          2.37         0.22          2.11         0.03           2.47          0.30
+ test       rloo          4.31         0.28          4.23         0.36           4.34          0.28
+ test supervised          4.30         0.28          4.23         0.36           4.32          0.28
+wrote 42 plot files to plots/cascade_v1

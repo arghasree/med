@@ -1,0 +1,97 @@
+rows {'train': {'n': 1900, 'preterm': 70}, 'val': {'n': 476, 'preterm': 18}, 'test': {'n': 581, 'preterm': 27}}; features 112
+full {'train': 0.859, 'val': 0.487, 'test': 0.505} best epochs [13, 10, 5, 10, 8]
+pc2 {'train': 0.618, 'val': 0.557, 'test': 0.531} best epochs [26, 20, 97, 31, 60]
+  wrote decision_boundary_pca_pc2.png / .pdf / .csv
+  wrote decision_boundary_pca_full.png / .pdf / .csv
+  wrote score_distributions.png / .pdf / .csv
+  wrote roc.png / .pdf
+{
+  "full": {
+    "train": {
+      "n": 1900,
+      "n_preterm": 70,
+      "roc_auc": 0.8585870413739266,
+      "average_precision": 0.2968611025933217,
+      "prevalence": 0.03684210526315789,
+      "balanced_accuracy": 0.6272833723653396,
+      "sensitivity": 0.9857142857142858,
+      "specificity": 0.26885245901639343,
+      "tp": 69,
+      "fp": 1338,
+      "tn": 492,
+      "fn": 1
+    },
+    "val": {
+      "n": 476,
+      "n_preterm": 18,
+      "roc_auc": 0.4867782629791363,
+      "average_precision": 0.03857495638468342,
+      "prevalence": 0.037815126050420166,
+      "balanced_accuracy": 0.4632459970887918,
+      "sensitivity": 0.6666666666666666,
+      "specificity": 0.259825327510917,
+      "tp": 12,
+      "fp": 339,
+      "tn": 119,
+      "fn": 6
+    },
+    "test": {
+      "n": 581,
+      "n_preterm": 27,
+      "roc_auc": 0.5049471854526006,
+      "average_precision": 0.050743731716466615,
+      "prevalence": 0.04647160068846816,
+      "balanced_accuracy": 0.4967241609840888,
+      "sensitivity": 0.7407407407407407,
+      "specificity": 0.2527075812274368,
+      "tp": 20,
+      "fp": 414,
+      "tn": 140,
+      "fn": 7
+    }
+  },
+  "pc2": {
+    "train": {
+      "n": 1900,
+      "n_preterm": 70,
+      "roc_auc": 0.6179781420765028,
+      "average_precision": 0.05713666342287853,
+      "prevalence": 0.03684210526315789,
+      "balanced_accuracy": 0.5815768930523029,
+      "sensitivity": 0.6571428571428571,
+      "specificity": 0.5060109289617486,
+      "tp": 46,
+      "fp": 904,
+      "tn": 926,
+      "fn": 24
+    },
+    "val": {
+      "n": 476,
+      "n_preterm": 18,
+      "roc_auc": 0.5573750606501698,
+      "average_precision": 0.050794718210510646,
+      "prevalence": 0.037815126050420166,
+      "balanced_accuracy": 0.5441533236293061,
+      "sensitivity": 0.5555555555555556,
+      "specificity": 0.5327510917030568,
+      "tp": 10,
+      "fp": 214,
+      "tn": 244,
+      "fn": 8
+    },
+    "test": {
+      "n": 581,
+      "n_preterm": 27,
+      "roc_auc": 0.5305522128626822,
+      "average_precision": 0.09132678674723131,
+      "prevalence": 0.04647160068846816,
+      "balanced_accuracy": 0.5539510629763338,
+      "sensitivity": 0.5555555555555556,
+      "specificity": 0.5523465703971119,
+      "tp": 15,
+      "fp": 248,
+      "tn": 306,
+      "fn": 12
+    }
+  }
+}

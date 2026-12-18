@@ -1,0 +1,370 @@
+
+=== week 14: 2393 women (105 preterm), 117 variables -> /scratch/arghasre/olson/finnbrain/results_corr/week14
+  wrote correlation_ranked.png / .pdf / .csv
+  wrote 001_tupakointi_ra_mo=1.png / .pdf / .csv
+  wrote 002_PRAQ5_YHD_rp1mo.png / .pdf / .csv
+  wrote 003_QoL8_rp1mo.png / .pdf / .csv
+  wrote 004_hassle1a_rp1mo.png / .pdf / .csv
+  wrote 005_PRAQ8_YHD_rp1mo.png / .pdf / .csv
+  wrote 006_PRAQ3_YHD_rp1mo.png / .pdf / .csv
+  wrote 007_hassle6b_rp1mo.png / .pdf / .csv
+  wrote 008_EPDS6_rp1mo.png / .pdf / .csv
+  wrote 009_tupakointi_ra_mo=2.png / .pdf / .csv
+  wrote 010_tupakointi_ra_mo=3.png / .pdf / .csv
+  wrote 011_per5_rp1mo.png / .pdf / .csv
+  wrote 012_hassle2a_rp1mo.png / .pdf / .csv
+  wrote 013_PRAQ2_YHD_rp1mo.png / .pdf / .csv
+  wrote 014_TADS21_rp1mo.png / .pdf / .csv
+  wrote 015_PRAQ7_YHD_rp1mo.png / .pdf / .csv
+  wrote 016_QoL1_rp1mo.png / .pdf / .csv
+  wrote 017_EPDS3_rp1mo.png / .pdf / .csv
+  wrote 018_PRAQ6_YHD_rp1mo.png / .pdf / .csv
+  wrote 019_TADS16_rp1mo.png / .pdf / .csv
+  wrote 020_TADS31_rp1mo.png / .pdf / .csv
+  wrote 021_BNSQ10_rp1mo.png / .pdf / .csv
+  wrote 022_EPDS8_rp1mo.png / .pdf / .csv
+  wrote 023_tupakointi_ra_mo=4.png / .pdf / .csv
+  wrote 024_hassle4b_rp1mo.png / .pdf / .csv
+  wrote 025_BNSQ12_rp1mo.png / .pdf / .csv
+  wrote 026_TADS20_rp1mo.png / .pdf / .csv
+  wrote 027_CDrisk8_rp1mo.png / .pdf / .csv
+  wrote 028_per19_8_rp1mo.png / .pdf / .csv
+  wrote 029_CDrisk3_rp1mo.png / .pdf / .csv
+  wrote 030_BNSQ8_rp1mo.png / .pdf / .csv
+  wrote 031_TADS30_rp1mo.png / .pdf / .csv
+  wrote 032_SCL2_rp1mo.png / .pdf / .csv
+  wrote 033_PRAQ1_YHD_rp1mo.png / .pdf / .csv
+  wrote 034_EPDS5_rp1mo.png / .pdf / .csv
+  wrote 035_PRAQ9_YHD_rp1mo.png / .pdf / .csv
+  wrote 036_AIS6_rp1mo.png / .pdf / .csv
+  wrote 037_EPDS10_rp1mo.png / .pdf / .csv
+  wrote 038_PRAQ11_YHD_rp1mo.png / .pdf / .csv
+  wrote 039_CDrisk5_rp1mo.png / .pdf / .csv
+  wrote 040_TADS1_rp1mo.png / .pdf / .csv
+  wrote 041_hassle2b_rp1mo.png / .pdf / .csv
+  wrote 042_PRAQ10_YHD_rp1mo.png / .pdf / .csv
+  wrote 043_EPDS1_rp1mo.png / .pdf / .csv
+  wrote 044_TADS5_rp1mo.png / .pdf / .csv
+  wrote 045_CDrisk7_rp1mo.png / .pdf / .csv
+  wrote 046_BNSQ7_rp1mo.png / .pdf / .csv
+  wrote 047_SCL6_rp1mo.png / .pdf / .csv
+  wrote 048_SCL1_rp1mo.png / .pdf / .csv
+  wrote 049_TADS6_rp1mo.png / .pdf / .csv
+  wrote 050_QoL6_rp1mo.png / .pdf / .csv
+  wrote 051_BNSQ5_rp1mo.png / .pdf / .csv
+  wrote 052_BNSQ3_rp1mo.png / .pdf / .csv
+  wrote 053_TADS41_rp1mo.png / .pdf / .csv
+  wrote 054_QoL3_rp1mo.png / .pdf / .csv
+  wrote 055_TADS42_rp1mo.png / .pdf / .csv
+  wrote 056_hassle5a_rp1mo.png / .pdf / .csv
+  wrote 057_per8_3lk_rp1mo.png / .pdf / .csv
+  wrote 058_hassle3b_rp1mo.png / .pdf / .csv
+  wrote 059_hassle4a_rp1mo.png / .pdf / .csv
+  wrote 060_BNSQ9_rp1mo.png / .pdf / .csv
+  wrote 061_SCL9_rp1mo.png / .pdf / .csv
+  wrote 062_SCL3_rp1mo.png / .pdf / .csv
+  wrote 063_TADS9_rp1mo.png / .pdf / .csv
+  wrote 064_per18_rp1mo.png / .pdf / .csv
+  wrote 065_TADS33_rp1mo.png / .pdf / .csv
+  wrote 066_TADS26_rp1mo.png / .pdf / .csv
+  wrote 067_EPDS7_rp1mo.png / .pdf / .csv
+  wrote 068_BNSQ23_rp1mo.png / .pdf / .csv
+  wrote 069_PRAQ4_YHD_rp1mo.png / .pdf / .csv
+  wrote 070_BNSQ16_rp1mo.png / .pdf / .csv
+  wrote 071_SCL10_rp1mo.png / .pdf / .csv
+  wrote 072_SCL7_rp1mo.png / .pdf / .csv
+  wrote 073_SCL8_rp1mo.png / .pdf / .csv
+  wrote 074_AIS7_rp1mo.png / .pdf / .csv
+  wrote 075_per17_rp1mo.png / .pdf / .csv
+  wrote 076_TADS40_rp1mo.png / .pdf / .csv
+  wrote 077_QoL7_rp1mo.png / .pdf / .csv
+  wrote 078_CDrisk1_rp1mo.png / .pdf / .csv
+  wrote 079_TADS32_rp1mo.png / .pdf / .csv
+  wrote 080_TADS10_rp1mo.png / .pdf / .csv
+  wrote 081_BNSQ18_rp1mo.png / .pdf / .csv
+  wrote 082_TADS22_rp1mo.png / .pdf / .csv
+  wrote 083_SCL4_rp1mo.png / .pdf / .csv
+  wrote 084_BNSQ4_rp1mo.png / .pdf / .csv
+  wrote 085_hassle1b_rp1mo.png / .pdf / .csv
+  wrote 086_TADS14_rp1mo.png / .pdf / .csv
+  wrote 087_TADS8_rp1mo.png / .pdf / .csv
+  wrote 088_BNSQ11_rp1mo.png / .pdf / .csv
+  wrote 089_BNSQ22_rp1mo.png / .pdf / .csv
+  wrote 090_CDrisk2_rp1mo.png / .pdf / .csv
+  wrote 091_CDrisk4_rp1mo.png / .pdf / .csv
+  wrote 092_TADS25_rp1mo.png / .pdf / .csv
+  wrote 093_BNSQ6_rp1mo.png / .pdf / .csv
+  wrote 094_QoL5_rp1mo.png / .pdf / .csv
+  wrote 095_hassle6a_rp1mo.png / .pdf / .csv
+  wrote 096_CDrisk6_rp1mo.png / .pdf / .csv
+  wrote 097_BNSQ21_rp1mo.png / .pdf / .csv
+  wrote 098_CDrisk9_rp1mo.png / .pdf / .csv
+  wrote 099_AIS4_rp1mo.png / .pdf / .csv
+  wrote 100_EPDS2_rp1mo.png / .pdf / .csv
+  wrote 101_TADS13_rp1mo.png / .pdf / .csv
+  wrote 102_per15_rp1mo.png / .pdf / .csv
+  wrote 103_QoL4_rp1mo.png / .pdf / .csv
+  wrote 104_per16_rp1mo.png / .pdf / .csv
+  wrote 105_hassle5b_rp1mo.png / .pdf / .csv
+  wrote 106_BNSQ15a_rp1mo.png / .pdf / .csv
+  wrote 107_CDrisk10_rp1mo.png / .pdf / .csv
+  wrote 108_TADS24_rp1mo.png / .pdf / .csv
+  wrote 109_TADS12_rp1mo.png / .pdf / .csv
+  wrote 110_SCL5_rp1mo.png / .pdf / .csv
+  wrote 111_BNSQ17_rp1mo.png / .pdf / .csv
+  wrote 112_EPDS4_rp1mo.png / .pdf / .csv
+  wrote 113_EPDS9_rp1mo.png / .pdf / .csv
+  wrote 114_BNSQ1_rp1mo.png / .pdf / .csv
+  wrote 115_QoL2_rp1mo.png / .pdf / .csv
+  wrote 116_ABMI.png / .pdf / .csv
+  wrote 117_hassle3a_rp1mo.png / .pdf / .csv
+ rank            feature    n  n_unique  spearman  spearman_p  pearson  pearson_p  spearman_q_bh
+    1 tupakointi_ra_mo=1 2393         2   -0.0773      0.0002  -0.0547     0.0074         0.0180
+    2    PRAQ5_YHD_rp1mo  481         5   -0.0712      0.1190  -0.0279     0.5409         0.8744
+    3         QoL8_rp1mo 2378         5   -0.0661      0.0012  -0.0486     0.0179         0.0731
+    4     hassle1a_rp1mo 2327         4   -0.0594      0.0041  -0.0441     0.0335         0.1609
+    5    PRAQ8_YHD_rp1mo  472         5   -0.0573      0.2140  -0.0446     0.3332         0.9272
+    6    PRAQ3_YHD_rp1mo  481         5   -0.0547      0.2313  -0.0682     0.1350         0.9434
+    7     hassle6b_rp1mo 2308         4    0.0537      0.0098   0.0421     0.0432         0.1994
+    8        EPDS6_rp1mo 2384         4   -0.0525      0.0104  -0.0433     0.0343         0.1994
+    9 tupakointi_ra_mo=2 2393         2    0.0523      0.0104   0.0297     0.1470         0.1994
+   10 tupakointi_ra_mo=3 2393         2    0.0514      0.0119   0.0459     0.0248         0.1994
+   11         per5_rp1mo 2382         2   -0.0502      0.0142  -0.0097     0.6374         0.2081
+   12     hassle2a_rp1mo 2324         4   -0.0481      0.0204  -0.0363     0.0800         0.2658
+   13    PRAQ2_YHD_rp1mo  482         5   -0.0438      0.3368  -0.0320     0.4831         0.9608
+   14       TADS21_rp1mo 2362         5   -0.0415      0.0438  -0.0303     0.1404         0.5126
+   15    PRAQ7_YHD_rp1mo  480         5   -0.0364      0.4265  -0.0343     0.4533         0.9608
+variables with BH q < 0.05: 1; skipped (n < 30 or constant): 0
+
+=== week 24: 2194 women (107 preterm), 71 variables -> /scratch/arghasre/olson/finnbrain/results_corr/week24
+  wrote correlation_ranked.png / .pdf / .csv
+  wrote 001_tupakointi_ra_mo=1.png / .pdf / .csv
+  wrote 002_BNSQ3_rp2mo.png / .pdf / .csv
+  wrote 003_SCL4_rp2mo.png / .pdf / .csv
+  wrote 004_per5_rp1mo.png / .pdf / .csv
+  wrote 005_PRAQ10_YHD_rp2mo.png / .pdf / .csv
+  wrote 006_tupakointi_ra_mo=2.png / .pdf / .csv
+  wrote 007_tupakointi_ra_mo=3.png / .pdf / .csv
+  wrote 008_PRAQ11_YHD_rp2mo.png / .pdf / .csv
+  wrote 009_BNSQ4_rp2mo.png / .pdf / .csv
+  wrote 010_hassle6b_rp2mo.png / .pdf / .csv
+  wrote 011_PRAQ4_YHD_rp2mo.png / .pdf / .csv
+  wrote 012_hassle6a_rp2mo.png / .pdf / .csv
+  wrote 013_BNSQ22_rp2mo.png / .pdf / .csv
+  wrote 014_AIS6_rp2mo.png / .pdf / .csv
+  wrote 015_SCL5_rp2mo.png / .pdf / .csv
+  wrote 016_hassle2a_rp2mo.png / .pdf / .csv
+  wrote 017_SCL10_rp2mo.png / .pdf / .csv
+  wrote 018_PRAQ9_YHD_rp2mo.png / .pdf / .csv
+  wrote 019_EPDS6_rp2mo.png / .pdf / .csv
+  wrote 020_SCL3_rp2mo.png / .pdf / .csv
+  wrote 021_BNSQ23_rp2mo.png / .pdf / .csv
+  wrote 022_EPDS7_rp2mo.png / .pdf / .csv
+  wrote 023_BNSQ7_rp2mo.png / .pdf / .csv
+  wrote 024_SCL6_rp2mo.png / .pdf / .csv
+  wrote 025_PRAQ7_YHD_rp2mo.png / .pdf / .csv
+  wrote 026_PRAQ3_YHD_rp2mo.png / .pdf / .csv
+  wrote 027_EPDS4_rp2mo.png / .pdf / .csv
+  wrote 028_BNSQ1_rp2mo.png / .pdf / .csv
+  wrote 029_per19_8_rp1mo.png / .pdf / .csv
+  wrote 030_BNSQ15a_rp2mo.png / .pdf / .csv
+  wrote 031_SCL7_rp2mo.png / .pdf / .csv
+  wrote 032_EPDS2_rp2mo.png / .pdf / .csv
+  wrote 033_BNSQ6_rp2mo.png / .pdf / .csv
+  wrote 034_PRAQ1_YHD_rp2mo.png / .pdf / .csv
+  wrote 035_EPDS3_rp2mo.png / .pdf / .csv
+  wrote 036_PRAQ8_YHD_rp2mo.png / .pdf / .csv
+  wrote 037_EPDS8_rp2mo.png / .pdf / .csv
+  wrote 038_BNSQ9_rp2mo.png / .pdf / .csv
+  wrote 039_hassle5b_rp2mo.png / .pdf / .csv
+  wrote 040_SCL2_rp2mo.png / .pdf / .csv
+  wrote 041_BNSQ17_rp2mo.png / .pdf / .csv
+  wrote 042_SCL9_rp2mo.png / .pdf / .csv
+  wrote 043_hassle4b_rp2mo.png / .pdf / .csv
+  wrote 044_EPDS9_rp2mo.png / .pdf / .csv
+  wrote 045_SCL8_rp2mo.png / .pdf / .csv
+  wrote 046_BNSQ21_rp2mo.png / .pdf / .csv
+  wrote 047_ABMI.png / .pdf / .csv
+  wrote 048_BNSQ11_rp2mo.png / .pdf / .csv
+  wrote 049_EPDS1_rp2mo.png / .pdf / .csv
+  wrote 050_BNSQ10_rp2mo.png / .pdf / .csv
+  wrote 051_BNSQ16_rp2mo.png / .pdf / .csv
+  wrote 052_SCL1_rp2mo.png / .pdf / .csv
+  wrote 053_AIS7_rp2mo.png / .pdf / .csv
+  wrote 054_hassle1b_rp2mo.png / .pdf / .csv
+  wrote 055_BNSQ18_rp2mo.png / .pdf / .csv
+  wrote 056_hassle4a_rp2mo.png / .pdf / .csv
+  wrote 057_BNSQ8_rp2mo.png / .pdf / .csv
+  wrote 058_hassle1a_rp2mo.png / .pdf / .csv
+  wrote 059_PRAQ5_YHD_rp2mo.png / .pdf / .csv
+  wrote 060_BNSQ12_rp2mo.png / .pdf / .csv
+  wrote 061_AIS4_rp2mo.png / .pdf / .csv
+  wrote 062_hassle3b_rp2mo.png / .pdf / .csv
+  wrote 063_hassle5a_rp2mo.png / .pdf / .csv
+  wrote 064_PRAQ2_YHD_rp2mo.png / .pdf / .csv
+  wrote 065_hassle2b_rp2mo.png / .pdf / .csv
+  wrote 066_hassle3a_rp2mo.png / .pdf / .csv
+  wrote 067_BNSQ5_rp2mo.png / .pdf / .csv
+  wrote 068_PRAQ6_YHD_rp2mo.png / .pdf / .csv
+  wrote 069_EPDS10_rp2mo.png / .pdf / .csv
+  wrote 070_EPDS5_rp2mo.png / .pdf / .csv
+ rank            feature    n  n_unique  spearman  spearman_p  pearson  pearson_p  spearman_q_bh
+    1 tupakointi_ra_mo=1 2194         2   -0.0635      0.0029  -0.0435     0.0416         0.2055
+    2        BNSQ3_rp2mo 2187         5   -0.0511      0.0169  -0.0518     0.0153         0.3691
+    3         SCL4_rp2mo 2180         5   -0.0498      0.0201  -0.0459     0.0320         0.3691
+    4         per5_rp1mo 2086         2   -0.0476      0.0298  -0.0025     0.9085         0.3691
+    5   PRAQ10_YHD_rp2mo 2187         5    0.0454      0.0339   0.0327     0.1260         0.3691
+    6 tupakointi_ra_mo=2 2194         2    0.0434      0.0419   0.0231     0.2797         0.3691
+    7 tupakointi_ra_mo=3 2194         2    0.0434      0.0420   0.0380     0.0748         0.3691
+    8   PRAQ11_YHD_rp2mo 2188         5    0.0432      0.0431   0.0338     0.1136         0.3691
+    9        BNSQ4_rp2mo 2182         5   -0.0416      0.0521  -0.0461     0.0315         0.3691
+   10     hassle6b_rp2mo 2091         4    0.0408      0.0619   0.0338     0.1225         0.3691
+   11    PRAQ4_YHD_rp2mo 2184         5    0.0406      0.0581   0.0363     0.0903         0.3691
+   12     hassle6a_rp2mo 2126         4   -0.0403      0.0633  -0.0326     0.1325         0.3691
+   13       BNSQ22_rp2mo 1476         5   -0.0383      0.1410  -0.0454     0.0815         0.6579
+   14         AIS6_rp2mo 2020         4   -0.0360      0.1057  -0.0404     0.0691         0.5503
+   15         SCL5_rp2mo 2179         5   -0.0342      0.1101  -0.0404     0.0596         0.5503
+variables with BH q < 0.05: 0; skipped (n < 30 or constant): 1
+
+=== week 34: 2058 women (66 preterm), 124 variables -> /scratch/arghasre/olson/finnbrain/results_corr/week34
+  wrote correlation_ranked.png / .pdf / .csv
+  wrote 001_BNSQ4_rp3mo.png / .pdf / .csv
+  wrote 002_Etap23_rp3mo.png / .pdf / .csv
+  wrote 003_hassle2a_rp3mo.png / .pdf / .csv
+  wrote 004_hassle6a_rp3mo.png / .pdf / .csv
+  wrote 005_QoL2_rp3mo.png / .pdf / .csv
+  wrote 006_RDAS6_rp3mo.png / .pdf / .csv
+  wrote 007_tupakointi_ra_mo=1.png / .pdf / .csv
+  wrote 008_per5_rp1mo.png / .pdf / .csv
+  wrote 009_hassle1a_rp3mo.png / .pdf / .csv
+  wrote 010_BNSQ9_rp3mo.png / .pdf / .csv
+  wrote 011_BNSQ3_rp3mo.png / .pdf / .csv
+  wrote 012_BNSQ7_rp3mo.png / .pdf / .csv
+  wrote 013_SCL5_rp3mo.png / .pdf / .csv
+  wrote 014_RDAS3_rp3mo.png / .pdf / .csv
+  wrote 015_tupakointi_ra_mo=2.png / .pdf / .csv
+  wrote 016_BNSQ12_rp3mo.png / .pdf / .csv
+  wrote 017_Etap22_rp3mo.png / .pdf / .csv
+  wrote 018_tupakointi_ra_mo=3.png / .pdf / .csv
+  wrote 019_EPDS8_rp3mo.png / .pdf / .csv
+  wrote 020_Etap20_rp3mo.png / .pdf / .csv
+  wrote 021_EPDS2_rp3mo.png / .pdf / .csv
+  wrote 022_hassle4b_rp3mo.png / .pdf / .csv
+  wrote 023_QoL5_rp3mo.png / .pdf / .csv
+  wrote 024_Etap10_rp3mo.png / .pdf / .csv
+  wrote 025_RDAS10_rp3mo.png / .pdf / .csv
+  wrote 026_BNSQ6_rp3mo.png / .pdf / .csv
+  wrote 027_RDAS5_rp3mo.png / .pdf / .csv
+  wrote 028_EPDS4_rp3mo.png / .pdf / .csv
+  wrote 029_SCL3_rp3mo.png / .pdf / .csv
+  wrote 030_QoL3_rp3mo.png / .pdf / .csv
+  wrote 031_Etap14_rp3mo.png / .pdf / .csv
+  wrote 032_Etap18_rp3mo.png / .pdf / .csv
+  wrote 033_PRAQ11_YHD_rp3mo.png / .pdf / .csv
+  wrote 034_RDAS13_rp3mo.png / .pdf / .csv
+  wrote 035_BNSQ5_rp3mo.png / .pdf / .csv
+  wrote 036_PRAQ1_YHD_rp3mo.png / .pdf / .csv
+  wrote 037_PRAQ9_YHD_rp3mo.png / .pdf / .csv
+  wrote 038_hassle3b_rp3mo.png / .pdf / .csv
+  wrote 039_BNSQ21_rp3mo.png / .pdf / .csv
+  wrote 040_BNSQ17_rp3mo.png / .pdf / .csv
+  wrote 041_Etap21_rp3mo.png / .pdf / .csv
+  wrote 042_QoL1_rp3mo.png / .pdf / .csv
+  wrote 043_SCL6_rp3mo.png / .pdf / .csv
+  wrote 044_QoL6_rp3mo.png / .pdf / .csv
+  wrote 045_AIS6_rp3mo.png / .pdf / .csv
+  wrote 046_AIS4_rp3mo.png / .pdf / .csv
+  wrote 047_Etap6_rp3mo.png / .pdf / .csv
+  wrote 048_Etap17_rp3mo.png / .pdf / .csv
+  wrote 049_BNSQ10_rp3mo.png / .pdf / .csv
+  wrote 050_QoL8_rp3mo.png / .pdf / .csv
+  wrote 051_Etap1_rp3mo.png / .pdf / .csv
+  wrote 052_SCL4_rp3mo.png / .pdf / .csv
+  wrote 053_Etap2_rp3mo.png / .pdf / .csv
+  wrote 054_PRAQ8_YHD_rp3mo.png / .pdf / .csv
+  wrote 055_hassle3a_rp3mo.png / .pdf / .csv
+  wrote 056_PRAQ4_YHD_rp3mo.png / .pdf / .csv
+  wrote 057_Etap9_rp3mo.png / .pdf / .csv
+  wrote 058_EPDS10_rp3mo.png / .pdf / .csv
+  wrote 059_RDAS8_rp3mo.png / .pdf / .csv
+  wrote 060_RDAS11_rp3mo.png / .pdf / .csv
+  wrote 061_hassle2b_rp3mo.png / .pdf / .csv
+  wrote 062_AIS8_rp3mo.png / .pdf / .csv
+  wrote 063_BNSQ16_rp3mo.png / .pdf / .csv
+  wrote 064_Etap8_rp3mo.png / .pdf / .csv
+  wrote 065_PRAQ10_YHD_rp3mo.png / .pdf / .csv
+  wrote 066_Etap7_rp3mo.png / .pdf / .csv
+  wrote 067_EPDS1_rp3mo.png / .pdf / .csv
+  wrote 068_EPDS5_rp3mo.png / .pdf / .csv
+  wrote 069_RDAS9_rp3mo.png / .pdf / .csv
+  wrote 070_Etap16_rp3mo.png / .pdf / .csv
+  wrote 071_hassle1b_rp3mo.png / .pdf / .csv
+  wrote 072_PRAQ2_YHD_rp3mo.png / .pdf / .csv
+  wrote 073_ABMI.png / .pdf / .csv
+  wrote 074_BNSQ23_rp3mo.png / .pdf / .csv
+  wrote 075_hassle4a_rp3mo.png / .pdf / .csv
+  wrote 076_Etap24_rp3mo.png / .pdf / .csv
+  wrote 077_RDAS4_rp3mo.png / .pdf / .csv
+  wrote 078_SCL10_rp3mo.png / .pdf / .csv
+  wrote 079_BNSQ15a_rp3mo.png / .pdf / .csv
+  wrote 080_AIS7_rp3mo.png / .pdf / .csv
+  wrote 081_Etap5_rp3mo.png / .pdf / .csv
+  wrote 082_EPDS3_rp3mo.png / .pdf / .csv
+  wrote 083_SCL2_rp3mo.png / .pdf / .csv
+  wrote 084_SCL8_rp3mo.png / .pdf / .csv
+  wrote 085_Etap12_rp3mo.png / .pdf / .csv
+  wrote 086_EPDS6_rp3mo.png / .pdf / .csv
+  wrote 087_AIS5_rp3mo.png / .pdf / .csv
+  wrote 088_QoL4_rp3mo.png / .pdf / .csv
+  wrote 089_QoL7_rp3mo.png / .pdf / .csv
+  wrote 090_hassle6b_rp3mo.png / .pdf / .csv
+  wrote 091_BNSQ22_rp3mo.png / .pdf / .csv
+  wrote 092_PRAQ3_YHD_rp3mo.png / .pdf / .csv
+  wrote 093_Etap13_rp3mo.png / .pdf / .csv
+  wrote 094_Etap19_rp3mo.png / .pdf / .csv
+  wrote 095_AIS1_rp3mo.png / .pdf / .csv
+  wrote 096_EPDS7_rp3mo.png / .pdf / .csv
+  wrote 097_Etap25_rp3mo.png / .pdf / .csv
+  wrote 098_Etap3_rp3mo.png / .pdf / .csv
+  wrote 099_BNSQ11_rp3mo.png / .pdf / .csv
+  wrote 100_hassle5b_rp3mo.png / .pdf / .csv
+  wrote 101_AIS2_rp3mo.png / .pdf / .csv
+  wrote 102_PRAQ6_YHD_rp3mo.png / .pdf / .csv
+  wrote 103_hassle5a_rp3mo.png / .pdf / .csv
+  wrote 104_EPDS9_rp3mo.png / .pdf / .csv
+  wrote 105_PRAQ5_YHD_rp3mo.png / .pdf / .csv
+  wrote 106_Etap11_rp3mo.png / .pdf / .csv
+  wrote 107_SCL7_rp3mo.png / .pdf / .csv
+  wrote 108_RDAS15_rp3mo.png / .pdf / .csv
+  wrote 109_per19_8_rp1mo.png / .pdf / .csv
+  wrote 110_Etap4_rp3mo.png / .pdf / .csv
+  wrote 111_SCL9_rp3mo.png / .pdf / .csv
+  wrote 112_AIS3_rp3mo.png / .pdf / .csv
+  wrote 113_Etap15_rp3mo.png / .pdf / .csv
+  wrote 114_RDAS14_rp3mo.png / .pdf / .csv
+  wrote 115_SCL1_rp3mo.png / .pdf / .csv
+  wrote 116_BNSQ8_rp3mo.png / .pdf / .csv
+  wrote 117_RDAS12_rp3mo.png / .pdf / .csv
+  wrote 118_BNSQ18_rp3mo.png / .pdf / .csv
+  wrote 119_BNSQ1_rp3mo.png / .pdf / .csv
+  wrote 120_RDAS2_rp3mo.png / .pdf / .csv
+  wrote 121_RDAS7_rp3mo.png / .pdf / .csv
+  wrote 122_PRAQ7_YHD_rp3mo.png / .pdf / .csv
+  wrote 123_RDAS1_rp3mo.png / .pdf / .csv
+ rank            feature    n  n_unique  spearman  spearman_p  pearson  pearson_p  spearman_q_bh
+    1        BNSQ4_rp3mo 2050         5   -0.0962      0.0000  -0.0924     0.0000         0.0016
+    2       Etap23_rp3mo 1955         6   -0.0912      0.0001  -0.0967     0.0000         0.0033
+    3     hassle2a_rp3mo 1996         4   -0.0786      0.0004  -0.0790     0.0004         0.0181
+    4     hassle6a_rp3mo 2001         4   -0.0708      0.0015  -0.0657     0.0033         0.0422
+    5         QoL2_rp3mo 2049         5    0.0692      0.0017   0.0650     0.0033         0.0422
+    6        RDAS6_rp3mo 2007         6    0.0627      0.0050   0.0575     0.0099         0.0883
+    7 tupakointi_ra_mo=1 2058         2   -0.0618      0.0050  -0.0503     0.0224         0.0883
+    8         per5_rp1mo 1968         2   -0.0565      0.0122  -0.0404     0.0732         0.1717
+    9     hassle1a_rp3mo 2002         4   -0.0558      0.0126  -0.0424     0.0576         0.1717
+   10        BNSQ9_rp3mo 2045         5    0.0515      0.0199   0.0544     0.0138         0.2452
+   11        BNSQ3_rp3mo 2051         5   -0.0468      0.0339  -0.0462     0.0363         0.3517
+   12        BNSQ7_rp3mo 2052         5   -0.0467      0.0343  -0.0700     0.0015         0.3517
+   13         SCL5_rp3mo 2040         5   -0.0435      0.0492  -0.0393     0.0762         0.3928
+   14        RDAS3_rp3mo 2011         6    0.0435      0.0510   0.0468     0.0360         0.3928
+   15 tupakointi_ra_mo=2 2058         2    0.0435      0.0485   0.0292     0.1847         0.3928
+variables with BH q < 0.05: 5; skipped (n < 30 or constant): 1

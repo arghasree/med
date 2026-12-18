@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/scratch/arghasre/olson/finnbrain/scratch_checks/inspect_items14.py", line 2, in <module>
+    import numpy as np, pandas as pd
+ModuleNotFoundError: No module named 'numpy'

@@ -1,0 +1,43 @@
+{
+  "n_rows": 425,
+  "models": [
+    "mlp_64x4",
+    "mlp_512x1",
+    "mlp_128x1",
+    "mlp_16x2",
+    "mlp_64x2",
+    "mlp_128x4",
+    "mlp_16x4",
+    "mlp_512x2",
+    "median",
+    "mlp_128x2",
+    "mlp_64x1",
+    "mlp_512x4",
+    "mlp_8x2",
+    "mlp_16x1",
+    "mlp_8x1",
+    "mean",
+    "mlp_8x4"
+  ],
+  "metrics": [
+    "rmse",
+    "mae",
+    "medae",
+    "r2",
+    "bias",
+    "abs_bias"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_folds": 5,
+  "comparison_metric": "mae",
+  "lower_is_better": true,
+  "task": "regression",
+  "n_train_median": 91.0,
+  "n_val_median": 27.0
+}

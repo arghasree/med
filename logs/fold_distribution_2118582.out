@@ -1,0 +1,40 @@
+rows 135, hold-out 27 (9 preterm), 55 training sets; hold-out rows inside each training set: min 17, max 26
+part 1 statistics done (20s)
+C2ST and hold-out models done (126s)
+part 2 done (130s)
+
+== hold-out vs training sets (disjoint view, 55 sets) ==
+  mean_abs_smd   median 0.196  range [0.157, 0.246]   sets with null p<0.05: 3
+  mean_tvd       median 0.096  range [0.085, 0.110]   sets with null p<0.05: 1
+  ga_w1          median 3.412  range [2.385, 4.296]   sets with null p<0.05: 5
+  c2st_auc       median 0.541  range [0.458, 0.620]   sets with null p<0.05: 1
+  features with BH q<0.05 (any set): 3
+
+== is the hold-out split itself unusual? (vs random stratified 27-row splits) ==
+  mean_abs_smd   0.198   p = 0.245
+  max_abs_smd    0.501   p = 0.255
+  mean_tvd       0.094   p = 0.382
+  ga_w1          3.389   p = 0.648
+  c2st_auc       0.511   p = 0.378
+
+== training sets vs each other (mean |SMD|) ==
+  same partition   observed median 0.054  null median 0.051  pairs with p<0.05: 5/110
+  cross partition  observed median 0.047  null median 0.044  pairs with p<0.05: 98/1375
+
+== shift vs hold-out performance (Spearman, 55 dependent sets) ==
+shift_metric      metric    rho     p  n
+mean_abs_smd holdout_auc  0.240 0.078 55
+mean_abs_smd holdout_mae  0.274 0.043 55
+       ga_w1 holdout_auc -0.089 0.516 55
+       ga_w1 holdout_mae  0.418 0.001 55
+    c2st_auc holdout_auc  0.310 0.021 55
+    c2st_auc holdout_mae -0.037 0.790 55
+  hold-out AUC across sets: 0.488-0.636;  MAE 14.6-17.4 days
+  wrote holdout_vs_train_smd_heatmap.png / .pdf / .csv
+  wrote feature_means_holdout_vs_train.png / .pdf / .csv
+  wrote holdout_vs_train_null_bands.png / .pdf / .csv
+  wrote train_pairwise_smd_heatmap.png / .pdf / .csv
+  wrote train_pairwise_vs_null.png / .pdf / .csv
+  wrote shift_vs_holdout_performance.png / .pdf / .csv
+
+done in 142s -> results/fold_distribution

@@ -1,0 +1,27 @@
+n=135  features=23  ga units=days  threshold=259
+ga range [191, 292]  median 272
+preterm by ga: 43  term: 92  rows from PTB_ED_Large.csv: 43
+ga-derived label agrees with source file on every row.
+partitions: 11 (reused from results/auc/config.json)
+smoke fold: partition main fold 0, 108 train / 27 test (8 preterm in test), seed 0
+
+[PASS] 6. loss unit tests: max |vectorised - slow loop| = 1.78e-15 (tol 1e-06)
+[PASS] 5. leakage asserts: 55 outer folds all disjoint; scaler saw 108 of 108 train rows; largest encoder input was 108 rows (<= 108 train rows, 165 encoder fits watched)
+
+    supcon_aug     first 5.4593  last 5.2074  min 5.1588  mean10 5.4197 -> 5.2152
+    supcon_aug     std [0.0000, 0.2911] median 0.0824  near-zero dims 1/16 abs, 1/16 rel  PCA-95 8 comps (pc1 0.560)
+    supcon_noaug   first 4.7628  last 4.1222  min 4.1222  mean10 4.7062 -> 4.1222
+    supcon_noaug   std [0.0098, 0.2051] median 0.0611  near-zero dims 0/16 abs, 0/16 rel  PCA-95 7 comps (pc1 0.428)
+    rnc_aug        first 4.5090  last 4.3282  min 4.2775  mean10 4.4733 -> 4.3286
+    rnc_aug        std [0.0354, 0.3523] median 0.0863  near-zero dims 0/16 abs, 0/16 rel  PCA-95 8 comps (pc1 0.532)
+    rnc_noaug      first 3.8048  last 3.0126  min 3.0126  mean10 3.7509 -> 3.0130
+    rnc_noaug      std [0.0000, 0.1991] median 0.1002  near-zero dims 1/16 abs, 1/16 rel  PCA-95 8 comps (pc1 0.341)
+[PASS] 1. loss decreases: all four runs decreased
+[PASS] 2. collapse check: no run is 1-2 dimensional
+
+[PASS] 3. planted signal: RnC+ridge MAE 16.49 d -> 5.85 d with the planted feature (drop 10.64 d, ratio 0.355; needs ratio <= 0.8 and drop >= 2.0 d)
+[PASS] 4. shuffled labels: router AUC 0.461 (want 0.5 +/- 0.15); soft MAE 17.67 d vs constant 14.98 d (rel diff 0.180, want <= 0.25)
+
+ALL SMOKE TESTS PASSED  (201s)  -> results/contrastive/smoke/smoke_results.json
+
+STOP HERE. Read the numbers above before running run_full.py.

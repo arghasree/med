@@ -1,0 +1,31 @@
+name, memory.total [MiB]
+NVIDIA L40S, 46068 MiB
+torch 2.13.0 cuda True
+device: cuda (NVIDIA L40S)
+PASS  test_P1_shapes_and_shared_trunk
+PASS  test_P2_path_probs_sum_to_one
+PASS  test_P3_gae_by_hand
+/scratch/arghasre/olson/cascade_router_ppo/ppo.py:116: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /tmp/build_wheels_tmp.3807/python-3.11/torch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  st["pg_loss"].append(float(pg)); st["v_loss"].append(float(vl)); st["ent"].append(float(ent))
+PASS  test_P4_planted_winner
+PASS  test_P5_feature_dependent_winner
+PASS  test_P6_other_modes_and_batch_extremes
+PASS  test_P7_determinism
+device: cuda (NVIDIA L40S)
+actor-critic: depth 3 x width 16; modes ['ppo', 'rloo']
+[T8 ppo seed 0] oracle 14.32 <= router 16.21 <= worst head 19.03: ok
+[seed 0 ppo] 4 epochs, best val greedy MAE 13.20
+[T8 rloo seed 0] oracle 14.32 <= router 16.21 <= worst head 19.03: ok
+[seed 0 rloo] 4 epochs, best val greedy MAE 13.20
+split method  mae_all_mean  mae_all_std  mae_pre_mean  mae_pre_std  mae_term_mean  mae_term_std
+ test   base         13.56          NaN         16.91          NaN          12.17           NaN
+ test  head1         16.48          NaN         13.73          NaN          17.62           NaN
+ test  head2         12.18          NaN         22.49          NaN           7.91           NaN
+ test oracle          8.21          NaN         11.43          NaN           6.87           NaN
+ test    ppo         12.18          NaN         22.49          NaN           7.91           NaN
+ test   rloo         12.18          NaN         22.49          NaN           7.91           NaN
+wrote 46 plot files to /tmp/tmp3ot0waul/plots/e2e
+PASS  test_P8_end_to_end_run
+
+8/8 passed

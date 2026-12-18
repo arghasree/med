@@ -1,0 +1,188 @@
+(BGD_venv) arghasre@rack09-14:~/scratch/olson$ python logreg_router.py --out results/logreg     --omega 1.5 --ratio 1.5 --softness 7     --features latent --C 1.0 --sweep     --folds-from results/weighted/config.json
+n=135  features=23  preterm share=0.319  tau=259 d
+base: mlp_8x2, omega=1.5, R=1.5 (a=1.2, b=0.8, q=0.40), s=7 d
+router: logistic regression on latent features, C=1, class_weight=none
+blend:  yhat = (1 - p) * f_base + p * f_head1,  p = P(term), f_base = base, f_head1 = head 1
+
+fold 0: 1 head(s), router AUC 0.822 (alt 0.908), mean p 0.74, blend moves the base 19.5 d on average, 16 rows across tau (+13 / -3)  |  acc base 0.481 head1 0.704 avg 0.630 -> soft 0.852  |  MAE base 19.3 -> soft 16.5
+fold 1: 2 head(s), router AUC 0.743 (alt 0.829), mean p 0.62, blend moves the base 13.7 d on average, 16 rows across tau (+12 / -4)  |  acc base 0.370 head1 0.704 avg 0.704 -> soft 0.667  |  MAE base 24.0 -> soft 16.7
+fold 2: 2 head(s), router AUC 0.685 (alt 0.698), mean p 0.63, blend moves the base 13.9 d on average, 15 rows across tau (+11 / -4)  |  acc base 0.370 head1 0.667 avg 0.667 -> soft 0.630  |  MAE base 23.9 -> soft 18.0
+fold 3: 2 head(s), router AUC 0.630 (alt 0.691), mean p 0.69, blend moves the base 13.6 d on average, 12 rows across tau (+8 / -4)  |  acc base 0.481 head1 0.667 avg 0.667 -> soft 0.630  |  MAE base 20.3 -> soft 15.8
+fold 4: 1 head(s), router AUC 0.667 (alt 0.907), mean p 0.68, blend moves the base 19.2 d on average, 20 rows across tau (+16 / -4)  |  acc base 0.296 head1 0.704 avg 0.704 -> soft 0.741  |  MAE base 24.0 -> soft 14.4
+
+sweep: 5 C x 11 T x 5 folds -> logreg_sweep.csv
+
+total 4s -> results/logreg
+
+mean over the 5 held-out folds:
+      system  accuracy  sensitivity  specificity    mae  mae_preterm  mae_term    bias  wloss
+         avg     0.674        0.608        0.708 16.876       21.367    14.691  -2.657 17.421
+        base     0.400        0.911        0.163 22.322       14.427    25.965 -15.214 18.891
+class_oracle     0.963        0.911        0.989  9.848       14.427     7.605   1.364 10.904
+        hard     0.689        0.347        0.847 17.379       28.691    12.003   3.228 19.856
+       head1     0.689        0.047        0.989 16.214       34.376     7.605   9.900 20.919
+      margin     0.652        0.633        0.665 19.071       22.832    17.120  -3.026 19.416
+      oracle     0.941        0.886        0.968  8.771       12.997     6.719   0.597  9.610
+   p_flipped     0.437        0.678        0.327 19.517       20.851    18.828  -6.118 19.054
+      routed     0.726        0.256        0.945 15.729       30.355     8.828   5.219 18.949
+        soft     0.704        0.469        0.815 16.283       24.526    12.318   0.803 17.913
+    soft_alt     0.733        0.419        0.881 15.410       24.329    11.142   1.127 17.174
+
+router: held-out AUC 0.708, Brier 0.199, mean p(term) 0.67
+read the table in this order: `avg` is the control - if `soft` does not beat it, the logistic regression is contributing nothing and the gain is two models averaged. `hard` isolates what the SOFTNESS is worth. `p_flipped` is the orientation check - if it wins, the weight belongs on the other model. `class_oracle` is the ceiling for this router in this orientation, `oracle` for the cascade.
+
+next: python plots_logreg.py --dir results/logreg
+(BGD_venv) arghasre@rack09-14:~/scratch/olson$ python plots_logreg.py --dir results/logreg --fold 0
+  wrote l1_system_compare.png / .pdf / .csv
+  wrote l2_router_quality.png / .pdf / .csv
+  wrote l3_weight_dist.png / .pdf / .csv
+  wrote l4_blend_anatomy.png / .pdf / .csv
+  wrote l5_pred_vs_true.png / .pdf / .csv
+  wrote l6_temperature.png / .pdf / .csv
+  wrote l7_gain_decomposition.png / .pdf / .csv
+  wrote l8_coefficients.png / .pdf / .csv
+  wrote l9_latent_map.png / .pdf / .csv
+  wrote l10_subgroup.png / .pdf / .csv
+
+held-out mean of 5 folds:
+  f_base  (base model)               MAE  22.32 d   accuracy 0.400
+  f_head1  (head 1)                  MAE  16.21 d   accuracy 0.689
+  avg  (p = 0.5, control)            MAE  16.88 d   accuracy 0.674
+  hard switch  (p > 0.5 -> head 1)   MAE  17.38 d   accuracy 0.689
+  soft blend  (new)                  MAE  16.28 d   accuracy 0.704
+  soft, other feature space          MAE  15.41 d   accuracy 0.733
+  p on the other model (check)       MAE  19.52 d   accuracy 0.437
+  margin router                      MAE  19.07 d   accuracy 0.652
+  trust region                       MAE  15.73 d   accuracy 0.726
+  true-label blend (ceiling)         MAE   9.85 d   accuracy 0.963
+  best head per row (ceiling)        MAE   8.77 d   accuracy 0.941
+
+router AUC 0.709   figures -> results/logreg/figures
+(BGD_venv) arghasre@rack09-14:~/scratch/olson$ python plot_w8_cell.py --dir results/logreg --cells base soft \
+    --no-neutral --name logreg_pred_vs_true
+  wrote logreg_pred_vs_true.png / .pdf / .csv -> results/logreg/figures
+(BGD_venv) arghasre@rack09-14:~/scratch/olson$ python logreg_router.py --out results/logreg_raw \
+    --omega 1.5 --ratio 1.5 --softness 7 \
+    --features raw --C 1.0 --sweep \
+    --folds-from results/weighted/config.json
+n=135  features=23  preterm share=0.319  tau=259 d
+base: mlp_8x2, omega=1.5, R=1.5 (a=1.2, b=0.8, q=0.40), s=7 d
+router: logistic regression on raw features, C=1, class_weight=none
+blend:  yhat = (1 - p) * f_base + p * f_head1,  p = P(term), f_base = base, f_head1 = head 1
+
+fold 0: 1 head(s), router AUC 0.908 (alt 0.822), mean p 0.74, blend moves the base 19.3 d on average, 18 rows across tau (+13 / -5)  |  acc base 0.481 head1 0.704 avg 0.630 -> soft 0.778  |  MAE base 19.3 -> soft 15.2
+fold 1: 2 head(s), router AUC 0.829 (alt 0.743), mean p 0.60, blend moves the base 13.5 d on average, 17 rows across tau (+13 / -4)  |  acc base 0.370 head1 0.704 avg 0.704 -> soft 0.704  |  MAE base 24.0 -> soft 16.0
+fold 2: 2 head(s), router AUC 0.698 (alt 0.685), mean p 0.65, blend moves the base 14.7 d on average, 16 rows across tau (+13 / -3)  |  acc base 0.370 head1 0.667 avg 0.667 -> soft 0.741  |  MAE base 23.9 -> soft 17.7
+fold 3: 2 head(s), router AUC 0.691 (alt 0.630), mean p 0.73, blend moves the base 15.1 d on average, 14 rows across tau (+10 / -4)  |  acc base 0.481 head1 0.667 avg 0.667 -> soft 0.704  |  MAE base 20.3 -> soft 15.0
+fold 4: 1 head(s), router AUC 0.907 (alt 0.667), mean p 0.68, blend moves the base 19.1 d on average, 22 rows across tau (+17 / -5)  |  acc base 0.296 head1 0.704 avg 0.704 -> soft 0.741  |  MAE base 24.0 -> soft 13.2
+
+sweep: 5 C x 11 T x 5 folds -> logreg_sweep.csv
+
+total 4s -> results/logreg_raw
+
+mean over the 5 held-out folds:
+      system  accuracy  sensitivity  specificity    mae  mae_preterm  mae_term    bias  wloss
+         avg     0.674        0.608        0.708 16.876       21.367    14.691  -2.657 17.421
+        base     0.400        0.911        0.163 22.322       14.427    25.965 -15.214 18.891
+class_oracle     0.963        0.911        0.989  9.848       14.427     7.605   1.364 10.904
+        hard     0.733        0.347        0.913 15.916       28.815     9.827   4.848 18.866
+       head1     0.689        0.047        0.989 16.214       34.376     7.605   9.900 20.919
+      margin     0.652        0.633        0.665 19.071       22.832    17.120  -3.026 19.416
+      oracle     0.941        0.886        0.968  8.771       12.997     6.719   0.597  9.610
+   p_flipped     0.415        0.561        0.348 20.119       21.226    19.546  -6.442 19.586
+      routed     0.726        0.256        0.945 15.729       30.355     8.828   5.219 18.949
+        soft     0.733        0.419        0.881 15.410       24.329    11.142   1.127 17.174
+    soft_alt     0.704        0.469        0.815 16.283       24.526    12.318   0.803 17.913
+
+router: held-out AUC 0.801, Brier 0.172, mean p(term) 0.68
+read the table in this order: `avg` is the control - if `soft` does not beat it, the logistic regression is contributing nothing and the gain is two models averaged. `hard` isolates what the SOFTNESS is worth. `p_flipped` is the orientation check - if it wins, the weight belongs on the other model. `class_oracle` is the ceiling for this router in this orientation, `oracle` for the cascade.
+
+next: python plots_logreg.py --dir results/logreg_raw
+(BGD_venv) arghasre@rack09-14:~/scratch/olson$ python plots_logreg.py --dir results/logreg_raw --fold 0\
+> 
+  wrote l1_system_compare.png / .pdf / .csv
+  wrote l2_router_quality.png / .pdf / .csv
+  wrote l3_weight_dist.png / .pdf / .csv
+  wrote l4_blend_anatomy.png / .pdf / .csv
+  wrote l5_pred_vs_true.png / .pdf / .csv
+  wrote l6_temperature.png / .pdf / .csv
+  wrote l7_gain_decomposition.png / .pdf / .csv
+  wrote l8_coefficients.png / .pdf / .csv
+  wrote l9_latent_map.png / .pdf / .csv
+  wrote l10_subgroup.png / .pdf / .csv
+
+held-out mean of 5 folds:
+  f_base  (base model)               MAE  22.32 d   accuracy 0.400
+  f_head1  (head 1)                  MAE  16.21 d   accuracy 0.689
+  avg  (p = 0.5, control)            MAE  16.88 d   accuracy 0.674
+  hard switch  (p > 0.5 -> head 1)   MAE  15.92 d   accuracy 0.733
+  soft blend  (new)                  MAE  15.41 d   accuracy 0.733
+  soft, other feature space          MAE  16.28 d   accuracy 0.704
+  p on the other model (check)       MAE  20.12 d   accuracy 0.415
+  margin router                      MAE  19.07 d   accuracy 0.652
+  trust region                       MAE  15.73 d   accuracy 0.726
+  true-label blend (ceiling)         MAE   9.85 d   accuracy 0.963
+  best head per row (ceiling)        MAE   8.77 d   accuracy 0.941
+
+router AUC 0.807   figures -> results/logreg_raw/figures
+(BGD_venv) arghasre@rack09-14:~/scratch/olson$ python logreg_router.py --out results/logreg_balanced \
+    --omega 1.5 --ratio 1.5 --softness 7 \
+    --features latent --C 1.0 --class-weight balanced \
+    --folds-from results/weighted/config.json
+n=135  features=23  preterm share=0.319  tau=259 d
+base: mlp_8x2, omega=1.5, R=1.5 (a=1.2, b=0.8, q=0.40), s=7 d
+router: logistic regression on latent features, C=1, class_weight=balanced
+blend:  yhat = (1 - p) * f_base + p * f_head1,  p = P(term), f_base = base, f_head1 = head 1
+
+fold 0: 1 head(s), router AUC 0.822 (alt 0.882), mean p 0.61, blend moves the base 16.3 d on average, 14 rows across tau (+11 / -3)  |  acc base 0.481 head1 0.704 avg 0.630 -> soft 0.778  |  MAE base 19.3 -> soft 16.4
+fold 1: 2 head(s), router AUC 0.750 (alt 0.829), mean p 0.50, blend moves the base 10.6 d on average, 12 rows across tau (+10 / -2)  |  acc base 0.370 head1 0.704 avg 0.704 -> soft 0.667  |  MAE base 24.0 -> soft 18.1
+fold 2: 2 head(s), router AUC 0.685 (alt 0.698), mean p 0.50, blend moves the base 10.7 d on average, 12 rows across tau (+10 / -2)  |  acc base 0.370 head1 0.667 avg 0.667 -> soft 0.667  |  MAE base 23.9 -> soft 19.0
+fold 3: 2 head(s), router AUC 0.623 (alt 0.698), mean p 0.57, blend moves the base 10.5 d on average, 8 rows across tau (+6 / -2)  |  acc base 0.481 head1 0.667 avg 0.667 -> soft 0.630  |  MAE base 20.3 -> soft 16.4
+fold 4: 1 head(s), router AUC 0.648 (alt 0.889), mean p 0.53, blend moves the base 15.0 d on average, 19 rows across tau (+15 / -4)  |  acc base 0.296 head1 0.704 avg 0.704 -> soft 0.704  |  MAE base 24.0 -> soft 16.0
+
+total 4s -> results/logreg_balanced
+
+mean over the 5 held-out folds:
+      system  accuracy  sensitivity  specificity    mae  mae_preterm  mae_term    bias  wloss
+         avg     0.674        0.608        0.708 16.876       21.367    14.691  -2.657 17.421
+        base     0.400        0.911        0.163 22.322       14.427    25.965 -15.214 18.891
+class_oracle     0.963        0.911        0.989  9.848       14.427     7.605   1.364 10.904
+        hard     0.674        0.631        0.695 17.860       22.579    15.555  -1.742 18.567
+       head1     0.689        0.047        0.989 16.214       34.376     7.605   9.900 20.919
+      margin     0.652        0.633        0.665 19.071       22.832    17.120  -3.026 19.416
+      oracle     0.941        0.886        0.968  8.771       12.997     6.719   0.597  9.610
+   p_flipped     0.630        0.358        0.765 18.346       24.149    15.560  -2.752 19.043
+      routed     0.726        0.256        0.945 15.729       30.355     8.828   5.219 18.949
+        soft     0.689        0.608        0.728 17.184       21.942    14.860  -2.562 17.735
+    soft_alt     0.733        0.611        0.794 16.159       21.556    13.546  -2.194 16.842
+
+router: held-out AUC 0.704, Brier 0.228, mean p(term) 0.54
+read the table in this order: `avg` is the control - if `soft` does not beat it, the logistic regression is contributing nothing and the gain is two models averaged. `hard` isolates what the SOFTNESS is worth. `p_flipped` is the orientation check - if it wins, the weight belongs on the other model. `class_oracle` is the ceiling for this router in this orientation, `oracle` for the cascade.
+
+next: python plots_logreg.py --dir results/logreg_balanced
+(BGD_venv) arghasre@rack09-14:~/scratch/olson$ python plots_logreg.py --dir results/logreg_balanced
+  wrote l1_system_compare.png / .pdf / .csv
+  wrote l2_router_quality.png / .pdf / .csv
+  wrote l3_weight_dist.png / .pdf / .csv
+  wrote l4_blend_anatomy.png / .pdf / .csv
+  wrote l5_pred_vs_true.png / .pdf / .csv
+  (no logreg_sweep.csv - rerun logreg_router.py with --sweep for l6)
+  wrote l7_gain_decomposition.png / .pdf / .csv
+  wrote l8_coefficients.png / .pdf / .csv
+  wrote l9_latent_map.png / .pdf / .csv
+  wrote l10_subgroup.png / .pdf / .csv
+
+held-out mean of 5 folds:
+  f_base  (base model)               MAE  22.32 d   accuracy 0.400
+  f_head1  (head 1)                  MAE  16.21 d   accuracy 0.689
+  avg  (p = 0.5, control)            MAE  16.88 d   accuracy 0.674
+  hard switch  (p > 0.5 -> head 1)   MAE  17.86 d   accuracy 0.674
+  soft blend  (new)                  MAE  17.18 d   accuracy 0.689
+  soft, other feature space          MAE  16.16 d   accuracy 0.733
+  p on the other model (check)       MAE  18.35 d   accuracy 0.630
+  margin router                      MAE  19.07 d   accuracy 0.652
+  trust region                       MAE  15.73 d   accuracy 0.726
+  true-label blend (ceiling)         MAE   9.85 d   accuracy 0.963
+  best head per row (ceiling)        MAE   8.77 d   accuracy 0.941
+
+router AUC 0.706   figures -> results/logreg_balanced/figures

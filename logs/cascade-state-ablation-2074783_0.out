@@ -1,0 +1,99 @@
+name, memory.total [MiB]
+NVIDIA L40S, 46068 MiB
+torch 2.13.0 cuda True
+device: cuda (NVIDIA L40S)
+[seed 0] fold 0: stage A 147 ep, stage B 332 ep, final win frac [0.246, 0.174, 0.58]
+[seed 0] fold 1: stage A 114 ep, stage B 276 ep, final win frac [0.159, 0.217, 0.623]
+[seed 0] fold 2: stage A 79 ep, stage B 449 ep, final win frac [0.129, 0.243, 0.629]
+[seed 0] fold 3: stage A 121 ep, stage B 500 ep, final win frac [0.286, 0.143, 0.571]
+[seed 0] fold 4: stage A 88 ep, stage B 436 ep, final win frac [0.157, 0.229, 0.614]
+[seed 0] full train: stage A 75 ep, stage B 384 ep
+[gradcheck seed 0 init] PASS slope -0.56 M=8:cos=0.9984 M=64:cos=0.9999 M=512:cos=1.0000 M=4096:cos=1.0000
+[gradcheck seed 0 init IS eps=0.5] PASS slope -0.55 M=8:cos=0.9972 M=64:cos=0.9998 M=512:cos=1.0000 M=4096:cos=1.0000
+[gradcheck seed 0 init IS eps=1.0] PASS slope -0.57 M=8:cos=0.9957 M=64:cos=0.9996 M=512:cos=1.0000 M=4096:cos=1.0000
+[gradcheck seed 0 trained] PASS slope -0.46 M=8:cos=0.9988 M=64:cos=0.9998 M=512:cos=1.0000 M=4096:cos=1.0000
+[T8 rloo seed 0] oracle 7.38 <= router 15.12 <= worst head 28.78: ok
+[seed 0 rloo] 38 epochs, best val greedy MAE (after exploration) 14.95
+[T8 exact seed 0] oracle 7.38 <= router 15.26 <= worst head 28.78: ok
+[seed 0 exact] 39 epochs, best val greedy MAE (after exploration) 15.19
+[T8 supervised seed 0] oracle 7.38 <= router 16.19 <= worst head 28.78: ok
+[seed 0 supervised] 41 epochs, best val greedy MAE (after exploration) 16.02
+[T8 rloo_explore seed 0] oracle 7.38 <= router 11.61 <= worst head 28.78: ok
+[seed 0 rloo_explore] 197 epochs, best val greedy MAE (after exploration) 15.93
+[T8 exact_entropy seed 0] oracle 7.38 <= router 11.11 <= worst head 28.78: ok
+[seed 0 exact_entropy] 203 epochs, best val greedy MAE (after exploration) 15.93
+[seed 1] fold 0: stage A 195 ep, stage B 500 ep, final win frac [0.145, 0.29, 0.565]
+[seed 1] fold 1: stage A 123 ep, stage B 282 ep, final win frac [0.174, 0.217, 0.609]
+[seed 1] fold 2: stage A 222 ep, stage B 246 ep, final win frac [0.186, 0.2, 0.614]
+[seed 1] fold 3: stage A 51 ep, stage B 311 ep, final win frac [0.114, 0.243, 0.643]
+[seed 1] fold 4: stage A 124 ep, stage B 420 ep, final win frac [0.171, 0.214, 0.614]
+[seed 1] full train: stage A 114 ep, stage B 363 ep
+[T8 rloo seed 1] oracle 7.59 <= router 12.09 <= worst head 23.61: ok
+[seed 1 rloo] 118 epochs, best val greedy MAE (after exploration) 16.28
+[T8 exact seed 1] oracle 7.59 <= router 9.29 <= worst head 23.61: ok
+[seed 1 exact] 208 epochs, best val greedy MAE (after exploration) 14.88
+[T8 supervised seed 1] oracle 7.59 <= router 14.21 <= worst head 23.61: ok
+[seed 1 supervised] 39 epochs, best val greedy MAE (after exploration) 14.68
+[T8 rloo_explore seed 1] oracle 7.59 <= router 9.50 <= worst head 23.61: ok
+[seed 1 rloo_explore] 227 epochs, best val greedy MAE (after exploration) 14.88
+[T8 exact_entropy seed 1] oracle 7.59 <= router 8.43 <= worst head 23.61: ok
+[seed 1 exact_entropy] 500 epochs, best val greedy MAE (after exploration) 14.88
+[seed 2] fold 0: stage A 213 ep, stage B 428 ep, final win frac [0.159, 0.261, 0.58]
+[seed 2] fold 1: stage A 202 ep, stage B 329 ep, final win frac [0.232, 0.174, 0.594]
+[seed 2] fold 2: stage A 73 ep, stage B 449 ep, final win frac [0.086, 0.243, 0.671]
+[seed 2] fold 3: stage A 216 ep, stage B 492 ep, final win frac [0.286, 0.186, 0.529]
+[seed 2] fold 4: stage A 269 ep, stage B 352 ep, final win frac [0.3, 0.243, 0.457]
+[seed 2] full train: stage A 72 ep, stage B 360 ep
+[T8 rloo seed 2] oracle 10.27 <= router 14.06 <= worst head 26.00: ok
+[seed 2 rloo] 100 epochs, best val greedy MAE (after exploration) 14.72
+[T8 exact seed 2] oracle 10.27 <= router 15.69 <= worst head 26.00: ok
+[seed 2 exact] 36 epochs, best val greedy MAE (after exploration) 16.25
+[T8 supervised seed 2] oracle 10.27 <= router 10.82 <= worst head 26.00: ok
+[seed 2 supervised] 340 epochs, best val greedy MAE (after exploration) 15.03
+[T8 rloo_explore seed 2] oracle 10.27 <= router 12.04 <= worst head 26.00: ok
+[seed 2 rloo_explore] 194 epochs, best val greedy MAE (after exploration) 15.76
+[T8 exact_entropy seed 2] oracle 10.27 <= router 11.33 <= worst head 26.00: ok
+[seed 2 exact_entropy] 181 epochs, best val greedy MAE (after exploration) 16.58
+[seed 3] fold 0: stage A 89 ep, stage B 500 ep, final win frac [0.116, 0.232, 0.652]
+[seed 3] fold 1: stage A 68 ep, stage B 500 ep, final win frac [0.13, 0.275, 0.594]
+[seed 3] fold 2: stage A 149 ep, stage B 441 ep, final win frac [0.157, 0.2, 0.643]
+[seed 3] fold 3: stage A 111 ep, stage B 431 ep, final win frac [0.171, 0.214, 0.614]
+[seed 3] fold 4: stage A 139 ep, stage B 500 ep, final win frac [0.2, 0.157, 0.643]
+[seed 3] full train: stage A 55 ep, stage B 458 ep
+[T8 rloo seed 3] oracle 7.37 <= router 14.78 <= worst head 26.33: ok
+[seed 3 rloo] 32 epochs, best val greedy MAE (after exploration) 15.33
+[T8 exact seed 3] oracle 7.37 <= router 15.15 <= worst head 26.33: ok
+[seed 3 exact] 31 epochs, best val greedy MAE (after exploration) 15.18
+[T8 supervised seed 3] oracle 7.37 <= router 14.12 <= worst head 26.33: ok
+[seed 3 supervised] 45 epochs, best val greedy MAE (after exploration) 14.72
+[T8 rloo_explore seed 3] oracle 7.37 <= router 11.48 <= worst head 26.33: ok
+[seed 3 rloo_explore] 184 epochs, best val greedy MAE (after exploration) 16.07
+[T8 exact_entropy seed 3] oracle 7.37 <= router 11.16 <= worst head 26.33: ok
+[seed 3 exact_entropy] 189 epochs, best val greedy MAE (after exploration) 16.07
+[seed 4] fold 0: stage A 79 ep, stage B 318 ep, final win frac [0.116, 0.232, 0.652]
+[seed 4] fold 1: stage A 101 ep, stage B 500 ep, final win frac [0.087, 0.275, 0.638]
+[seed 4] fold 2: stage A 206 ep, stage B 500 ep, final win frac [0.2, 0.229, 0.571]
+[seed 4] fold 3: stage A 185 ep, stage B 500 ep, final win frac [0.343, 0.186, 0.471]
+[seed 4] fold 4: stage A 84 ep, stage B 500 ep, final win frac [0.129, 0.214, 0.657]
+[seed 4] full train: stage A 104 ep, stage B 295 ep
+[T8 rloo seed 4] oracle 7.60 <= router 13.19 <= worst head 26.82: ok
+[seed 4 rloo] 76 epochs, best val greedy MAE (after exploration) 13.40
+[T8 exact seed 4] oracle 7.60 <= router 13.19 <= worst head 26.82: ok
+[seed 4 exact] 75 epochs, best val greedy MAE (after exploration) 13.40
+[T8 supervised seed 4] oracle 7.60 <= router 14.20 <= worst head 26.82: ok
+[seed 4 supervised] 40 epochs, best val greedy MAE (after exploration) 15.40
+[T8 rloo_explore seed 4] oracle 7.60 <= router 11.77 <= worst head 26.82: ok
+[seed 4 rloo_explore] 182 epochs, best val greedy MAE (after exploration) 14.14
+[T8 exact_entropy seed 4] oracle 7.60 <= router 11.62 <= worst head 26.82: ok
+[seed 4 exact_entropy] 209 epochs, best val greedy MAE (after exploration) 14.69
+split        method  mae_all_mean  mae_all_std  mae_pre_mean  mae_pre_std  mae_term_mean  mae_term_std
+ test          base         19.82         0.74         17.69         1.46          20.88          1.25
+ test         exact         17.39         1.50         28.11         0.91          12.04          2.55
+ test exact_entropy         18.95         1.25         27.91         2.40          14.47          2.55
+ test         head1         28.33         1.15          8.52         1.57          38.23          2.19
+ test         head2         15.84         0.88         34.08         3.76           6.72          0.89
+ test        oracle          6.84         0.35          7.08         0.97           6.72          0.89
+ test          rloo         17.26         0.89         28.28         2.73          11.74          2.23
+ test  rloo_explore         17.92         1.27         27.76         1.13          13.00          2.12
+ test    supervised         17.88         1.63         27.25         1.73          13.19          2.67
+wrote 48 plot files to plots/ablation_real_v2_state_zeros

@@ -1,0 +1,81 @@
+router,oracle_head,selected_head,n
+logit_scores_x (reference),0,0,0
+logit_scores_x (reference),0,1,1
+logit_scores_x (reference),0,2,2
+logit_scores_x (reference),0,3,0
+logit_scores_x (reference),1,0,0
+logit_scores_x (reference),1,1,6
+logit_scores_x (reference),1,2,21
+logit_scores_x (reference),1,3,4
+logit_scores_x (reference),2,0,0
+logit_scores_x (reference),2,1,11
+logit_scores_x (reference),2,2,74
+logit_scores_x (reference),2,3,1
+logit_scores_x (reference),3,0,0
+logit_scores_x (reference),3,1,7
+logit_scores_x (reference),3,2,6
+logit_scores_x (reference),3,3,2
+"A  hard, no emb",0,0,0
+"A  hard, no emb",0,1,0
+"A  hard, no emb",0,2,3
+"A  hard, no emb",0,3,0
+"A  hard, no emb",1,0,0
+"A  hard, no emb",1,1,0
+"A  hard, no emb",1,2,29
+"A  hard, no emb",1,3,2
+"A  hard, no emb",2,0,0
+"A  hard, no emb",2,1,4
+"A  hard, no emb",2,2,72
+"A  hard, no emb",2,3,10
+"A  hard, no emb",3,0,0
+"A  hard, no emb",3,1,0
+"A  hard, no emb",3,2,13
+"A  hard, no emb",3,3,2
+"B  hard, emb",0,0,0
+"B  hard, emb",0,1,0
+"B  hard, emb",0,2,3
+"B  hard, emb",0,3,0
+"B  hard, emb",1,0,0
+"B  hard, emb",1,1,1
+"B  hard, emb",1,2,30
+"B  hard, emb",1,3,0
+"B  hard, emb",2,0,0
+"B  hard, emb",2,1,5
+"B  hard, emb",2,2,81
+"B  hard, emb",2,3,0
+"B  hard, emb",3,0,0
+"B  hard, emb",3,1,0
+"B  hard, emb",3,2,15
+"B  hard, emb",3,3,0
+"C  soft, no emb",0,0,0
+"C  soft, no emb",0,1,0
+"C  soft, no emb",0,2,3
+"C  soft, no emb",0,3,0
+"C  soft, no emb",1,0,0
+"C  soft, no emb",1,1,0
+"C  soft, no emb",1,2,30
+"C  soft, no emb",1,3,1
+"C  soft, no emb",2,0,0
+"C  soft, no emb",2,1,3
+"C  soft, no emb",2,2,76
+"C  soft, no emb",2,3,7
+"C  soft, no emb",3,0,0
+"C  soft, no emb",3,1,0
+"C  soft, no emb",3,2,14
+"C  soft, no emb",3,3,1
+"D  soft, emb",0,0,0
+"D  soft, emb",0,1,0
+"D  soft, emb",0,2,3
+"D  soft, emb",0,3,0
+"D  soft, emb",1,0,0
+"D  soft, emb",1,1,1
+"D  soft, emb",1,2,30
+"D  soft, emb",1,3,0
+"D  soft, emb",2,0,0
+"D  soft, emb",2,1,5
+"D  soft, emb",2,2,81
+"D  soft, emb",2,3,0
+"D  soft, emb",3,0,0
+"D  soft, emb",3,1,0
+"D  soft, emb",3,2,15
+"D  soft, emb",3,3,0

@@ -1,0 +1,151 @@
+(BGD_venv) arghasre@rack01-05:~/scratch/olson$ python cascade_last_layer.py --out results/cascade \
+    --omega 1.5 --ratio 1.5 --softness 7 \
+    --distance nn --radius-pct 95 \
+    --folds-from results/weighted/config.json
+n=135  features=23  preterm share=0.319  tau=259 d
+base: mlp_8x2, omega=1.5, R=1.5 (a=1.2, b=0.8, q=0.40), s=7 d
+heads: delta on weight+bias, lr=0.01, <= 500 epochs, <= 10 stages
+router: trust region, d = nn, r = p95 within-domain x 1, latent std, tiebreak nearest, base is the default
+
+fold 0: 68 hard -> 1 stages, 0 never fixed  |  81% of test rows have a trustworthy head, 81% left base  |  acc 0.481 -> 0.704 (margin router 0.630, ceiling 0.963)
+fold 1: 61 hard -> 2 stages, 0 never fixed  |  85% of test rows have a trustworthy head, 85% left base  |  acc 0.370 -> 0.815 (margin router 0.630, ceiling 1.000)
+fold 2: 57 hard -> 2 stages, 0 never fixed  |  74% of test rows have a trustworthy head, 74% left base  |  acc 0.370 -> 0.667 (margin router 0.667, ceiling 1.000)
+fold 3: 57 hard -> 2 stages, 0 never fixed  |  74% of test rows have a trustworthy head, 74% left base  |  acc 0.481 -> 0.704 (margin router 0.630, ceiling 0.963)
+fold 4: 64 hard -> 1 stages, 0 never fixed  |  93% of test rows have a trustworthy head, 93% left base  |  acc 0.296 -> 0.741 (margin router 0.704, ceiling 0.963)
+
+total 6s -> results/cascade
+
+mean over the 5 held-out folds:
+system  accuracy  sensitivity  specificity    mae  mae_preterm  mae_term    bias  wloss
+  base     0.400        0.911        0.163 22.322       14.427    25.965 -15.214 18.891
+margin     0.652        0.633        0.665 19.071       22.832    17.120  -3.026 19.416
+oracle     0.941        0.886        0.968  8.771       12.997     6.719   0.597  9.610
+routed     0.726        0.256        0.945 15.729       30.355     8.828   5.219 18.949
+
+coverage: 81% of test rows had at least one eligible specialist, 81% were actually routed off the base model
+
+per head (head0 = base): who was eligible, who was picked:
+system  n_domain  radius  n_eligible_for  n_routed_to  n_margin_to  accuracy    mae  mae_preterm
+ head0       NaN     NaN          27.000          5.0          3.8     0.400 22.322       14.427
+ head1      61.4   0.949          22.000         22.0         15.4     0.689 16.214       34.376
+ head2       1.0   0.459           0.333          0.0         13.0     0.383 24.749       14.671
+
+n_routed_to vs n_margin_to is the whole point: rows the margin router handed to a specialist that the trust region refuses. 'oracle' and 'any_head_correct' are CEILINGS, not systems - the best head per row picked with the answer in hand.
+
+next: python plot_w8_cell.py --dir results/cascade --cells base routed --no-neutral --name cascade_pred_vs_true
+(BGD_venv) arghasre@rack01-05:~/scratch/olson$ for P in 90 95; do
+  python cascade_last_layer.py --out results/cascade_p$P \
+      --omega 1.5 --ratio 1.5 --softness 7 --radius-pct $P \
+      --folds-from results/weighted/config.json
+done
+n=135  features=23  preterm share=0.319  tau=259 d
+base: mlp_8x2, omega=1.5, R=1.5 (a=1.2, b=0.8, q=0.40), s=7 d
+heads: delta on weight+bias, lr=0.01, <= 500 epochs, <= 10 stages
+router: trust region, d = nn, r = p90 within-domain x 1, latent std, tiebreak nearest, base is the default
+
+fold 0: 68 hard -> 1 stages, 0 never fixed  |  81% of test rows have a trustworthy head, 81% left base  |  acc 0.481 -> 0.704 (margin router 0.630, ceiling 0.963)
+fold 1: 61 hard -> 2 stages, 0 never fixed  |  78% of test rows have a trustworthy head, 78% left base  |  acc 0.370 -> 0.741 (margin router 0.630, ceiling 1.000)
+fold 2: 57 hard -> 2 stages, 0 never fixed  |  59% of test rows have a trustworthy head, 59% left base  |  acc 0.370 -> 0.667 (margin router 0.667, ceiling 1.000)
+fold 3: 57 hard -> 2 stages, 0 never fixed  |  70% of test rows have a trustworthy head, 70% left base  |  acc 0.481 -> 0.667 (margin router 0.630, ceiling 0.963)
+fold 4: 64 hard -> 1 stages, 0 never fixed  |  81% of test rows have a trustworthy head, 81% left base  |  acc 0.296 -> 0.815 (margin router 0.704, ceiling 0.963)
+
+total 4s -> results/cascade_p90
+
+mean over the 5 held-out folds:
+system  accuracy  sensitivity  specificity    mae  mae_preterm  mae_term    bias  wloss
+  base     0.400        0.911        0.163 22.322       14.427    25.965 -15.214 18.891
+margin     0.652        0.633        0.665 19.071       22.832    17.120  -3.026 19.416
+oracle     0.941        0.886        0.968  8.771       12.997     6.719   0.597  9.610
+routed     0.719        0.344        0.891 15.702       27.738    10.068   3.224 18.189
+
+coverage: 73% of test rows had at least one eligible specialist, 73% were actually routed off the base model
+
+per head (head0 = base): who was eligible, who was picked:
+system  n_domain  radius  n_eligible_for  n_routed_to  n_margin_to  accuracy    mae  mae_preterm
+ head0       NaN     NaN          27.000          7.0          3.8     0.400 22.322       14.427
+ head1      61.4   0.752          20.000         20.0         15.4     0.689 16.214       34.376
+ head2       1.0   0.459           0.333          0.0         13.0     0.383 24.749       14.671
+
+n_routed_to vs n_margin_to is the whole point: rows the margin router handed to a specialist that the trust region refuses. 'oracle' and 'any_head_correct' are CEILINGS, not systems - the best head per row picked with the answer in hand.
+
+next: python plot_w8_cell.py --dir results/cascade_p90 --cells base routed --no-neutral --name cascade_pred_vs_true
+n=135  features=23  preterm share=0.319  tau=259 d
+base: mlp_8x2, omega=1.5, R=1.5 (a=1.2, b=0.8, q=0.40), s=7 d
+heads: delta on weight+bias, lr=0.01, <= 500 epochs, <= 10 stages
+router: trust region, d = nn, r = p95 within-domain x 1, latent std, tiebreak nearest, base is the default
+
+fold 0: 68 hard -> 1 stages, 0 never fixed  |  81% of test rows have a trustworthy head, 81% left base  |  acc 0.481 -> 0.704 (margin router 0.630, ceiling 0.963)
+fold 1: 61 hard -> 2 stages, 0 never fixed  |  85% of test rows have a trustworthy head, 85% left base  |  acc 0.370 -> 0.815 (margin router 0.630, ceiling 1.000)
+fold 2: 57 hard -> 2 stages, 0 never fixed  |  74% of test rows have a trustworthy head, 74% left base  |  acc 0.370 -> 0.667 (margin router 0.667, ceiling 1.000)
+fold 3: 57 hard -> 2 stages, 0 never fixed  |  74% of test rows have a trustworthy head, 74% left base  |  acc 0.481 -> 0.704 (margin router 0.630, ceiling 0.963)
+fold 4: 64 hard -> 1 stages, 0 never fixed  |  93% of test rows have a trustworthy head, 93% left base  |  acc 0.296 -> 0.741 (margin router 0.704, ceiling 0.963)
+
+total 4s -> results/cascade_p95
+
+mean over the 5 held-out folds:
+system  accuracy  sensitivity  specificity    mae  mae_preterm  mae_term    bias  wloss
+  base     0.400        0.911        0.163 22.322       14.427    25.965 -15.214 18.891
+margin     0.652        0.633        0.665 19.071       22.832    17.120  -3.026 19.416
+oracle     0.941        0.886        0.968  8.771       12.997     6.719   0.597  9.610
+routed     0.726        0.256        0.945 15.729       30.355     8.828   5.219 18.949
+
+coverage: 81% of test rows had at least one eligible specialist, 81% were actually routed off the base model
+
+per head (head0 = base): who was eligible, who was picked:
+system  n_domain  radius  n_eligible_for  n_routed_to  n_margin_to  accuracy    mae  mae_preterm
+ head0       NaN     NaN          27.000          5.0          3.8     0.400 22.322       14.427
+ head1      61.4   0.949          22.000         22.0         15.4     0.689 16.214       34.376
+ head2       1.0   0.459           0.333          0.0         13.0     0.383 24.749       14.671
+
+n_routed_to vs n_margin_to is the whole point: rows the margin router handed to a specialist that the trust region refuses. 'oracle' and 'any_head_correct' are CEILINGS, not systems - the best head per row picked with the answer in hand.
+
+next: python plot_w8_cell.py --dir results/cascade_p95 --cells base routed --no-neutral --name cascade_pred_vs_true
+(BGD_venv) arghasre@rack01-05:~/scratch/olson$ python plots_cascade.py --dir results/cascade
+5 folds, 8 stages, tau = 259 d, radius = p95 of nn distances
+  wrote c1_stage_funnel.png / .pdf / .csv
+  wrote c2_trust_regions.png / .pdf / .csv
+  wrote c3_router_choice.png / .pdf / .csv
+  wrote c4_latent_domains.png / .pdf / .csv
+
+coverage 81% of test rows, 81% routed off base, 64 rows where the two routers disagree
+figures -> results/cascade/figures
+(BGD_venv) arghasre@rack01-05:~/scratch/olson$ python plot_w8_cell.py --dir results/cascade --cells base routed \
+    --no-neutral --name cascade_pred_vs_true
+  wrote cascade_pred_vs_true.png / .pdf / .csv -> results/cascade/figures
+(BGD_venv) arghasre@rack01-05:~/scratch/olson$ python cascade_last_layer.py --out results/cascade_wonly \
+    --omega 1.5 --ratio 1.5 --softness 7 --delta weight \
+    --folds-from results/weighted/config.json
+n=135  features=23  preterm share=0.319  tau=259 d
+base: mlp_8x2, omega=1.5, R=1.5 (a=1.2, b=0.8, q=0.40), s=7 d
+heads: delta on weight only, lr=0.01, <= 500 epochs, <= 10 stages
+router: trust region, d = nn, r = p95 within-domain x 1, latent std, tiebreak nearest, base is the default
+
+fold 0: 68 hard -> 1 stages, 0 never fixed  |  81% of test rows have a trustworthy head, 81% left base  |  acc 0.481 -> 0.704 (margin router 0.630, ceiling 0.963)
+fold 1: 61 hard -> 3 stages, 0 never fixed  |  100% of test rows have a trustworthy head, 100% left base  |  acc 0.370 -> 0.519 (margin router 0.296, ceiling 1.000)
+fold 2: 57 hard -> 2 stages, 0 never fixed  |  74% of test rows have a trustworthy head, 74% left base  |  acc 0.370 -> 0.630 (margin router 0.630, ceiling 0.926)
+fold 3: 57 hard -> 3 stages, 0 never fixed  |  100% of test rows have a trustworthy head, 100% left base  |  acc 0.481 -> 0.444 (margin router 0.444, ceiling 1.000)
+fold 4: 64 hard -> 1 stages, 0 never fixed  |  93% of test rows have a trustworthy head, 93% left base  |  acc 0.296 -> 0.741 (margin router 0.741, ceiling 0.963)
+
+total 4s -> results/cascade_wonly
+
+mean over the 5 held-out folds:
+system  accuracy  sensitivity  specificity    mae  mae_preterm  mae_term    bias  wloss
+  base     0.400        0.911        0.163 22.322       14.427    25.965 -15.214 18.891
+margin     0.548        0.703        0.482 35.903       30.869    37.926 -17.456 32.387
+oracle     0.948        0.933        0.957  8.684       12.541     6.810   0.984  9.544
+routed     0.607        0.417        0.695 27.122       32.535    24.525  -9.637 26.290
+
+coverage: 91% of test rows had at least one eligible specialist, 91% were actually routed off the base model
+
+per head (head0 = base): who was eligible, who was picked:
+system  n_domain  radius  n_eligible_for  n_routed_to  n_margin_to  accuracy    mae  mae_preterm
+ head0       NaN     NaN            27.0        2.800          3.6     0.400 22.322       14.427
+ head1      61.4   0.949            22.0       17.200         10.0     0.726 16.836       31.424
+ head2       2.0   2.692            18.0       11.667         20.0     0.333 48.738       27.835
+ head3       1.5   0.641             1.5        0.000          3.5     0.741 26.891       43.349
+
+n_routed_to vs n_margin_to is the whole point: rows the margin router handed to a specialist that the trust region refuses. 'oracle' and 'any_head_correct' are CEILINGS, not systems - the best head per row picked with the answer in hand.
+
+next: python plot_w8_cell.py --dir results/cascade_wonly --cells base routed --no-neutral --name cascade_pred_vs_true
+(BGD_venv) arghasre@rack01-05:~/scratch/olson$ python plot_w8_cell.py --dir results/cascade_wonly --cells base routed --no-neutral --name cascade_pred_vs_true
+  wrote cascade_pred_vs_true.png / .pdf / .csv -> results/cascade_wonly/figures

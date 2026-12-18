@@ -1,0 +1,24 @@
+feature,n_in_deployed_members,tune_mae_effect_days
+s_education,2.0,-0.07489301458236741
+s_income,3.0,-0.14204930157788648
+s_ace_verbal_abuse Q1,1.0,0.02685276253991936
+s_ace_physical_abuse Q2,2.0,-0.15443685433130008
+s_ace_sexual_abuse Q3,2.0,0.10476637186866125
+s_ace_no_love Q4,1.0,0.1583325622882257
+s_ace-neglect Q5,4.0,-0.09607539509217666
+s_ace_loss_parent Q6,0.0,-0.02861031010861037
+s_ace_abuse_mother Q7,2.0,-0.12369627274645575
+s_ace_addict Q8,3.0,-0.01282547597725869
+s_ace_depression Q9,3.0,-0.053349103722421756
+s_ace_prison Q10,2.0,0.07790908203671998
+s_emotional_physical_abuse Q1,2.0,-0.050555920651607106
+s_physical_abuse_past_year Q2,1.0,0.04209923439891844
+s_physical_abuse_pregnancy Q3,2.0,-0.018029802102428837
+s_forced_sex_past_year Q4,3.0,-0.18225438606737862
+s_afraid Q5,3.0,0.13811752831253077
+s_depression_episode A1a,2.0,0.007457847875938031
+s_depression_episode_pregancy A1b,3.0,-0.003984991958414221
+s_reduced_interest A2a,2.0,-0.1588807373891876
+s_reduced_interest_pregancy A2b,1.0,0.17574524899259625
+s_major_depressive_episode A8,2.0,-0.04696278142864782
+s_bipolar_family A13,2.0,-0.208885783238094

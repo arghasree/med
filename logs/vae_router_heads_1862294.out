@@ -1,0 +1,120 @@
+n=135  features=23  tau=259 d  5 folds from partitions.main
+base: mlp_8x2, loss balanced  |  heads 0-2 trainable on the frozen trunk, WTA on the misclassified rows, head 0 also on the easy rows, wta_eps=0.05, init_noise=0.01
+router: VAE 16->2 on preterm training rows (beta=1), classifier on latent+recon (hidden 8, encoder frozen), p(term) < 0.5 -> head 0
+
+fold 0: 53 hard rows (1 preterm + 52 term)  |  base 21.1  head0 21.4  vae_router 17.6  trueclass 14.6  oracle 7.9  |  VAE clf test bal-acc 0.63 auc 0.65
+fold 1: 50 hard rows (2 preterm + 48 term)  |  base 22.9  head0 21.4  vae_router 27.1  trueclass 33.9  oracle 6.0  |  VAE clf test bal-acc 0.62 auc 0.68
+fold 2: 40 hard rows (2 preterm + 38 term)  |  base 22.2  head0 19.8  vae_router 21.2  trueclass 27.2  oracle 8.7  |  VAE clf test bal-acc 0.42 auc 0.53
+fold 3: 40 hard rows (4 preterm + 36 term)  |  base 18.3  head0 18.7  vae_router 24.8  trueclass 22.3  oracle 6.6  |  VAE clf test bal-acc 0.56 auc 0.54
+fold 4: 42 hard rows (1 preterm + 41 term)  |  base 21.4  head0 18.6  vae_router 17.0  trueclass 19.2  oracle 5.8  |  VAE clf test bal-acc 0.61 auc 0.56
+
+Pooled test rows (135: 43 preterm, 92 term), MAE in days:
+  system                  all  preterm   term   bias   sens   spec
+  oracle                 7.01     9.46   5.87    0.5   0.95   0.96
+  trueclass_best12      11.15    18.53   7.70    5.1   0.79   0.98
+  vae_router_best12     13.43    16.49  12.00   -0.8   0.86   0.77
+  global_median         16.16    36.67   6.57    9.0   0.00   1.00
+  head2                 17.36    36.87   8.25   12.9   0.05   0.99
+  heads_avg             18.02    20.18  17.01   -4.6   0.65   0.51
+  vae_router_avg12      19.30    21.66  18.20   -4.6   0.70   0.51
+  head0                 19.98    18.53  20.66   -8.7   0.79   0.38
+  base                  21.17    15.73  23.72  -12.9   0.86   0.26
+  vae_router            21.53    23.71  20.51   -4.7   0.60   0.51
+  trueclass_router      23.47    18.53  25.78   -7.7   0.79   0.50
+  random3               24.52    28.08  22.86   -4.4   0.42   0.48
+  head1                 28.22    15.49  34.17  -18.1   0.86   0.20
+
+Rows each head receives, summed over folds (preterm+term):
+  train_assign       h0 135+114  h1  10+17   h2   0+179
+  train_assign_hard  h0   0+19   h1  10+17   h2   0+179
+  train_oracle       h0  79+75   h1  63+18   h2   3+217
+  train_vae          h0  90+89   h1  26+117  h2  29+104
+  test_oracle        h0  16+19   h1  25+5    h2   2+68 
+  test_vae           h0  19+28   h1  12+30   h2  12+34 
+  test_trueclass     h0  43+0    h1   0+56   h2   0+36 
+
+VAE classifier (mean over folds):
+  test   acc 0.615  preterm recall 0.442  term recall 0.693  bal-acc 0.567  auc 0.592
+  train  acc 0.684  preterm recall 0.621  term recall 0.713  bal-acc 0.667  auc 0.769
+  val    acc 0.647  preterm recall 0.480  term recall 0.727  bal-acc 0.604  auc 0.700
+
+Coin flip between heads 1 / 2: fold-mean test MAE over 200 draws
+  trueclass_router   20.46 ± 1.15  [17.80, 23.47]
+  vae_router         21.65 ± 1.04  [18.91, 23.98]
+
+wrote results/vae_router_heads  (68.2s)
+n=135  features=23  tau=259 d  5 folds from partitions.main
+base: mlp_8x2, loss balanced  |  heads 0-2 trainable on the frozen trunk, WTA on the misclassified rows, head 0 also on the easy rows, wta_eps=0.05, init_noise=0.01
+router: VAE 16->2 on preterm training rows (beta=1), classifier on latent+recon (hidden 8, encoder frozen), p(term) < 0.5 -> head 1/2
+
+fold 0: 53 hard rows (1 preterm + 52 term)  |  base 21.1  head0 21.4  vae_router 22.6  trueclass 27.1  oracle 7.9  |  VAE clf test bal-acc 0.63 auc 0.65
+fold 1: 50 hard rows (2 preterm + 48 term)  |  base 22.9  head0 21.4  vae_router 21.5  trueclass 25.2  oracle 6.0  |  VAE clf test bal-acc 0.62 auc 0.68
+fold 2: 40 hard rows (2 preterm + 38 term)  |  base 22.2  head0 19.8  vae_router 25.4  trueclass 19.7  oracle 8.7  |  VAE clf test bal-acc 0.42 auc 0.53
+fold 3: 40 hard rows (4 preterm + 36 term)  |  base 18.3  head0 18.7  vae_router 19.8  trueclass 15.0  oracle 6.6  |  VAE clf test bal-acc 0.56 auc 0.54
+fold 4: 42 hard rows (1 preterm + 41 term)  |  base 21.4  head0 18.6  vae_router 20.1  trueclass 21.3  oracle 5.8  |  VAE clf test bal-acc 0.61 auc 0.56
+
+Pooled test rows (135: 43 preterm, 92 term), MAE in days:
+  system                  all  preterm   term   bias   sens   spec
+  oracle                 7.01     9.46   5.87    0.5   0.95   0.96
+  global_median         16.16    36.67   6.57    9.0   0.00   1.00
+  vae_router_best12     16.18    15.78  16.36   -4.5   0.74   0.59
+  head2                 17.36    36.87   8.25   12.9   0.05   0.99
+  heads_avg             18.02    20.18  17.01   -4.6   0.65   0.51
+  trueclass_best12      18.46    13.74  20.66  -10.4   0.81   0.38
+  vae_router_avg12      19.67    19.40  19.80   -6.6   0.67   0.42
+  head0                 19.98    18.53  20.66   -8.7   0.79   0.38
+  base                  21.17    15.73  23.72  -12.9   0.86   0.26
+  trueclass_router      21.63    23.70  20.66   -7.0   0.58   0.38
+  vae_router            21.85    22.54  21.53   -6.4   0.56   0.43
+  random3               24.52    28.08  22.86   -4.4   0.42   0.48
+  head1                 28.22    15.49  34.17  -18.1   0.86   0.20
+
+Rows each head receives, summed over folds (preterm+term):
+  train_assign       h0 135+114  h1  10+17   h2   0+179
+  train_assign_hard  h0   0+19   h1  10+17   h2   0+179
+  train_oracle       h0  79+75   h1  63+18   h2   3+217
+  train_vae          h0  55+221  h1  50+41   h2  40+48 
+  test_oracle        h0  16+19   h1  25+5    h2   2+68 
+  test_vae           h0  24+64   h1   7+16   h2  12+12 
+  test_trueclass     h0   0+92   h1  25+0    h2  18+0  
+
+VAE classifier (mean over folds):
+  test   acc 0.615  preterm recall 0.442  term recall 0.693  bal-acc 0.567  auc 0.592
+  train  acc 0.684  preterm recall 0.621  term recall 0.713  bal-acc 0.667  auc 0.769
+  val    acc 0.647  preterm recall 0.480  term recall 0.727  bal-acc 0.604  auc 0.700
+
+Coin flip between heads 1 / 2: fold-mean test MAE over 200 draws
+  trueclass_router   22.39 ± 0.63  [20.66, 24.15]
+  vae_router         21.04 ± 0.78  [19.09, 22.75]
+
+wrote results/vae_router_heads_flip  (67.2s)
+[light] -> results/vae_router_heads/figures
+  wrote vr_architecture.png / .pdf
+  wrote vr_decomposition.png / .pdf / .csv
+  wrote vr_draws.png / .pdf / .csv
+  wrote vr_error_by_ga.png / .pdf / .csv
+  wrote vr_head_dynamics.png / .pdf / .csv
+  wrote vr_head_mae.png / .pdf / .csv
+  wrote vr_mae_ladder.png / .pdf / .csv
+  wrote vr_oracle_vs_routed.png / .pdf / .csv
+  wrote vr_pred_vs_true.png / .pdf / .csv
+  wrote analysis.md
+  wrote vr_router.png / .pdf / .csv
+  wrote vr_test_traffic.png / .pdf / .csv
+  wrote vr_train_rows.png / .pdf / .csv
+  wrote vr_vae_dynamics.png / .pdf / .csv
+[light] -> results/vae_router_heads_flip/figures
+  wrote vr_architecture.png / .pdf
+  wrote vr_decomposition.png / .pdf / .csv
+  wrote vr_draws.png / .pdf / .csv
+  wrote vr_error_by_ga.png / .pdf / .csv
+  wrote vr_head_dynamics.png / .pdf / .csv
+  wrote vr_head_mae.png / .pdf / .csv
+  wrote vr_mae_ladder.png / .pdf / .csv
+  wrote vr_oracle_vs_routed.png / .pdf / .csv
+  wrote vr_pred_vs_true.png / .pdf / .csv
+  wrote analysis.md
+  wrote vr_router.png / .pdf / .csv
+  wrote vr_test_traffic.png / .pdf / .csv
+  wrote vr_train_rows.png / .pdf / .csv
+  wrote vr_vae_dynamics.png / .pdf / .csv

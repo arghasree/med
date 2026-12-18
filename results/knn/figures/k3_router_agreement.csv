@@ -1,0 +1,13 @@
+router,head,share
+base,0,1.0
+base,1,0.0
+base,2,0.0
+margin router,0,0.14074074074074075
+margin router,1,0.5703703703703704
+margin router,2,0.28888888888888886
+trust region,0,0.18518518518518517
+trust region,1,0.8148148148148148
+trust region,2,0.0
+local error (new),0,0.0962962962962963
+local error (new),1,0.8814814814814815
+local error (new),2,0.022222222222222223

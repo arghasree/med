@@ -1,0 +1,111 @@
+{
+  "fit_on": "train",
+  "standardized": false,
+  "n_rows": 135,
+  "n_features": 23,
+  "explained_variance_ratio": [
+    0.27335225800432855,
+    0.19424432794085345,
+    0.12346472328459683,
+    0.08680065707528054,
+    0.07095722651447257,
+    0.04073808889986282,
+    0.030478016346591218,
+    0.025630420790042338,
+    0.023372361180209238,
+    0.021407022141615707,
+    0.017471675020875557,
+    0.016139253350582052,
+    0.013329836428317721,
+    0.01118387026105845,
+    0.010010032601748214,
+    0.00883893975234051,
+    0.006666240782525148,
+    0.006514413254744406,
+    0.005899877778467885,
+    0.0050109796524533705,
+    0.004290610111872524,
+    0.00269798465357526,
+    0.001501184173585535
+  ],
+  "components": [
+    {
+      "component": "PC1",
+      "variance_explained": 0.27335225800432855,
+      "cumulative_variance": 0.27335225800432855,
+      "corr_with_ga": -0.2581558930706582,
+      "preterm_auc": 0.6688574317492417,
+      "separation": 0.33771486349848345,
+      "top_items": [
+        "s_afraid Q5",
+        "s_forced_sex_past_year Q4",
+        "s_physical_abuse_pregnancy Q3"
+      ]
+    },
+    {
+      "component": "PC2",
+      "variance_explained": 0.19424432794085345,
+      "cumulative_variance": 0.467596585945182,
+      "corr_with_ga": -0.03252993889407155,
+      "preterm_auc": 0.5338725985844287,
+      "separation": 0.06774519716885741,
+      "top_items": [
+        "s_major_depressive_episode A8",
+        "s_reduced_interest_pregancy A2b",
+        "s_depression_episode_pregancy A1b"
+      ]
+    },
+    {
+      "component": "PC3",
+      "variance_explained": 0.12346472328459683,
+      "cumulative_variance": 0.5910613092297788,
+      "corr_with_ga": 0.13036812835901007,
+      "preterm_auc": 0.3738624873609707,
+      "separation": 0.25227502527805856,
+      "top_items": [
+        "s_bipolar_family A13",
+        "s_depression_episode A1a",
+        "s_reduced_interest_pregancy A2b"
+      ]
+    },
+    {
+      "component": "PC4",
+      "variance_explained": 0.08680065707528054,
+      "cumulative_variance": 0.6778619663050593,
+      "corr_with_ga": 0.22344675549193946,
+      "preterm_auc": 0.3217896865520728,
+      "separation": 0.3564206268958544,
+      "top_items": [
+        "s_major_depressive_episode A8",
+        "s_ace_addict Q8",
+        "s_ace_verbal_abuse Q1"
+      ]
+    },
+    {
+      "component": "PC5",
+      "variance_explained": 0.07095722651447257,
+      "cumulative_variance": 0.7488191928195319,
+      "corr_with_ga": -0.053246654211307205,
+      "preterm_auc": 0.525783619817998,
+      "separation": 0.051567239635996076,
+      "top_items": [
+        "s_bipolar_family A13",
+        "s_reduced_interest_pregancy A2b",
+        "s_major_depressive_episode A8"
+      ]
+    },
+    {
+      "component": "PC6",
+      "variance_explained": 0.04073808889986282,
+      "cumulative_variance": 0.7895572817193948,
+      "corr_with_ga": -0.27051408317142894,
+      "preterm_auc": 0.6569767441860465,
+      "separation": 0.3139534883720929,
+      "top_items": [
+        "s_forced_sex_past_year Q4",
+        "s_physical_abuse_past_year Q2",
+        "s_reduced_interest A2a"
+      ]
+    }
+  ]
+}

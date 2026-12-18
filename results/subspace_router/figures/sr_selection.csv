@@ -1,0 +1,37 @@
+class,rule,oracle_head,routed_head,n
+preterm,vote,0,0,5
+preterm,vote,0,1,2
+preterm,vote,0,2,2
+preterm,vote,1,0,30
+preterm,vote,1,1,1
+preterm,vote,1,2,1
+preterm,vote,2,0,1
+preterm,vote,2,1,0
+preterm,vote,2,2,1
+preterm,all features,0,0,3
+preterm,all features,0,1,3
+preterm,all features,0,2,3
+preterm,all features,1,0,16
+preterm,all features,1,1,11
+preterm,all features,1,2,5
+preterm,all features,2,0,0
+preterm,all features,2,1,1
+preterm,all features,2,2,1
+term,vote,0,0,51
+term,vote,0,1,0
+term,vote,0,2,1
+term,vote,1,0,4
+term,vote,1,1,0
+term,vote,1,2,1
+term,vote,2,0,34
+term,vote,2,1,0
+term,vote,2,2,1
+term,all features,0,0,39
+term,all features,0,1,6
+term,all features,0,2,7
+term,all features,1,0,4
+term,all features,1,1,0
+term,all features,1,2,1
+term,all features,2,0,14
+term,all features,2,1,8
+term,all features,2,2,13

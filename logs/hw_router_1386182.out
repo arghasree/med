@@ -1,0 +1,164 @@
+n=135  features=23  tau=259 d  5 folds from partitions.main
+pairwise router: K=4, variants A B C D, T=5 d, emb 4, MLP 32x2, flip True, select mae, head hidden 0
+
+fold 0: base 15.7  logit_x 15.2  oracle 8.8  | tournament: A 15.9  B 15.9  C 15.9  D 15.9
+fold 1: base 19.4  logit_x 19.3  oracle 6.9  | tournament: A 18.1  B 14.3  C 16.9  D 14.3
+fold 2: base 20.9  logit_x 22.2  oracle 5.5  | tournament: A 17.8  B 17.2  C 17.8  D 17.2
+fold 3: base 16.9  logit_x 18.2  oracle 6.6  | tournament: A 17.4  B 17.4  C 17.4  D 17.4
+fold 4: base 19.6  logit_x 17.5  oracle 7.0  | tournament: A 22.3  B 17.3  C 19.9  D 17.3
+
+Pooled over folds (MAE in days):
+  wta_oracle                       MAE   6.98 ±  1.20  acc 0.963  (5 folds)
+  best_fixed_head                  MAE  15.71 ±  1.65  acc 0.689  (5 folds)
+  router_D_roundrobin              MAE  15.71 ±  1.65  acc 0.689  (5 folds)
+  router_B_roundrobin              MAE  15.71 ±  1.65  acc 0.689  (5 folds)
+  router_A_roundrobin              MAE  15.77 ±  1.28  acc 0.711  (5 folds)
+  global_median                    MAE  16.16 ±  1.40  acc 0.681  (5 folds)
+  router_B_tournament              MAE  16.41 ±  1.33  acc 0.696  (5 folds)
+  router_D_tournament              MAE  16.41 ±  1.33  acc 0.696  (5 folds)
+  wta_routed_logit_scores          MAE  17.25 ±  0.40  acc 0.681  (5 folds)
+  router_C_tournament              MAE  17.57 ±  1.48  acc 0.659  (5 folds)
+  router_A_tournament              MAE  18.29 ±  2.39  acc 0.652  (5 folds)
+  wta_routed_logit_scores_x        MAE  18.47 ±  2.56  acc 0.696  (5 folds)
+  base                             MAE  18.51 ±  2.13  acc 0.541  (5 folds)
+  wta_heads_avg                    MAE  20.58 ±  2.67  acc 0.452  (5 folds)
+  router_C_roundrobin              MAE  21.54 ± 11.86  acc 0.696  (5 folds)
+
+wrote results/head_width/router_h0  (105.3s)
+n=135  features=23  tau=259 d  5 folds from partitions.main
+pairwise router: K=4, variants A B C D, T=5 d, emb 4, MLP 32x2, flip True, select mae, head hidden 4
+
+fold 0: base 15.7  logit_x 15.6  oracle 6.4  | tournament: A 16.3  B 17.7  C 16.9  D 17.9
+fold 1: base 19.4  logit_x 18.2  oracle 6.6  | tournament: A 13.4  B 13.7  C 14.5  D 13.7
+fold 2: base 20.9  logit_x 22.6  oracle 7.8  | tournament: A 18.1  B 17.3  C 18.1  D 17.3
+fold 3: base 16.9  logit_x 16.6  oracle 6.1  | tournament: A 19.2  B 16.6  C 17.0  D 17.0
+fold 4: base 19.6  logit_x 18.0  oracle 7.3  | tournament: A 13.4  B 13.2  C 14.2  D 13.2
+
+Pooled over folds (MAE in days):
+  wta_oracle                       MAE   6.86 ±  0.70  acc 0.956  (5 folds)
+  router_A_roundrobin              MAE  15.17 ±  1.89  acc 0.733  (5 folds)
+  router_C_roundrobin              MAE  15.17 ±  1.89  acc 0.733  (5 folds)
+  router_D_roundrobin              MAE  15.38 ±  1.87  acc 0.741  (5 folds)
+  router_B_roundrobin              MAE  15.61 ±  1.99  acc 0.733  (5 folds)
+  router_B_tournament              MAE  15.70 ±  2.12  acc 0.726  (5 folds)
+  router_D_tournament              MAE  15.82 ±  2.22  acc 0.719  (5 folds)
+  router_A_tournament              MAE  16.08 ±  2.65  acc 0.696  (5 folds)
+  global_median                    MAE  16.16 ±  1.40  acc 0.681  (5 folds)
+  router_C_tournament              MAE  16.16 ±  1.71  acc 0.704  (5 folds)
+  best_fixed_head                  MAE  16.20 ±  2.74  acc 0.719  (5 folds)
+  wta_routed_logit_scores          MAE  17.43 ±  2.00  acc 0.711  (5 folds)
+  wta_heads_avg                    MAE  17.88 ±  4.55  acc 0.741  (5 folds)
+  wta_routed_logit_scores_x        MAE  18.19 ±  2.69  acc 0.704  (5 folds)
+  base                             MAE  18.51 ±  2.13  acc 0.541  (5 folds)
+
+wrote results/head_width/router_h4  (109.9s)
+n=135  features=23  tau=259 d  5 folds from partitions.main
+pairwise router: K=4, variants A B C D, T=5 d, emb 4, MLP 32x2, flip True, select mae, head hidden 8
+
+fold 0: base 15.7  logit_x 17.3  oracle 8.8  | tournament: A 24.3  B 16.2  C 22.9  D 16.2
+fold 1: base 19.4  logit_x 18.0  oracle 6.9  | tournament: A 13.6  B 14.7  C 13.6  D 13.6
+fold 2: base 20.9  logit_x 21.1  oracle 5.7  | tournament: A 18.4  B 17.8  C 19.6  D 17.8
+fold 3: base 16.9  logit_x 16.2  oracle 6.5  | tournament: A 16.9  B 16.9  C 16.9  D 16.9
+fold 4: base 19.6  logit_x 16.2  oracle 7.0  | tournament: A 13.2  B 13.2  C 13.2  D 14.5
+
+Pooled over folds (MAE in days):
+  wta_oracle                       MAE   6.98 ±  1.12  acc 0.941  (5 folds)
+  best_fixed_head                  MAE  15.53 ±  2.04  acc 0.696  (5 folds)
+  router_B_roundrobin              MAE  15.68 ±  1.88  acc 0.696  (5 folds)
+  router_B_tournament              MAE  15.75 ±  1.83  acc 0.689  (5 folds)
+  router_D_roundrobin              MAE  15.76 ±  1.75  acc 0.711  (5 folds)
+  router_D_tournament              MAE  15.79 ±  1.73  acc 0.719  (5 folds)
+  wta_routed_logit_scores          MAE  16.02 ±  1.61  acc 0.719  (5 folds)
+  global_median                    MAE  16.16 ±  1.40  acc 0.681  (5 folds)
+  router_C_tournament              MAE  17.23 ±  4.11  acc 0.667  (5 folds)
+  router_A_tournament              MAE  17.26 ±  4.49  acc 0.667  (5 folds)
+  wta_routed_logit_scores_x        MAE  17.75 ±  2.04  acc 0.711  (5 folds)
+  base                             MAE  18.51 ±  2.13  acc 0.541  (5 folds)
+  wta_heads_avg                    MAE  21.22 ±  3.01  acc 0.481  (5 folds)
+  router_C_roundrobin              MAE  21.44 ±  9.72  acc 0.681  (5 folds)
+  router_A_roundrobin              MAE  21.82 ±  9.50  acc 0.674  (5 folds)
+
+wrote results/head_width/router_h8  (109.1s)
+n=135  features=23  tau=259 d  5 folds from partitions.main
+pairwise router: K=4, variants A B C D, T=5 d, emb 4, MLP 32x2, flip True, select mae, head hidden 16
+
+fold 0: base 15.7  logit_x 14.1  oracle 9.2  | tournament: A 17.2  B 16.3  C 17.1  D 16.3
+fold 1: base 19.4  logit_x 18.8  oracle 6.8  | tournament: A 13.7  B 12.8  C 12.8  D 17.6
+fold 2: base 20.9  logit_x 21.0  oracle 7.9  | tournament: A 17.4  B 17.2  C 17.4  D 17.2
+fold 3: base 16.9  logit_x 15.7  oracle 7.0  | tournament: A 18.4  B 17.6  C 18.4  D 17.6
+fold 4: base 19.6  logit_x 16.3  oracle 7.3  | tournament: A 13.4  B 13.6  C 13.3  D 13.8
+
+Pooled over folds (MAE in days):
+  wta_oracle                       MAE   7.62 ±  0.98  acc 0.963  (5 folds)
+  best_fixed_head                  MAE  15.25 ±  2.02  acc 0.719  (5 folds)
+  router_D_roundrobin              MAE  15.25 ±  2.02  acc 0.719  (5 folds)
+  router_B_roundrobin              MAE  15.26 ±  2.00  acc 0.719  (5 folds)
+  router_B_tournament              MAE  15.52 ±  2.18  acc 0.711  (5 folds)
+  router_C_tournament              MAE  15.83 ±  2.57  acc 0.704  (5 folds)
+  router_A_tournament              MAE  16.02 ±  2.33  acc 0.704  (5 folds)
+  global_median                    MAE  16.16 ±  1.40  acc 0.681  (5 folds)
+  router_D_tournament              MAE  16.50 ±  1.60  acc 0.689  (5 folds)
+  wta_routed_logit_scores_x        MAE  17.17 ±  2.75  acc 0.719  (5 folds)
+  wta_routed_logit_scores          MAE  17.55 ±  1.55  acc 0.704  (5 folds)
+  base                             MAE  18.51 ±  2.13  acc 0.541  (5 folds)
+  router_C_roundrobin              MAE  18.80 ±  6.85  acc 0.726  (5 folds)
+  router_A_roundrobin              MAE  19.25 ±  6.68  acc 0.704  (5 folds)
+  wta_heads_avg                    MAE  20.21 ±  4.13  acc 0.585  (5 folds)
+
+wrote results/head_width/router_h16  (108.2s)
+n=135  features=23  tau=259 d  5 folds from partitions.main
+pairwise router: K=4, variants A B C D, T=5 d, emb 4, MLP 32x2, flip True, select mae, head hidden 32
+
+fold 0: base 15.7  logit_x 14.2  oracle 8.3  | tournament: A 16.0  B 15.8  C 16.0  D 15.9
+fold 1: base 19.4  logit_x 20.3  oracle 7.6  | tournament: A 14.3  B 14.1  C 14.3  D 14.3
+fold 2: base 20.9  logit_x 23.2  oracle 7.1  | tournament: A 16.7  B 17.1  C 16.4  D 17.1
+fold 3: base 16.9  logit_x 16.7  oracle 6.2  | tournament: A 18.0  B 16.8  C 18.0  D 16.8
+fold 4: base 19.6  logit_x 19.6  oracle 7.9  | tournament: A 13.1  B 14.2  C 13.6  D 14.4
+
+Pooled over folds (MAE in days):
+  wta_oracle                       MAE   7.42 ±  0.80  acc 0.970  (5 folds)
+  router_B_roundrobin              MAE  15.50 ±  1.55  acc 0.719  (5 folds)
+  router_B_tournament              MAE  15.59 ±  1.40  acc 0.726  (5 folds)
+  best_fixed_head                  MAE  15.60 ±  1.41  acc 0.696  (5 folds)
+  router_D_roundrobin              MAE  15.60 ±  1.41  acc 0.696  (5 folds)
+  router_A_tournament              MAE  15.62 ±  1.93  acc 0.696  (5 folds)
+  router_C_tournament              MAE  15.66 ±  1.76  acc 0.704  (5 folds)
+  router_D_tournament              MAE  15.69 ±  1.29  acc 0.689  (5 folds)
+  global_median                    MAE  16.16 ±  1.40  acc 0.681  (5 folds)
+  router_C_roundrobin              MAE  16.87 ±  3.04  acc 0.711  (5 folds)
+  router_A_roundrobin              MAE  17.16 ±  2.97  acc 0.704  (5 folds)
+  wta_routed_logit_scores          MAE  17.56 ±  1.62  acc 0.733  (5 folds)
+  base                             MAE  18.51 ±  2.13  acc 0.541  (5 folds)
+  wta_routed_logit_scores_x        MAE  18.83 ±  3.46  acc 0.681  (5 folds)
+  wta_heads_avg                    MAE  19.40 ±  4.26  acc 0.585  (5 folds)
+
+wrote results/head_width/router_h32  (108.6s)
+n=135  features=23  tau=259 d  5 folds from partitions.main
+pairwise router: K=4, variants A B C D, T=5 d, emb 4, MLP 32x2, flip True, select mae, head hidden 64
+
+fold 0: base 15.7  logit_x 14.8  oracle 7.9  | tournament: A 15.8  B 15.3  C 15.8  D 15.3
+fold 1: base 19.4  logit_x 14.6  oracle 7.0  | tournament: A 14.8  B 13.3  C 15.7  D 12.9
+fold 2: base 20.9  logit_x 22.0  oracle 7.3  | tournament: A 19.1  B 18.2  C 19.1  D 18.3
+fold 3: base 16.9  logit_x 15.2  oracle 7.0  | tournament: A 15.9  B 16.3  C 18.6  D 16.3
+fold 4: base 19.6  logit_x 17.8  oracle 7.6  | tournament: A 14.8  B 14.0  C 13.8  D 14.5
+
+Pooled over folds (MAE in days):
+  wta_oracle                       MAE   7.36 ±  0.36  acc 0.956  (5 folds)
+  router_B_tournament              MAE  15.43 ±  1.93  acc 0.719  (5 folds)
+  router_D_tournament              MAE  15.46 ±  2.03  acc 0.719  (5 folds)
+  router_D_roundrobin              MAE  15.46 ±  2.32  acc 0.711  (5 folds)
+  best_fixed_head                  MAE  15.55 ±  2.21  acc 0.704  (5 folds)
+  router_B_roundrobin              MAE  15.56 ±  2.20  acc 0.711  (5 folds)
+  router_A_tournament              MAE  16.08 ±  1.77  acc 0.696  (5 folds)
+  global_median                    MAE  16.16 ±  1.40  acc 0.681  (5 folds)
+  router_A_roundrobin              MAE  16.27 ±  2.75  acc 0.681  (5 folds)
+  router_C_roundrobin              MAE  16.39 ±  2.90  acc 0.681  (5 folds)
+  router_C_tournament              MAE  16.60 ±  2.21  acc 0.681  (5 folds)
+  wta_routed_logit_scores_x        MAE  16.89 ±  3.14  acc 0.719  (5 folds)
+  wta_routed_logit_scores          MAE  18.04 ±  3.37  acc 0.696  (5 folds)
+  wta_heads_avg                    MAE  18.41 ±  3.43  acc 0.681  (5 folds)
+  base                             MAE  18.51 ±  2.13  acc 0.541  (5 folds)
+
+wrote results/head_width/router_h64  (109.2s)
+[light] -> results/head_width/figures
+  wrote hw_router.png / .pdf / .csv

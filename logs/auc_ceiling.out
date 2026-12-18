@@ -1,0 +1,57 @@
+(BGD_venv) arghasre@rack12-06:~/scratch/olson$ python auc_ceiling.py --out results/auc \
+    --folds-from results/weighted/config.json \
+    --modes nested fixed --n-inner 5 \
+    --repeats 10 --n-perm 200 \
+    --mlp-seeds 0 1 2 3 4 \
+    --n-jobs "${SLURM_CPUS_PER_TASK}"
+n=135  features=23  preterm (GA < 259 d) = 43 (0.319)
+main partition preterm per fold: [8, 8, 9, 9, 9] of [27, 27, 27, 27, 27]
+classifiers: logreg (fixed C=1; grid [0.01, 0.1, 1.0, 10.0, 100.0]), mlp 8x2 (fixed alpha=0.0001; grid [10.0, 1.0, 0.1, 0.01, 0.0001]; 5 init seeds)
+modes: nested, fixed  |  11 partitions x 5 folds = 55 outer folds  |  200 permutations  |  n_jobs=1
+
+
+cross-validation: 631s (slowest fold 12s)
+permutation null: 100s
+
+=== NESTED (hyperparameters chosen by inner CV on training rows) - main partition ===
+fold  pre/term     logreg AUC [95% CI]        mlp AUC [95% CI]  seed sd   mlp-lr  params
+   0    8/19     0.908 [0.76, 1.00]     0.882 [0.72, 1.00]      0.015   -0.026  C=1 alpha=0.1
+   1    8/19     0.829 [0.64, 1.00]     0.812 [0.61, 1.00]      0.018   -0.017  C=1 alpha=0.1
+   2    9/18     0.698 [0.48, 0.92]     0.651 [0.42, 0.88]      0.020   -0.047  C=1 alpha=1
+   3    9/18     0.728 [0.51, 0.94]     0.717 [0.50, 0.94]      0.022   -0.011  C=10 alpha=0.1
+   4    9/18     0.907 [0.77, 1.00]     0.870 [0.71, 1.00]      0.050   -0.037  C=1 alpha=0.1
+  logreg: mean 0.814 +/- 0.098 (fold sd), range 0.698-0.908 (0.21), pooled OOF 0.769
+     mlp: mean 0.786 +/- 0.100 (fold sd), range 0.651-0.882 (0.23), pooled OOF 0.760
+  mlp-lr: mean -0.028, MLP ahead on 0% of folds
+  across 11 partitions (55 folds):
+        logreg: mean +0.763, fold sd 0.088, 5-95% +0.636 to +0.907, sd of partition means 0.033
+           mlp: mean +0.753, fold sd 0.087, 5-95% +0.596 to +0.885, sd of partition means 0.028
+    mlp-logreg: mean -0.010, fold sd 0.038, 5-95% -0.074 to +0.049, sd of partition means 0.011, MLP ahead on 40% of folds
+  verdict: ACCESSIBLE: the linear model already gets it. Use the simple model; it is the stable one at n=135.
+
+=== FIXED (no tuning at all) - main partition ===
+fold  pre/term     logreg AUC [95% CI]        mlp AUC [95% CI]  seed sd   mlp-lr  params
+   0    8/19     0.908 [0.76, 1.00]     0.839 [0.65, 1.00]      0.096   -0.068  C=1 alpha=0.0001
+   1    8/19     0.829 [0.64, 1.00]     0.807 [0.61, 1.00]      0.029   -0.022  C=1 alpha=0.0001
+   2    9/18     0.698 [0.48, 0.92]     0.701 [0.48, 0.92]      0.048   +0.004  C=1 alpha=0.0001
+   3    9/18     0.691 [0.47, 0.91]     0.716 [0.50, 0.93]      0.021   +0.025  C=1 alpha=0.0001
+   4    9/18     0.907 [0.77, 1.00]     0.795 [0.60, 0.99]      0.075   -0.112  C=1 alpha=0.0001
+  logreg: mean 0.807 +/- 0.107 (fold sd), range 0.691-0.908 (0.22), pooled OOF 0.770
+     mlp: mean 0.772 +/- 0.060 (fold sd), range 0.701-0.839 (0.14), pooled OOF 0.745
+  mlp-lr: mean -0.035, MLP ahead on 40% of folds
+  across 11 partitions (55 folds):
+        logreg: mean +0.771, fold sd 0.087, 5-95% +0.633 to +0.907, sd of partition means 0.024
+           mlp: mean +0.748, fold sd 0.080, 5-95% +0.593 to +0.859, sd of partition means 0.019
+    mlp-logreg: mean -0.023, fold sd 0.033, 5-95% -0.077 to +0.026, sd of partition means 0.012, MLP ahead on 25% of folds
+  verdict: ACCESSIBLE: the linear model already gets it. Use the simple model; it is the stable one at n=135.
+
+=== LABEL-PERMUTATION NULL (fixed mode, 1 MLP seed, 200 shuffles) ===
+  logreg: observed mean 0.807 vs null 95% [0.359, 0.632]  p = 0.005
+          observed fold range 0.22; pure noise swings a median 0.25 (95th pct 0.42)
+     mlp: observed mean 0.767 vs null 95% [0.370, 0.613]  p = 0.005
+          observed fold range 0.22; pure noise swings a median 0.26 (95th pct 0.46)
+  mlp-lr: observed -0.040 vs null 95% [-0.093, +0.099]  p = 0.801
+
+for scale: one fold with 9 preterm / 18 term has AUC SE 0.12 at AUC = 0.5, i.e. a 95% band of about +/-0.24 from sampling alone.
+
+total 731s -> results/auc

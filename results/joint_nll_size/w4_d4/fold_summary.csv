@@ -1,0 +1,6 @@
+fold,n_hard_train,wta_trained,n_train,n_val,n_test,n_misclassified_test_base
+0,60,True,91,17,27,20
+1,62,True,91,17,27,19
+2,29,True,91,17,27,9
+3,62,True,91,17,27,18
+4,62,True,91,17,27,18

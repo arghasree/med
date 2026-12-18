@@ -1,0 +1,50 @@
+name, memory.total [MiB]
+NVIDIA L40S, 11517 MiB
+python 3.10.13 | torch 2.6.0 | cuda True
+{
+  "flow": {
+    "train": {
+      "n": 1914,
+      "preterm": 84
+    },
+    "val": {
+      "n": 479,
+      "preterm": 21
+    },
+    "test": {
+      "n": 583,
+      "preterm": 29
+    }
+  },
+  "n_features": 112,
+  "dropped": [
+    "PRAQ10_YHD_rp1mo",
+    "PRAQ11_YHD_rp1mo",
+    "PRAQ1_YHD_rp1mo",
+    "PRAQ2_YHD_rp1mo",
+    "PRAQ3_YHD_rp1mo",
+    "PRAQ4_YHD_rp1mo",
+    "PRAQ5_YHD_rp1mo",
+    "PRAQ6_YHD_rp1mo",
+    "PRAQ7_YHD_rp1mo",
+    "PRAQ8_YHD_rp1mo",
+    "PRAQ9_YHD_rp1mo"
+  ],
+  "missing_indicator": [
+    "hassle3b_rp1mo",
+    "BNSQ22_rp1mo",
+    "BNSQ23_rp1mo",
+    "AIS4_rp1mo",
+    "AIS6_rp1mo",
+    "AIS7_rp1mo"
+  ],
+  "tau_days": 259.0,
+  "data_dir": "../data/FinnBrain_data",
+  "out": "/scratch/arghasre/olson/finnbrain/cascade_data/week14_splits.npz",
+  "val_size": 0.2,
+  "test_size": 0.2,
+  "max_missing": 0.6,
+  "indicator_min": 0.05,
+  "seed": 0
+}
+wrote /scratch/arghasre/olson/finnbrain/cascade_data/week14_splits.npz

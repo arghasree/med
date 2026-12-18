@@ -1,0 +1,6 @@
+fold,variant,n_hard_train,n_heads,skipped,n_misclassified_test_base,n_heads_live_test,shap_additivity_err_days,shap_pred_drift_days
+0,cascade,35,2,False,11,2,6.656957964423782e-06,0.0
+1,cascade,34,2,False,12,2,1.1043162288615349e-05,0.0
+2,cascade,36,2,False,13,2,6.300397217273712e-06,0.0
+3,cascade,21,2,False,12,2,6.037706043571234e-06,0.0
+4,cascade,39,2,False,14,2,6.141567894246691e-06,0.0

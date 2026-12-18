@@ -1,0 +1,3 @@
+n=135  features=23  tau=259 d  5 folds from partitions.main
+mixture: K=4, mix=nll, gate on x (hidden 0), balance=0.1, trunk frozen, head hidden 0
+

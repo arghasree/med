@@ -1,0 +1,283 @@
+{
+  "setup": {
+    "source": "saved run: processed_with_val/ptb_nptb_preprocessed.npz",
+    "checkpoint": "models/mlp_gestational_age.pt",
+    "architecture": {
+      "n_features": 23,
+      "hidden": 512,
+      "n_layers": 4,
+      "dropout": 0.3,
+      "activation": "relu",
+      "output": "linear",
+      "loss": "mae",
+      "n_parameters": 800769,
+      "n_train": 87
+    },
+    "rows": "all",
+    "engine": "builtin",
+    "engine_desc": "builtin antithetic permutation sampler, 48 orderings x 64 reference rows per patient (exactly additive by construction)",
+    "background": "train",
+    "background_desc": "64 rows sampled from the training fold",
+    "background_size": 64,
+    "base_value": 260.2082185745239,
+    "max_evals": 1000,
+    "n_perm": 48,
+    "seed": 2,
+    "codes_ok": true,
+    "performance": {
+      "n": 135,
+      "mae_days": 12.224067405418113,
+      "rmse_days": 17.41872147937624,
+      "r2": 0.3487041985897612,
+      "mae_constant_mean": 17.989016602809706,
+      "mae_constant_median": 16.103703703703705,
+      "baseline_mae": 16.103703703703705,
+      "skill_vs_constant": 0.24091577749243553,
+      "pred_sd_days": 15.624741055481921,
+      "true_sd_days": 21.583761614512397
+    },
+    "performance_by_fold": {
+      "train": {
+        "n": 87,
+        "mae_days": 9.538378134541128,
+        "rmse_days": 15.251390583812205,
+        "r2": 0.5251941875982598,
+        "mae_constant_mean": 17.872374157748713,
+        "mae_constant_median": 15.804597701149426,
+        "baseline_mae": 15.804597701149426,
+        "skill_vs_constant": 0.3964808016690341,
+        "pred_sd_days": 16.833050394930734,
+        "true_sd_days": 22.13356804024375
+      },
+      "val": {
+        "n": 21,
+        "mae_days": 14.859505789620536,
+        "rmse_days": 17.02105951688608,
+        "r2": 0.3333700550922801,
+        "mae_constant_mean": 17.79310344827586,
+        "mae_constant_median": 17.476190476190474,
+        "baseline_mae": 17.476190476190474,
+        "skill_vs_constant": 0.14972855154759868,
+        "pred_sd_days": 13.631978969527491,
+        "true_sd_days": 20.84702951155829
+      },
+      "test": {
+        "n": 27,
+        "mae_days": 18.828169646086515,
+        "rmse_days": 23.28560788680478,
+        "r2": -0.3228495915962766,
+        "mae_constant_mean": 18.51724137931034,
+        "mae_constant_median": 16.0,
+        "baseline_mae": 16.0,
+        "skill_vs_constant": -0.17676060288040718,
+        "pred_sd_days": 12.239392505393734,
+        "true_sd_days": 20.245678974704116
+      }
+    },
+    "additivity": {
+      "max_abs_days": 0.0,
+      "mean_abs_days": 0.0
+    },
+    "cross_check": null,
+    "mc_stderr_max": 1.1509013261362253
+  },
+  "base_value_days": 260.2082185745239,
+  "performance": {
+    "n": 135,
+    "mae_days": 12.224067405418113,
+    "rmse_days": 17.41872147937624,
+    "r2": 0.3487041985897612,
+    "mae_constant_mean": 17.989016602809706,
+    "mae_constant_median": 16.103703703703705,
+    "baseline_mae": 16.103703703703705,
+    "skill_vs_constant": 0.24091577749243553,
+    "pred_sd_days": 15.624741055481921,
+    "true_sd_days": 21.583761614512397
+  },
+  "importance": [
+    {
+      "rank": 1,
+      "feature": "s_forced_sex_past_year Q4",
+      "mean_abs_shap": 7.545330840864298,
+      "mean_shap": 0.8358822681285717,
+      "direction": 0.1107813939186825,
+      "share_of_total": 0.21965141316766215
+    },
+    {
+      "rank": 2,
+      "feature": "s_major_depressive_episode A8",
+      "mean_abs_shap": 4.723350091996016,
+      "mean_shap": -0.3572253161742363,
+      "direction": 0.07562965039995126,
+      "share_of_total": 0.1375009982297463
+    },
+    {
+      "rank": 3,
+      "feature": "s_afraid Q5",
+      "mean_abs_shap": 2.341921506656541,
+      "mean_shap": -0.13748832076420017,
+      "direction": 0.058707484590500326,
+      "share_of_total": 0.06817545569756962
+    },
+    {
+      "rank": 4,
+      "feature": "s_ace_abuse_mother Q7",
+      "mean_abs_shap": 2.3024231086542573,
+      "mean_shap": -0.3750565954932459,
+      "direction": 0.162896469412376,
+      "share_of_total": 0.06702562156543679
+    },
+    {
+      "rank": 5,
+      "feature": "s_bipolar_family A13",
+      "mean_abs_shap": 1.9087545480625125,
+      "mean_shap": 0.060403922715304835,
+      "direction": 0.031645725625968006,
+      "share_of_total": 0.05556557329487596
+    },
+    {
+      "rank": 6,
+      "feature": "s_emotional_physical_abuse Q1",
+      "mean_abs_shap": 1.7983201452611406,
+      "mean_shap": 0.06518285469508467,
+      "direction": 0.03624652421697652,
+      "share_of_total": 0.052350727829614745
+    },
+    {
+      "rank": 7,
+      "feature": "s_ace_verbal_abuse Q1",
+      "mean_abs_shap": 1.5336011679452142,
+      "mean_shap": 0.05182113702650423,
+      "direction": 0.03379049136741103,
+      "share_of_total": 0.04464451869365046
+    },
+    {
+      "rank": 8,
+      "feature": "s_physical_abuse_pregnancy Q3",
+      "mean_abs_shap": 1.3976122249055791,
+      "mean_shap": -0.004918570356604511,
+      "direction": 0.003519266838794862,
+      "share_of_total": 0.040685757422102155
+    },
+    {
+      "rank": 9,
+      "feature": "s_reduced_interest A2a",
+      "mean_abs_shap": 1.2330072853668237,
+      "mean_shap": 0.14618840868826266,
+      "direction": 0.11856248573971007,
+      "share_of_total": 0.035893958580326825
+    },
+    {
+      "rank": 10,
+      "feature": "s_ace_addict Q8",
+      "mean_abs_shap": 1.0475512116411585,
+      "mean_shap": 0.02320986070014811,
+      "direction": 0.022156301708425412,
+      "share_of_total": 0.030495164341411474
+    },
+    {
+      "rank": 11,
+      "feature": "s_ace_sexual_abuse Q3",
+      "mean_abs_shap": 1.045288743649,
+      "mean_shap": -0.004424505763583719,
+      "direction": 0.004232807241507457,
+      "share_of_total": 0.03042930184946708
+    },
+    {
+      "rank": 12,
+      "feature": "s_depression_episode_pregancy A1b",
+      "mean_abs_shap": 0.8689058938880025,
+      "mean_shap": -0.04288945117114504,
+      "direction": 0.0493602949097653,
+      "share_of_total": 0.02529463737607937
+    },
+    {
+      "rank": 13,
+      "feature": "s_ace_depression Q9",
+      "mean_abs_shap": 0.8340805104485265,
+      "mean_shap": -0.008645581683994803,
+      "direction": 0.010365404269362012,
+      "share_of_total": 0.024280838929342158
+    },
+    {
+      "rank": 14,
+      "feature": "s_ace_loss_parent Q6",
+      "mean_abs_shap": 0.8050322925602948,
+      "mean_shap": 0.021054590337070384,
+      "direction": 0.026153721448998208,
+      "share_of_total": 0.0234352190030963
+    },
+    {
+      "rank": 15,
+      "feature": "s_ace-neglect Q5",
+      "mean_abs_shap": 0.7733542246950997,
+      "mean_shap": -0.06168361876481843,
+      "direction": 0.07976114540414857,
+      "share_of_total": 0.022513041762659464
+    },
+    {
+      "rank": 16,
+      "feature": "s_reduced_interest_pregancy A2b",
+      "mean_abs_shap": 0.7621596257259815,
+      "mean_shap": -0.053181904738332016,
+      "direction": 0.06977790864699052,
+      "share_of_total": 0.022187156849821046
+    },
+    {
+      "rank": 17,
+      "feature": "s_education",
+      "mean_abs_shap": 0.6313318229015963,
+      "mean_shap": 0.06276742374455489,
+      "direction": 0.0994206556166871,
+      "share_of_total": 0.018378641043414766
+    },
+    {
+      "rank": 18,
+      "feature": "s_income",
+      "mean_abs_shap": 0.6197080935960935,
+      "mean_shap": 0.045954496992958914,
+      "direction": 0.07415506989151997,
+      "share_of_total": 0.018040263757901385
+    },
+    {
+      "rank": 19,
+      "feature": "s_physical_abuse_past_year Q2",
+      "mean_abs_shap": 0.568435396382838,
+      "mean_shap": -0.0524283493006671,
+      "direction": 0.09223273151933857,
+      "share_of_total": 0.016547669113964054
+    },
+    {
+      "rank": 20,
+      "feature": "s_ace_physical_abuse Q2",
+      "mean_abs_shap": 0.45258372742452735,
+      "mean_shap": -0.09194833739304249,
+      "direction": 0.2031631537357378,
+      "share_of_total": 0.013175122125473058
+    },
+    {
+      "rank": 21,
+      "feature": "s_depression_episode A1a",
+      "mean_abs_shap": 0.4320358736279569,
+      "mean_shap": 0.09535217167418679,
+      "direction": 0.2207042921539851,
+      "share_of_total": 0.012576955495119946
+    },
+    {
+      "rank": 22,
+      "feature": "s_ace_no_love Q4",
+      "mean_abs_shap": 0.4132574734128551,
+      "mean_shap": -0.13757346677191468,
+      "direction": 0.33290013036128485,
+      "share_of_total": 0.01203029926078542
+    },
+    {
+      "rank": 23,
+      "feature": "s_ace_prison Q10",
+      "mean_abs_shap": 0.31334183701762447,
+      "mean_shap": -0.027271935895637225,
+      "direction": 0.08703573118486334,
+      "share_of_total": 0.009121664610479644
+    }
+  ]
+}

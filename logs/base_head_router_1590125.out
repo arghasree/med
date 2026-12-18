@@ -1,0 +1,116 @@
+n=135  features=23  tau=259 d  5 folds from partitions.main
+base: mlp_8x2, loss weighted (omega=1.5, R=1.5: a=1.2, b=0.8, q=0.40, s=7 d)  |  heads: head 0 = base readout (frozen) + 4 WTA heads on the hard training rows, lambda=0, wta_eps=0.05
+pairwise router: variants A B C D, T=5 d, emb 4, MLP 32x2, flip True, select mae
+
+fold 0: 58 WTA rows (0 preterm + 58 term misclassified)  |  head 0 22.0  oracle 5.5  |  seq/rr: A 20.8/15.9  B 18.4/16.7  C 16.5/15.7  D 17.3/16.7
+fold 1: 53 WTA rows (1 preterm + 52 term misclassified)  |  head 0 23.8  oracle 4.8  |  seq/rr: A 14.8/14.1  B 14.8/13.4  C 14.8/14.8  D 14.7/14.5
+fold 2: 53 WTA rows (0 preterm + 53 term misclassified)  |  head 0 24.6  oracle 7.7  |  seq/rr: A 19.5/17.2  B 17.3/17.0  C 17.3/17.2  D 17.2/17.0
+fold 3: 49 WTA rows (1 preterm + 48 term misclassified)  |  head 0 20.7  oracle 5.8  |  seq/rr: A 18.0/17.3  B 16.4/18.1  C 16.3/16.0  D 15.9/17.7
+fold 4: 56 WTA rows (0 preterm + 56 term misclassified)  |  head 0 24.5  oracle 5.8  |  seq/rr: A 22.4/24.5  B 14.0/13.2  C 14.0/12.9  D 13.9/13.7
+
+Pooled test rows (135: 43 preterm, 92 term), MAE in days:
+  system                      all  preterm   term   bias   sens   spec
+  oracle                     5.92    12.21   2.98    3.1   0.98   1.00
+  router_C_roundrobin       15.34    29.28   8.82    6.0   0.28   0.93
+  heads_avg                 15.56    29.02   9.27    6.6   0.26   0.92
+  router_B_roundrobin       15.69    30.31   8.85    8.0   0.26   0.96
+  best_fixed_head           15.77    26.66  10.68    3.4   0.33   0.91
+  router_D_sequential       15.79    28.22   9.98    4.9   0.30   0.92
+  router_C_sequential       15.79    28.51   9.85    5.4   0.28   0.93
+  router_D_roundrobin       15.94    28.90   9.88    6.3   0.33   0.95
+  global_median             16.16    36.67   6.57    9.0   0.00   1.00
+  router_B_sequential       16.18    28.66  10.35    5.6   0.26   0.93
+  routed_logit_scores_x     16.76    25.38  12.73    0.8   0.58   0.76
+  trained_heads_avg         17.31    34.36   9.34   12.4   0.16   0.98
+  router_A_roundrobin       17.81    26.65  13.68    1.3   0.44   0.76
+  router_A_sequential       19.10    30.99  13.55    6.3   0.30   0.80
+  routed_logit_scores       19.91    18.84  20.41   -8.2   0.77   0.50
+  head0_base                23.13    14.47  27.18  -16.5   0.98   0.12
+
+Rows each head receives, summed over folds (preterm+term; head 0 = base):
+  wta_train              h0   2+3    h1   0+63   h2   0+87   h3   0+75   h4   0+39 
+  train_oracle           h0 123+9    h1  18+92   h2   3+94   h3   1+76   h4   0+39 
+  test_oracle            h0  34+4    h1   6+22   h2   2+27   h3   0+16   h4   1+23 
+  test_sequential_A      h0   2+14   h1  15+36   h2  12+14   h3   4+5    h4  10+23 
+  test_roundrobin_A      h0   9+18   h1  12+33   h2  18+34   h3   4+6    h4   0+1  
+  test_sequential_B      h0   0+0    h1  16+51   h2  20+23   h3   7+18   h4   0+0  
+  test_roundrobin_B      h0   0+0    h1   1+4    h2  42+88   h3   0+0    h4   0+0  
+  test_sequential_C      h0   1+1    h1  21+58   h2  11+17   h3   8+13   h4   2+3  
+  test_roundrobin_C      h0   0+0    h1  18+42   h2  18+41   h3   5+7    h4   2+2  
+  test_sequential_D      h0   0+0    h1  22+55   h2  14+27   h3   7+10   h4   0+0  
+  test_roundrobin_D      h0   0+0    h1  11+28   h2  32+64   h3   0+0    h4   0+0  
+
+Routers (mean over folds):
+  A  pair acc 0.597  top-1 vs oracle seq 0.193 / rr 0.163 (majority 0.319)  keeps head 0 seq 0.12 / rr 0.20 (oracle 0.28)  seq != rr 0.52
+  B  pair acc 0.658  top-1 vs oracle seq 0.148 / rr 0.222 (majority 0.319)  keeps head 0 seq 0.00 / rr 0.00 (oracle 0.28)  seq != rr 0.64
+  C  pair acc 0.644  top-1 vs oracle seq 0.215 / rr 0.244 (majority 0.319)  keeps head 0 seq 0.01 / rr 0.00 (oracle 0.28)  seq != rr 0.50
+  D  pair acc 0.659  top-1 vs oracle seq 0.200 / rr 0.207 (majority 0.319)  keeps head 0 seq 0.00 / rr 0.00 (oracle 0.28)  seq != rr 0.41
+
+wrote results/base_head_router_w1.5_r1.5  (108.5s)
+n=135  features=23  tau=259 d  5 folds from partitions.main
+base: mlp_8x2, loss mae  |  heads: head 0 = base readout (frozen) + 4 WTA heads on the hard training rows, lambda=0, wta_eps=0.05
+pairwise router: variants A B C D, T=5 d, emb 4, MLP 32x2, flip True, select mae
+
+fold 0: 35 WTA rows (5 preterm + 30 term misclassified)  |  head 0 15.7  oracle 7.7  |  seq/rr: A 15.7/16.1  B 16.3/16.3  C 15.1/16.1  D 16.3/16.3
+fold 1: 34 WTA rows (6 preterm + 28 term misclassified)  |  head 0 19.4  oracle 6.1  |  seq/rr: A 18.8/15.6  B 19.4/15.3  C 18.7/16.9  D 19.4/14.0
+fold 2: 36 WTA rows (4 preterm + 32 term misclassified)  |  head 0 20.9  oracle 10.0  |  seq/rr: A 20.5/20.9  B 20.9/17.4  C 20.2/18.9  D 20.9/18.3
+fold 3: 21 WTA rows (4 preterm + 17 term misclassified)  |  head 0 16.9  oracle 8.5  |  seq/rr: A 16.9/16.9  B 17.1/18.9  C 16.9/16.9  D 17.1/18.9
+fold 4: 39 WTA rows (4 preterm + 35 term misclassified)  |  head 0 19.6  oracle 6.5  |  seq/rr: A 17.0/19.6  B 13.1/13.7  C 18.6/19.6  D 13.5/14.1
+
+Pooled test rows (135: 43 preterm, 92 term), MAE in days:
+  system                      all  preterm   term   bias   sens   spec
+  oracle                     7.79    17.39   3.30    4.9   0.72   0.99
+  best_fixed_head           15.84    28.55   9.90    5.7   0.33   0.89
+  global_median             16.16    36.67   6.57    9.0   0.00   1.00
+  routed_logit_scores_x     16.17    26.63  11.29    3.8   0.44   0.83
+  router_B_roundrobin       16.31    31.49   9.21    8.5   0.21   0.93
+  router_D_roundrobin       16.33    31.75   9.12    9.2   0.26   0.95
+  heads_avg                 17.10    33.09   9.62   11.2   0.21   0.99
+  router_B_sequential       17.36    24.73  13.92    0.2   0.47   0.71
+  router_D_sequential       17.44    24.89  13.96    0.2   0.47   0.71
+  router_C_roundrobin       17.68    24.34  14.57   -1.0   0.49   0.68
+  router_A_sequential       17.78    25.12  14.35   -0.6   0.44   0.63
+  router_A_roundrobin       17.82    22.58  15.60   -2.2   0.51   0.64
+  router_C_sequential       17.90    24.55  14.78   -0.1   0.44   0.65
+  routed_logit_scores       18.13    21.98  16.33   -2.4   0.72   0.50
+  head0_base                18.51    18.89  18.33   -7.5   0.74   0.45
+  trained_heads_avg         19.16    37.42  10.63   15.9   0.16   0.99
+
+Rows each head receives, summed over folds (preterm+term; head 0 = base):
+  wta_train              h0  23+2    h1   0+40   h2   0+50   h3   0+30   h4   0+20 
+  train_oracle           h0 130+37   h1   9+120  h2   3+84   h3   3+48   h4   0+21 
+  test_oracle            h0  36+19   h1   5+24   h2   0+20   h3   1+12   h4   1+17 
+  test_sequential_A      h0  27+69   h1   4+2    h2   1+5    h3   1+2    h4  10+14 
+  test_roundrobin_A      h0  27+58   h1  16+29   h2   0+5    h3   0+0    h4   0+0  
+  test_sequential_B      h0  17+37   h1  26+55   h2   0+0    h3   0+0    h4   0+0  
+  test_roundrobin_B      h0   0+0    h1  25+56   h2  18+36   h3   0+0    h4   0+0  
+  test_sequential_C      h0  22+60   h1   9+16   h2   2+9    h3   4+0    h4   6+7  
+  test_roundrobin_C      h0  27+51   h1  15+35   h2   1+6    h3   0+0    h4   0+0  
+  test_sequential_D      h0  17+37   h1  25+54   h2   1+1    h3   0+0    h4   0+0  
+  test_roundrobin_D      h0   0+0    h1  23+48   h2  19+39   h3   1+5    h4   0+0  
+
+Routers (mean over folds):
+  A  pair acc 0.631  top-1 vs oracle seq 0.385 / rr 0.304 (majority 0.415)  keeps head 0 seq 0.71 / rr 0.63 (oracle 0.41)  seq != rr 0.51
+  B  pair acc 0.632  top-1 vs oracle seq 0.274 / rr 0.193 (majority 0.415)  keeps head 0 seq 0.40 / rr 0.00 (oracle 0.41)  seq != rr 0.80
+  C  pair acc 0.648  top-1 vs oracle seq 0.333 / rr 0.311 (majority 0.415)  keeps head 0 seq 0.61 / rr 0.58 (oracle 0.41)  seq != rr 0.33
+  D  pair acc 0.630  top-1 vs oracle seq 0.267 / rr 0.215 (majority 0.415)  keeps head 0 seq 0.40 / rr 0.00 (oracle 0.41)  seq != rr 0.61
+
+wrote results/base_head_router_mae  (104.4s)
+[light] -> results/base_head_router_w1.5_r1.5/figures
+  wrote bh_classify.png / .pdf / .csv
+  wrote bh_head_dynamics.png / .pdf / .csv
+  wrote bh_head_mae.png / .pdf / .csv
+  wrote bh_head_traffic.png / .pdf / .csv
+  wrote bh_mae_ladder.png / .pdf / .csv
+  wrote bh_pred_vs_true.png / .pdf
+  wrote bh_router_diag.png / .pdf / .csv
+  wrote bh_selection.png / .pdf / .csv
+[light] -> results/base_head_router_mae/figures
+  wrote bh_classify.png / .pdf / .csv
+  wrote bh_head_dynamics.png / .pdf / .csv
+  wrote bh_head_mae.png / .pdf / .csv
+  wrote bh_head_traffic.png / .pdf / .csv
+  wrote bh_mae_ladder.png / .pdf / .csv
+  wrote bh_pred_vs_true.png / .pdf
+  wrote bh_router_diag.png / .pdf / .csv
+  wrote bh_selection.png / .pdf / .csv

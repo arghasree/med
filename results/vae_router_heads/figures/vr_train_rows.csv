@@ -1,0 +1,13 @@
+stage,head,n_preterm,n_term,n
+train_assign,0,135,114,249
+train_assign,1,10,17,27
+train_assign,2,0,179,179
+train_assign_hard,0,0,19,19
+train_assign_hard,1,10,17,27
+train_assign_hard,2,0,179,179
+train_oracle,0,79,75,154
+train_oracle,1,63,18,81
+train_oracle,2,3,217,220
+train_vae,0,90,89,179
+train_vae,1,26,117,143
+train_vae,2,29,104,133
